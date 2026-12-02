@@ -57,7 +57,9 @@ python3 scripts/community/margo_onboarding_review.py \
 ```
 
 5. On the weekend, use a **different output directory**, add `--execute --lab-ack`,
-   and ensure ORAS is authenticated to the lab registry. Both resolved digests are
+   and ensure ORAS is authenticated to the lab registry. The effective EasyCLI host/port/organization is read via its own configuration
+   loader and must match both declared references (including the explicit port).
+   Only those non-secret routing fields are retained. Both resolved digests are
    checked before either onboarding command. Commands only list/onboard packages;
    they do not deploy workloads. A zero CLI exit is not onboarding acceptance.
 6. Capture authoritative package IDs/states, original versus candidate WFM versions,
@@ -72,3 +74,11 @@ python3 scripts/community/margo_onboarding_review.py \
 
 PENDING/FAILED deployment refusal remains a separate guarded lab test from the
 weekend queue. Reply draft: `docs/community/contributions/margo-93-reply.md`.
+
+### Development completion review — 2026-12-03
+
+Command failure now produces a nonzero process exit as well as `command_failed`
+in the receipt. Setup errors in the original/fixed source runner are recorded as
+`blocked`; they are never counted as the expected version regression. Interruptions
+are recorded separately. New regression cases cover these boundaries; they are
+written but not executed until the weekend.

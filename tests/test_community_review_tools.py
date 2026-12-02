@@ -20,6 +20,7 @@ freshness = module("seapath_freshness_review")
 onboarding = module("margo_onboarding_review")
 capture = module("fledge_capture_review")
 feed = module("fledge_lab_feed")
+atomic = module("margo_atomic_review")
 
 
 @pytest.mark.parametrize(
@@ -163,3 +164,70 @@ def test_lab_feed_rejects_ambiguous_or_nonfinite_values(text):
 
 def test_window_inputs_are_explicit_and_keep_their_order():
     assert feed.parse_values("[85, 90, 95, 50]") == [85, 90, 95, 50]
+
+
+def test_oras_and_easycli_must_address_the_same_registry(tmp_path):
+    path, _ = manifest(tmp_path)
+    plan = onboarding.load_plan(path)
+    onboarding.verify_routing(plan, "registry.example/lab")
+    with pytest.raises(ValueError, match="effective EasyCLI"):
+        onboarding.verify_routing(plan, "other-registry.example/lab")
+
+
+def test_failed_easycli_command_sets_process_failure_and_preserves_receipt(tmp_path, monkeypatch):
+    path, rows = manifest(tmp_path)
+    output = tmp_path / "result"
+    monkeypatch.setattr(onboarding, "cli_registry", lambda _: "registry.example/lab")
+    monkeypatch.setattr(
+        onboarding.subprocess,
+        "check_output",
+        lambda args, **kw: json.dumps(
+            {"digest": next(row["digest"] for row in rows if row["reference"] == args[-1])}
+        ).encode(),
+    )
+    monkeypatch.setattr(onboarding, "receipt", lambda command: (7, {"returncode": 7}))
+    monkeypatch.setattr(
+        "sys.argv",
+        [
+            "review",
+            "--manifest",
+            str(path),
+            "--easy-cli",
+            "unused",
+            "--out",
+            str(output),
+            "--execute",
+            "--lab-ack",
+        ],
+    )
+    with pytest.raises(SystemExit) as exit_status:
+        onboarding.main()
+    assert exit_status.value.code == 1
+    assert json.loads((output / "review.json").read_text())["status"] == "command_failed"
+
+
+def test_missing_original_source_is_blocked_not_an_expected_regression(tmp_path, monkeypatch):
+    output = tmp_path / "atomic"
+
+    def missing(*args):
+        raise FileNotFoundError("source unavailable")
+
+    monkeypatch.setattr(atomic, "extract", missing)
+    monkeypatch.setattr(
+        "sys.argv",
+        [
+            "review",
+            "--source",
+            "unused",
+            "--sandbox-source",
+            "unused",
+            "--out",
+            str(output),
+            "--execute",
+        ],
+    )
+    with pytest.raises(FileNotFoundError):
+        atomic.main()
+    result = json.loads((output / "review.json").read_text())
+    assert result["status"] == "blocked"
+    assert result["runs"] == []

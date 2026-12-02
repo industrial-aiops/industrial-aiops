@@ -37,6 +37,10 @@ Create a private capture directory writable only by the service user. Use a new
 absolute `path` for every run: the plugin refuses an existing file instead of
 appending old receipts. Configure `notification=iaiops-lab`, enable the delivery
 plugin, and retain startup/library-load logs plus the installed binary hash.
+A partial write or fsync error permanently fails that plugin instance; later
+callbacks cannot turn an incomplete run into an apparent success. Preserve the
+failed receipt and create a fresh run after diagnosing disk errors.
+
 Changing path/name requires recreation/restart of the lab notification instance;
 the development plugin does not implement live reconfiguration.
 

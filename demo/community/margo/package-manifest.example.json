@@ -1,13 +1,13 @@
 {
   "packages": [
     {
-      "reference": "registry.example/lab/iaiops-035:latest",
+      "reference": "registry.example:8443/lab/iaiops-035:latest",
       "digest": "REPLACE_WITH_RESOLVED_OCI_MANIFEST_DIGEST_035",
       "cli_package": "iaiops-035",
       "descriptor": "descriptors/0.35.0/margo.yaml"
     },
     {
-      "reference": "registry.example/lab/iaiops-036:latest",
+      "reference": "registry.example:8443/lab/iaiops-036:latest",
       "digest": "REPLACE_WITH_RESOLVED_OCI_MANIFEST_DIGEST_036",
       "cli_package": "iaiops-036",
       "descriptor": "descriptors/0.36.0/margo.yaml"

@@ -33,17 +33,17 @@ def main():
     if args.out.exists():
         parser.error("Choose an unused output directory")
     args.out.mkdir(parents=True)
-    dependency = args.out / "sandbox"
-    extract(args.sandbox_source, DEPENDENCY, dependency)
     report = dict(base=BASE, fix=FIX, sandbox=DEPENDENCY, status="prepared", runs=[])
-    toolchain = subprocess.check_output(["go", "version"], text=True).strip()
-    report["toolchain"] = toolchain
-    if args.execute and "go1.25.10 " not in toolchain:
-        parser.error("Use the declared Go 1.25.10 toolchain for comparable receipts")
-    test_source = subprocess.check_output(
-        ["git", "-C", str(args.source), "show", f"{FIX}:{TEST}"], timeout=30
-    )
     try:
+        dependency = args.out / "sandbox"
+        extract(args.sandbox_source, DEPENDENCY, dependency)
+        toolchain = subprocess.check_output(["go", "version"], text=True).strip()
+        report["toolchain"] = toolchain
+        if args.execute and "go1.25.10 " not in toolchain:
+            raise ValueError("Use the declared Go 1.25.10 toolchain for comparable receipts")
+        test_source = subprocess.check_output(
+            ["git", "-C", str(args.source), "show", f"{FIX}:{TEST}"], timeout=30
+        )
         for label, revision in [("original", BASE), ("fixed", FIX)]:
             target = args.out / label
             extract(args.source, revision, target)
@@ -108,7 +108,10 @@ def main():
                     entry["status"] = "passed"
         if args.execute:
             report["status"] = "memory_provider_review_passed_not_live_device"
-    except (OSError, subprocess.SubprocessError, RuntimeError) as exc:
+    except KeyboardInterrupt:
+        report["status"] = "interrupted"
+        raise
+    except Exception as exc:
         report["status"] = "blocked"
         report["error_type"] = type(exc).__name__
         raise

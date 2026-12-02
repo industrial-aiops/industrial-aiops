@@ -7,7 +7,9 @@
 ## Community validation deferred — 2026-12-02
 
 [Weekend validation queue](community/2026-12-02-weekend-validation.md).
-Scoped development artifacts are written under `demo/community/`; new builds,
+The scoped source/materials completion review is dated 2026-12-03 under
+`demo/community/`. Failure exits, setup receipts and actual EasyCLI routing are
+covered by additional unexecuted regression cases. New builds,
 tests and external submission remain deferred. Margo #92/#93 online reproduction
 and Fledge real-plugin acceptance remain open.
 Sparkplug/SEAPATH fixture observations are not hardware or service validation.

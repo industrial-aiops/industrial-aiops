@@ -25,6 +25,7 @@ struct Capture {
     std::string notification;
     std::mutex lock;
     unsigned count = 0;
+    bool failed = false;
     Capture(int file, const std::string &name) : fd(file), notification(name) {}
     ~Capture() { close(fd); }
 };
@@ -69,7 +70,7 @@ bool plugin_deliver(PLUGIN_HANDLE handle, const std::string &delivery,
         if (!capture || notification != capture->notification || reason.size() > 262144)
             return false;
         std::lock_guard<std::mutex> guard(capture->lock);
-        if (capture->count >= 64) return false;
+        if (capture->failed || capture->count >= 64) return false;
         auto millis = std::chrono::duration_cast<std::chrono::milliseconds>(
             std::chrono::system_clock::now().time_since_epoch()).count();
         const std::string line = "{\"kind\":\"actual_plugin_callback\",\"encoding\":\"latin1-bytes\","
@@ -80,10 +81,10 @@ bool plugin_deliver(PLUGIN_HANDLE handle, const std::string &delivery,
         while (written < line.size()) {
             ssize_t n = write(capture->fd, line.data() + written, line.size() - written);
             if (n < 0 && errno == EINTR) continue;
-            if (n <= 0) return false;
+            if (n <= 0) { capture->failed = true; return false; }
             written += static_cast<size_t>(n);
         }
-        if (fsync(capture->fd)) return false;
+        if (fsync(capture->fd)) { capture->failed = true; return false; }
         ++capture->count;
         return true;
     } catch (...) { return false; }

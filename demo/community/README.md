@@ -24,3 +24,19 @@ pytest environment on the weekend. Formatting, Ruff lint, whitespace review and 
 were completed during development. No new runtime tests, plugin builds or lab
 requests were executed after the deferral instruction. Static checks are not
 test validation. Do not push merely to start automatic CI before that window.
+
+
+## Development completion review — 2026-12-03
+
+- [x] Margo original/fixed review runner and guarded EasyCLI two-version runner.
+- [x] Setup/command-failure receipts, nonzero failure exit and actual registry-route check.
+- [x] Native Fledge plugin, Linux build/install recipe, synthetic feeder and callback checker.
+- [x] Fledge write/fsync failure handling, byte-preserving capture and bounded output.
+- [x] Sparkplug validity example and proposed community explanation.
+- [x] SEAPATH pinned probe, source-host freshness tool and upstream failure-test draft.
+- [x] OPC candidate conversion patch and actual multipart-storage regression draft.
+- [x] English runbooks, source pins, fixture templates, reply drafts and regression-test code.
+- [ ] Runtime tests, native builds, lab acceptance, CI and upstream submission: weekend.
+
+Checked boxes mean source/materials have been authored and reviewed; they do not
+mean runtime acceptance. The unchecked weekend gate remains separate from development.

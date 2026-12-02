@@ -74,6 +74,39 @@ def receipt(command, timeout=120):
     }
 
 
+def cli_registry(easy_cli):
+    """Read only non-secret effective routing fields through the CLI's own loader."""
+    config = easy_cli.resolve().parent / "easy-cli/cli-config.sh"
+    script = (
+        'set -e; source "$1"; load_wfm_env >/dev/null || true; '
+        'printf "%s\\n%s\\n%s\\n" "$EXPOSED_HARBOR_HOST" '
+        '"$EXPOSED_HARBOR_PORT" "$OCI_ORGANIZATION"'
+    )
+    fields = subprocess.check_output(
+        ["bash", "-c", script, "review-config", str(config)],
+        text=True,
+        stderr=subprocess.DEVNULL,
+        timeout=15,
+    ).splitlines()
+    if len(fields) != 3:
+        raise ValueError("Could not isolate effective EasyCLI registry routing")
+    host, port, organization = fields
+    if (
+        not re.fullmatch(r"[a-zA-Z0-9.-]+|\[[0-9a-fA-F:]+\]", host)
+        or not port.isdecimal()
+        or not 1 <= int(port) <= 65535
+        or not re.fullmatch(r"[a-z0-9][a-z0-9_./-]*", organization)
+    ):
+        raise ValueError("Invalid or credential-bearing EasyCLI registry routing")
+    return f"{host}:{port}/{organization}"
+
+
+def verify_routing(plan, registry):
+    for row in plan["packages"]:
+        if row["reference"] != f"{registry}/{row['cli_package']}:latest":
+            raise ValueError("ORAS fixture reference differs from the effective EasyCLI target")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--manifest", type=Path, required=True)
@@ -98,6 +131,9 @@ def main():
     target = args.out / "review.json"
     try:
         if args.execute:
+            registry = cli_registry(args.easy_cli)
+            verify_routing(plan, registry)
+            report["effective_registry"] = registry
             # Resolve BOTH references before the first WFM write. The lab must
             # enforce tag immutability; a tag lookup cannot attest what WFM pulls.
             for row in plan["packages"]:
@@ -127,13 +163,18 @@ def main():
             "Check actual downloaded artifacts; resolving a tag alone is not WFM pull attestation",
             "Remove only test package IDs through normal operations after review",
         ]
-    except (OSError, subprocess.SubprocessError, ValueError, KeyError) as exc:
+    except KeyboardInterrupt:
+        report["status"] = "interrupted"
+        raise
+    except Exception as exc:
         report["status"] = "blocked"
         report["error_type"] = type(exc).__name__
         raise
     finally:
         target.write_text(json.dumps(report, indent=2) + "\n")
     print(f"{report['status']}; results require explicit onboarding-state review")
+    if report["status"] == "command_failed":
+        raise SystemExit(1)
 
 
 if __name__ == "__main__":
