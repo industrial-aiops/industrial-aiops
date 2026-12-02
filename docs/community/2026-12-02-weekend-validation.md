@@ -5,6 +5,20 @@ work queue, not an automation, runtime acceptance, certification or new upstream
 submission. Original lab SSH endpoints were unreachable during the initial check;
 do not reconnect, reset devices or change their watermark until access is restored.
 
+## Development supplied after the test-deferral instruction
+
+[Development handoff and per-direction commands](../../demo/community/README.md).
+All five directions now have code/materials written for the scoped development
+work. This status means implementation drafts are present, not that they compile
+or pass tests. No new upstream patch or review reply was sent.
+
+- Margo: `margo_atomic_review.py`, `margo_onboarding_review.py`, manifests and replies.
+- Fledge: native capture plugin/CMake, `fledge_lab_feed.py`, `fledge_capture_review.py`.
+- Sparkplug: validity replay example, README and contribution proposal.
+- SEAPATH: pinned failure probe, freshness assessor and native unittest patch draft.
+- OPC Foundation: two-call-site stream-length patch and multipart storage regression draft.
+- Shared review-gate tests: `tests/test_community_review_tools.py` (not run).
+
 ## 1. Finish the Margo review loop
 
 ### Symphony #92 — bundle replacement concurrency
@@ -125,3 +139,28 @@ Do not submit the same query-string issue again.
 Pre-deferral local receipts are under `docs/evidence/community/2026-12-02/`.
 They do not close any of the unchecked service/platform gates above. New validation
 and external replies remain deferred; no new upstream message was sent in this run.
+
+## Weekend execution order for the newly written code
+
+Runtime commands below were not executed while developing the new code after
+deferral. Formatting, Ruff lint, whitespace review and Bandit Medium+ static
+analysis were completed as development checks; they do not establish runtime acceptance.
+Use the configured iaiops virtual environment and source hashes described in each
+README. Keep the original-source failure separate from a setup/compile failure.
+
+1. Run Ruff check/format check and Bandit Medium+ on the changed Python scripts;
+   run `pytest -q tests/test_community_review_tools.py` and the existing Sparkplug
+   cache regression tests. No synthetic test substitutes for a service/platform gate.
+2. Prepare/execute the Margo original/fixed runner with Go 1.25.10, then the
+   version-specific EasyCLI review in the restored lab. Inspect receipts before replying.
+3. Build/load the Fledge plugin in Linux; configure the single-item threshold,
+   feed the loopback HTTP south source, and check actual callbacks plus service logs.
+   Repeat the independently declared aggregate/window case with fresh evidence files.
+4. Apply the SEAPATH test-only patch to its pinned clean checkout, run native
+   unittest, and review source-host freshness before any actual host-timer exercise.
+5. Apply the OPC candidate to its pinned private checkout, compile and run the
+   multipart and existing upload suites with an explicitly private test database.
+6. Re-run independent encoder/broker Sparkplug comparisons; finalize only the
+   evidence-backed upstream examples/patches. No certification or physical-health claim.
+7. Refresh the contribution registry snapshot only after new results/PR states
+   are verified. The registry's development candidates and dated snapshot are distinct.

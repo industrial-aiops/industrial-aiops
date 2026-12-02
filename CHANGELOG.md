@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Prepare operator-run community review tools and lab examples for Margo, Fledge,
+  Sparkplug, SEAPATH and UA Cloud Library. Runtime validation is deferred; no protocol
+  runtime, device-write capability or dependency change.
+
 ## 0.36.0 — 2026-11-22
 
 - Add an offline `pdm-evaluation run/open-case/feedback` workflow: frozen-policy

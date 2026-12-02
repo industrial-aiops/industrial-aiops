@@ -7,7 +7,9 @@
 ## Community validation deferred — 2026-12-02
 
 [Weekend validation queue](community/2026-12-02-weekend-validation.md).
-Margo #92/#93 online reproduction and Fledge real-plugin acceptance remain open.
+Scoped development artifacts are written under `demo/community/`; new builds,
+tests and external submission remain deferred. Margo #92/#93 online reproduction
+and Fledge real-plugin acceptance remain open.
 Sparkplug/SEAPATH fixture observations are not hardware or service validation.
 
 ## P1 — Margo health-metric reception on a second platform (2026-11-22; NOT RUN)

@@ -169,15 +169,15 @@
   "drafts": [
     {
       "project": "OPC Foundation / UA Cloud Library",
-      "status": "research_only",
-      "summary": "#326 大值上传候选，未自建服务复现",
-      "next_action": "在本地服务复现，不向公共实例上传实验"
+      "status": "development_draft",
+      "summary": "旧 #326 已关闭；multipart 有效流长度候选补丁及 Web 回归测试已编写",
+      "next_action": "周末仅在私有服务运行现有测试和 multipart 新测试；未应用/编译/外投，不宣称 HTTP 缺陷已复现"
     },
     {
       "project": "SEAPATH",
-      "status": "research_only",
-      "summary": "只读监控工作负载候选，无部署实测或提交",
-      "next_action": "有实验环境后再限定小场景"
+      "status": "development_draft",
+      "summary": "LVM 失败路径测试补丁、源码 pin 探针及独立新鲜度诊断工具已编写",
+      "next_action": "周末验证原生测试及实际 timer/node_exporter；当前无已确认运行缺陷，不外投未经验证的修复"
     }
   ]
 }

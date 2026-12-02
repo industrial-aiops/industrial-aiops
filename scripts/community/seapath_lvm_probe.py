@@ -12,6 +12,8 @@ import sys
 import tempfile
 from pathlib import Path
 
+SOURCE_SHA256 = "fbfb2226f11c7adaa93374c88870672b7bbc908d946bcf154fe54b34c24d8ee1"
+
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
@@ -19,6 +21,10 @@ def main():
     parser.add_argument("--out", type=Path, required=True)
     args = parser.parse_args()
     source = args.source.resolve()
+    if hashlib.sha256(source.read_bytes()).hexdigest() != SOURCE_SHA256:
+        parser.error(
+            "Expected the pinned b7bc456 upstream script; do not execute an unreviewed source"
+        )
     spec = importlib.util.spec_from_file_location("upstream_lvm", source)
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
@@ -73,7 +79,7 @@ def main():
         "scope": "Real upstream script; synthetic LVM executable/reports; no SEAPATH host",
         "source_sha256": hashlib.sha256(source.read_bytes()).hexdigest(),
         "cases": cases,
-        "limits": "Does not validate systemd timer, node_exporter scraping or stale-file age alerts",
+        "limits": "Timer, node_exporter scraping and stale-file age alerts are not validated",
     }
     with args.out.open("x") as stream:
         json.dump(report, stream, indent=2)

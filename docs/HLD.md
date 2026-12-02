@@ -1434,3 +1434,16 @@ case 增加可选 `evidence_ref`，兼容旧数据；confirm/dismiss 保留它�
 是声明身份，不构成人员认证；哈希清单也不是组织签名或长期留存背书。
 
 [契约、指标口径与隔离用例](../demo/pdm-feedback/README.md)。
+
+
+## Community developer fixtures — 2026-12-02
+
+`demo/community/` and `scripts/community/` contain operator-run review fixtures
+that reuse the existing decoding/cache engine and upstream lab interfaces. They
+add no public CLI/MCP tool, model dependency, protocol connector or device-write
+path. Margo runners operate on isolated source copies or explicitly acknowledged
+lab package onboarding. The Fledge library is a capture-only development plugin
+for a disposable instance. Source-host metric freshness and opaque callback receipts
+remain advisory observations; site semantics and physical health are unconfirmed.
+Development presence, local fixtures and actual service/platform acceptance are
+tracked separately in the community handoff and verification queue.

@@ -1,0 +1,6 @@
+{
+  "upstream": "https://github.com/seapath/ansible",
+  "commit": "b7bc4567647105e99354eab5543ff43fb3cf30fa",
+  "status": "new failure-path test draft; no runtime fix; not applied/run/submitted",
+  "run_on_weekend": "python3 -m unittest discover -s roles/deploy_prometheus_exporters/tests -p test_lvm_textfile.py"
+}
