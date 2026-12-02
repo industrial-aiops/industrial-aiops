@@ -4,6 +4,12 @@
 > ideas land; pull items into a release when picked up. (The HLD these slot into is
 > an internal design doc, not shipped in this repo.)
 
+## Community validation deferred — 2026-12-02
+
+[Weekend validation queue](community/2026-12-02-weekend-validation.md).
+Margo #92/#93 online reproduction and Fledge real-plugin acceptance remain open.
+Sparkplug/SEAPATH fixture observations are not hardware or service validation.
+
 ## P1 — Margo health-metric reception on a second platform (2026-11-22; NOT RUN)
 
 Reuse the existing exporter (HLD §7.2.1); this is a package-verification task,

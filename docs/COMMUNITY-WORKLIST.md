@@ -6,6 +6,14 @@ create a scheduled automation. Actual participation and PR states are recorded i
 existing Tahu #472 and Margo submissions. Planned directions are not completed registrations. No paid membership,
 registration, outreach or upstream submission is implied by this list.
 
+## Weekend validation queue — updated 2026-12-02
+
+All further tests are deferred to the weekend.
+[Exact review tasks, source pins, evidence limits and reply draft](community/2026-12-02-weekend-validation.md).
+Order: finish Margo #92/#93, actual Fledge service/plugin capture, Sparkplug
+validity example; continue SEAPATH and OPC Foundation research with local fixtures.
+No new upstream submission is implied.
+
 ## Margo follow-up queue — 2026-11-24
 
 Recorded while the contributor is traveling without the test environment.

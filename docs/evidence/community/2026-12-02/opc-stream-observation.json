@@ -1,0 +1,26 @@
+{
+  "scope": "Exact stream conversion expression; not a live Cloud Library request",
+  "runtime": "dotnet SDK 10.0.401 container, network disabled",
+  "cases": [
+    {
+      "input_length": 29,
+      "stream_length": 29,
+      "capacity": 256,
+      "observed_length": 256,
+      "null_padding": 227,
+      "parsed": true,
+      "error": "",
+      "corrected_roundtrip": true
+    },
+    {
+      "input_length": 11,
+      "stream_length": 11,
+      "capacity": 256,
+      "observed_length": 256,
+      "null_padding": 245,
+      "parsed": false,
+      "error": "JsonReaderException",
+      "corrected_roundtrip": true
+    }
+  ]
+}
