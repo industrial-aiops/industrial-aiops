@@ -1,7 +1,7 @@
 # Contribution entry point for Margo feature #201
 
-Research checked 2026-12-03. Proposed acceptance material only: no new runtime
-trial, normative requirement, community endorsement or upstream message is claimed.
+Research checked 2026-12-03. The acceptance offer was posted after user approval.
+No new runtime trial, normative requirement or community endorsement is claimed.
 
 ## Existing work and ownership
 
@@ -95,7 +95,9 @@ no agent should infer it from a version or from a generic volume mount.
   implementation differences and declared capability without treating one
   reference-Sandbox result as Margo compliance.
 
-## Suggested next communication — draft, not posted
+## Submitted discussion offer — 2026-12-03
+
+[Posted comment](https://github.com/margo/specification/issues/201#issuecomment-7367894577). Awaiting owner feedback; no implementation PR submitted.
 
 Thanks, Armand. I can contribute a small application-supplier acceptance case to
 #201, coordinated with #156: reconfigure an existing deployment without changing
@@ -114,7 +116,7 @@ the read-receipt/status work rather than propose another API mechanism.
 
 ## Work queue
 
-- [ ] Discuss this focused appendix on existing #201; do not open a duplicate issue.
+- [x] Offer posted on existing #201: https://github.com/margo/specification/issues/201#issuecomment-7367894577. Awaiting response.
 - [ ] Confirm with the assigned owner which identity/status proposal revision and
   data-retention contract to target before adding normative text or schema fields.
 - [ ] Build the RC-01 fixture using the existing audit/marker/OTLP surfaces, with

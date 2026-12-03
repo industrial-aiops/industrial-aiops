@@ -164,6 +164,15 @@
       "role": "author",
       "summary": "Fledge 原生投递回调边界复现及 2026-11-18 社区跟进",
       "next_action": "5 组内容及失败/空回调检查通过；脚手架不等于完整服务，下一步真实插件捕获"
+    },
+    {
+      "repo": "margo/specification",
+      "number": 201,
+      "comment_id": 7367894577,
+      "kind": "comment",
+      "role": "commenter",
+      "summary": "提供同版本重配置与审计状态保留的应用供应商验收附录，联动 #156/回执机制",
+      "next_action": "已于 2026-12-03 回复；等待 SUP 负责人反馈，未提交实现 PR；测试仍留到周末"
     }
   ],
   "drafts": [
