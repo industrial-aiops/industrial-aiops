@@ -14,6 +14,16 @@ Order: finish Margo #92/#93, actual Fledge service/plugin capture, Sparkplug
 validity example; continue SEAPATH and OPC Foundation research with local fixtures.
 No new upstream submission is implied.
 
+## Margo #201 contribution entry — 2026-12-03
+
+[Research and proposed acceptance appendix](community/2026-12-03-margo-201-contribution.md).
+Offer the assigned SUP owner a same-version, state-preserving reconfiguration
+fixture. Coordinate desired-state/status mechanics with #156 and the current
+completed read-receipt proposal (#77, adoptedManifestVersion). Keep app downgrade
+compatibility and authorization with the supplier/operator. The 0.34.0 trial was
+new deployment plus explicit deletion, not a reproduced in-place state-loss bug.
+All new environment validation stays in the weekend queue; no message was sent.
+
 ## Margo follow-up queue — 2026-11-24
 
 Recorded while the contributor is traveling without the test environment.
