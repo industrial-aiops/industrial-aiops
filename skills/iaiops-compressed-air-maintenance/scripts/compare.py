@@ -15,6 +15,7 @@ from iaiops.core.governance.input_paths import agent_readable_path
 
 FIELDS = ("pressure_bar", "flow_m3_min")
 IDENTITY = ("station", "meter_boundary", "operating_state")
+DECISION_FIELDS = {*IDENTITY, *FIELDS, "start", "end", "value", "unit_state"}
 MODES = {
     "interval_kwh": "value kWh / duration h",
     "interval_average_kw": "value kW",
@@ -132,9 +133,20 @@ def records(path, sheet):
         try:
             if sheet not in workbook.sheetnames:
                 raise ValueError(f"Worksheet not found: {sheet}")
-            rows = enumerate(workbook[sheet].values, start=1)
-            _, header = next(rows, (1, None))
-            return header, list(rows)
+            rows = enumerate(workbook[sheet].iter_rows(), start=1)
+            _, header_cells = next(rows, (1, ()))
+            if any(cell.data_type == "f" for cell in header_cells):
+                raise ValueError(f"{path} / {sheet} / row 1: formula in the header")
+            header = [cell.value for cell in header_cells]
+            entries = []
+            for row_number, cells in rows:
+                for key, cell in zip(header, cells, strict=False):
+                    if label(key) in DECISION_FIELDS and cell.data_type == "f":
+                        raise ValueError(
+                            f"{path} / {sheet} / row {row_number}: formula in {label(key)}"
+                        )
+                entries.append((row_number, [cell.value for cell in cells]))
+            return header, entries
         finally:
             workbook.close()
     raise ValueError("Input must be a CSV or XLSX file")

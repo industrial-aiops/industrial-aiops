@@ -101,3 +101,47 @@ def test_path_guard_refuses_symlink_before_reading(tmp_path, monkeypatch, capsys
     with pytest.raises(SystemExit, match="2"):
         main()
     assert "Not opened" in capsys.readouterr().err
+
+
+@pytest.mark.parametrize("as_formula", [True, False])
+def test_xlsx_formula_is_not_a_declared_text_state(as_formula, tmp_path, monkeypatch, capsys):
+    from os import pathsep
+
+    from openpyxl import load_workbook
+
+    data = tmp_path / "state.xlsx"
+    with (ASSETS / "examples.xlsx").open("rb") as source:
+        workbook = load_workbook(source)
+    sheet = workbook["matched"]
+    for address in ("I2", "I3"):
+        cell = sheet[address]
+        cell.value = '="synthetic-state"'
+        if not as_formula:
+            cell.data_type = "s"
+    workbook.save(data)
+    workbook.close()
+
+    monkeypatch.setenv("IAIOPS_AGENT_READ_DIRS", f"{ASSETS}{pathsep}{tmp_path}")
+    monkeypatch.setattr(
+        sys,
+        "argv",
+        [
+            "compare.py",
+            "--data",
+            str(data),
+            "--sheet",
+            "matched",
+            "--maintenance",
+            str(ASSETS / "maintenance.json"),
+        ],
+    )
+    if as_formula:
+        with pytest.raises(SystemExit, match="2"):
+            main()
+        error = capsys.readouterr().err
+        assert f"{data} / matched / row 2: formula in unit_state" in error
+    else:
+        main()
+        report = json.loads(capsys.readouterr().out)
+        assert report["status"] == "decrease_observed"
+        assert report["candidates"][0]["conditions"]["unit_state"] == ['="synthetic-state"']
