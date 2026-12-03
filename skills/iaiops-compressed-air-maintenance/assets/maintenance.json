@@ -1,0 +1,14 @@
+{
+  "station": "demo-station",
+  "meter_boundary": "compressor-room-feed",
+  "operating_state": "production",
+  "mode": "interval_kwh",
+  "pre_start": "2026-12-01T08:00:00+08:00",
+  "repair_start": "2026-12-01T11:00:00+08:00",
+  "repair_end": "2026-12-01T12:00:00+08:00",
+  "retest_start": "2026-12-01T13:00:00+08:00",
+  "post_end": "2026-12-01T16:00:00+08:00",
+  "tolerances": {"pressure_bar": 0.2, "flow_m3_min": 0.5},
+  "match_unit_state": true,
+  "maintenance_note": "虚构示例。人工登记接头维修和复测起点。"
+}

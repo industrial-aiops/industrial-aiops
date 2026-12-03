@@ -1,0 +1,127 @@
+{
+  "status": "decrease_observed",
+  "retest_pending": false,
+  "metric": {
+    "name": "matched_average_power_kw",
+    "pre_kw": "50",
+    "post_kw": "40",
+    "change_kw": "-10",
+    "change_percent": "-20",
+    "formula": "sum(candidate mean kW * min(pair durations h)) / sum(shared pair h)",
+    "zero_baseline": false
+  },
+  "input_policy": {
+    "station": "demo-station",
+    "meter_boundary": "compressor-room-feed",
+    "operating_state": "production",
+    "mode": "interval_kwh",
+    "pre_start": "2026-12-01T08:00:00+08:00",
+    "repair_start": "2026-12-01T11:00:00+08:00",
+    "repair_end": "2026-12-01T12:00:00+08:00",
+    "retest_start": "2026-12-01T13:00:00+08:00",
+    "post_end": "2026-12-01T16:00:00+08:00",
+    "tolerances": {
+      "pressure_bar": 0.2,
+      "flow_m3_min": 0.5
+    },
+    "match_unit_state": true,
+    "maintenance_note": "虚构示例。人工登记接头维修和复测起点。"
+  },
+  "limitations": [
+    "Only the matched windows are represented; site energy savings are unverified."
+  ],
+  "coverage": {
+    "pre": {
+      "requested_window_hours": "3",
+      "eligible_candidates": 1,
+      "eligible_hours": "2",
+      "matched_candidates": 1,
+      "shared_comparison_hours": "1"
+    },
+    "post": {
+      "requested_window_hours": "3",
+      "eligible_candidates": 1,
+      "eligible_hours": "1",
+      "matched_candidates": 1,
+      "shared_comparison_hours": "1"
+    }
+  },
+  "pairs": [
+    {
+      "pre": "row-3",
+      "post": "row-2",
+      "shared_hours": "1"
+    }
+  ],
+  "rejected_pairs": [],
+  "candidates": [
+    {
+      "id": "row-3",
+      "sources": [
+        {
+          "id": "row-3",
+          "file": "assets/matched.csv",
+          "sheet": null,
+          "row": 3
+        }
+      ],
+      "start": "2026-12-01T00:00:00+00:00",
+      "end": "2026-12-01T02:00:00+00:00",
+      "side": "pre",
+      "duration": "2",
+      "mean_kw": "50",
+      "conditions": {
+        "pressure_bar": [
+          "7.0"
+        ],
+        "flow_m3_min": [
+          "10.0"
+        ],
+        "unit_state": [
+          "A"
+        ]
+      },
+      "reason": null,
+      "matched_with": "row-2",
+      "values": [
+        "100"
+      ],
+      "formula": "value kWh / duration h"
+    },
+    {
+      "id": "row-2",
+      "sources": [
+        {
+          "id": "row-2",
+          "file": "assets/matched.csv",
+          "sheet": null,
+          "row": 2
+        }
+      ],
+      "start": "2026-12-01T05:00:00+00:00",
+      "end": "2026-12-01T06:00:00+00:00",
+      "side": "post",
+      "duration": "1",
+      "mean_kw": "40",
+      "conditions": {
+        "pressure_bar": [
+          "7.1"
+        ],
+        "flow_m3_min": [
+          "10.2"
+        ],
+        "unit_state": [
+          "A"
+        ]
+      },
+      "reason": null,
+      "matched_with": "row-3",
+      "values": [
+        "40"
+      ],
+      "formula": "value kWh / duration h"
+    }
+  ],
+  "excluded_rows": [],
+  "policy_file": "assets/maintenance.json"
+}

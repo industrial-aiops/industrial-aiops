@@ -301,6 +301,11 @@ OTLP/HTTP 目的地址必须是本机或实验/现场私网的 Collector，拒�
 明确**不得**迁入 enterprise 的东西（迁入即违反承诺 1）：任何协议 connector、任何
 `risk_tier` 分级、审计写入本身、undo 捕获、dry-run、posture 门、返回信封、edition skills。
 
+空压站维修前后核对 Skill v0.1 属于 MIT 单次离线分析。输入为人工声明的维修窗口、
+站点和计量边界，以及本地 CSV/XLSX 导出。用确定性脚本比较可匹配的工况和归一化
+平均功率，保留原始行与排除原因。结论只覆盖配对窗口的观测差异，现场节电量仍待核实。
+该 Skill 在本地文件层运行，无设备连接或 MCP 工具入口。
+
 边界上的两个真实判例：
 
 - **合规交叉表 vs 合规证据报告** —— `core/brain/compliance*.py` 描述的是"**产品**如何对上

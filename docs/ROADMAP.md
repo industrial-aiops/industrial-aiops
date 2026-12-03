@@ -4,6 +4,15 @@
 > ideas land; pull items into a release when picked up. (The HLD these slot into is
 > an internal design doc, not shipped in this repo.)
 
+## Air compressor station maintenance comparison Skill v0.1
+
+MIT offline workflow (HLD §8.3). Compare declared pre/post windows using local
+CSV/XLSX, explicit metering semantics and operating-condition matching. Report
+matched average power, coverage, excluded windows and source rows.
+
+- [ ] Independently review and accept the three synthetic comparison scenarios.
+- Field operation and energy savings verification are outside this milestone.
+
 ## P1 — Margo health-metric reception on a second platform (2026-11-22; NOT RUN)
 
 Reuse the existing exporter (HLD §7.2.1); this is a package-verification task,

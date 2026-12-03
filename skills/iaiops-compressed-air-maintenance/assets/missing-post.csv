@@ -1,0 +1,2 @@
+station,meter_boundary,operating_state,start,end,value,pressure_bar,flow_m3_min,unit_state
+demo-station,compressor-room-feed,production,2026-12-01T08:00:00+08:00,2026-12-01T10:00:00+08:00,100,7.0,10.0,A
