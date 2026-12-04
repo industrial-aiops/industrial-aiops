@@ -6,6 +6,7 @@
 
 ## Air compressor station maintenance comparison Skill v0.1
 
+The [trial Skill](../skills/trials/iaiops-compressed-air-maintenance/SKILL.md) is an
 MIT offline workflow (HLD §8.3). Compare declared pre/post windows using local
 CSV/XLSX, explicit metering semantics and operating-condition matching. Report
 matched average power, coverage, excluded windows and source rows.
