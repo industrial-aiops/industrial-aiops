@@ -1,5 +1,14 @@
 # Community development handoff
 
+## Merge review — 2026-12-07
+
+The operator requested review and merge to main. The local isolated review-gate
+suite passed: **39 tests**, with `PYTHONPATH=src` and the existing iaiops Python
+environment. Ruff lint/format and Bandit Medium+ checks passed for the community
+scripts. PR CI is required before merge. These checks do not build/load the Fledge
+plugin, run upstream patches or contact the Margo/SEAPATH lab; those acceptance
+items and external submissions remain pending in the weekend queue.
+
 Development written on 2026-12-02. All new tests, builds and lab execution are
 **deferred to the weekend** by the operator. These files are reviewable development
 artifacts, not passing acceptance or completed upstream contributions.

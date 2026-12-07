@@ -1,5 +1,14 @@
 # Community validation queue — 2026-12-02
 
+## Merge review — 2026-12-07
+
+The operator requested review and merge to main. The local isolated review-gate
+suite passed: **39 tests**, with `PYTHONPATH=src` and the existing iaiops Python
+environment. Ruff lint/format and Bandit Medium+ checks passed for the community
+scripts. PR CI is required before merge. These checks do not build/load the Fledge
+plugin, run upstream patches or contact the Margo/SEAPATH lab; those acceptance
+items and external submissions remain pending in the weekend queue.
+
 All further tests are deferred to the weekend at the user's request. This is a
 work queue, not an automation, runtime acceptance, certification or new upstream
 submission. Original lab SSH endpoints were unreachable during the initial check;
@@ -17,7 +26,7 @@ or pass tests. No new upstream patch or review reply was sent.
 - Sparkplug: validity replay example, README and contribution proposal.
 - SEAPATH: pinned failure probe, freshness assessor and native unittest patch draft.
 - OPC Foundation: two-call-site stream-length patch and multipart storage regression draft.
-- Shared review-gate tests: `tests/test_community_review_tools.py` (not run).
+- Shared review-gate tests: `tests/test_community_review_tools.py` (39 passed on 2026-12-07; lab gates remain open).
 
 ## 1. Finish the Margo review loop
 

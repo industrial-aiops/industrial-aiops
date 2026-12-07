@@ -8,7 +8,9 @@ registration, outreach or upstream submission is implied by this list.
 
 ## Weekend validation queue — updated 2026-12-02
 
-All further tests are deferred to the weekend.
+Local review-gate tests passed (39) on 2026-12-07 during the authorized merge
+review. Native builds, upstream patch execution and real lab validation remain
+in the weekend queue. Required PR CI is separate.
 [Exact review tasks, source pins, evidence limits and reply draft](community/2026-12-02-weekend-validation.md).
 Order: finish Margo #92/#93, actual Fledge service/plugin capture, Sparkplug
 validity example; continue SEAPATH and OPC Foundation research with local fixtures.
