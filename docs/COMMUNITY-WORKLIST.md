@@ -6,6 +6,27 @@ create a scheduled automation. Actual participation and PR states are recorded i
 existing Tahu #472 and Margo submissions. Planned directions are not completed registrations. No paid membership,
 registration, outreach or upstream submission is implied by this list.
 
+## Weekend validation queue — updated 2026-12-02
+
+Local review-gate tests passed (39) on 2026-12-07 during the authorized merge
+review. Native builds, upstream patch execution and real lab validation remain
+in the weekend queue. Required PR CI is separate.
+[Exact review tasks, source pins, evidence limits and reply draft](community/2026-12-02-weekend-validation.md).
+Order: finish Margo #92/#93, actual Fledge service/plugin capture, Sparkplug
+validity example; continue SEAPATH and OPC Foundation research with local fixtures.
+No new upstream submission is implied.
+
+## Margo #201 contribution entry — 2026-12-03
+
+[Research and proposed acceptance appendix](community/2026-12-03-margo-201-contribution.md).
+Offer the assigned SUP owner a same-version, state-preserving reconfiguration
+fixture. Coordinate desired-state/status mechanics with #156 and the current
+completed read-receipt proposal (#77, adoptedManifestVersion). Keep app downgrade
+compatibility and authorization with the supplier/operator. The 0.34.0 trial was
+new deployment plus explicit deletion, not a reproduced in-place state-loss bug.
+All new environment validation stays in the weekend queue. The offer was posted
+after user approval on 2026-12-03; see the research report for the comment receipt.
+
 ## Margo follow-up queue — 2026-11-24
 
 Recorded while the contributor is traveling without the test environment.
