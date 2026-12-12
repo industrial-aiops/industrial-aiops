@@ -9,12 +9,23 @@
 重要更正：zw008 已有 Tahu #472、Margo CTT #16/#20 等外部提交。
 此前本聊天中“尚未向外部提交”的概括不完整，应以本台账核对结果为准。
 
+## 定向更新：Margo CTT #21 — 2026-12-12
+
+本节仅更新 #21/#18；其余条目仍为上方注明日期的历史 API 快照。
+[#21](https://github.com/margo/conformance_test_toolkit/pull/21) 已推送修复 [`1423179`](https://github.com/margo/conformance_test_toolkit/commit/1423179c5b76958cc9b423414dd89cdd09f96282)，当前 open、未合并。
+四项必改已完成：全局 PAX 元数据、逐 requirement 结果、Registry 超时 NOT RUN、显式 REG-037；每行标题也加入组件名。可选 REG-040 未纳入。
+macOS/arm64、Go 1.26.4：76 个 tests/subtests 通过，race 重复 5 次和 go vet 通过。
+原有 digest-pinned 0.33.0 拒绝、0.34.0 接受回归保留。
+[已发布测试结果](https://github.com/margo/conformance_test_toolkit/pull/21#issuecomment-7646546888)；[详细记录](community/2026-12-12-ctt21-review.md)。
+等待维护者复审；合并后核对 dev 承接与 #18 关闭。无上游 CI、真实 Registry、WFM/设备或完整 CTT 验收结论。
+
 ## 本人提交的上游 PR
 
 | 项目与记录 | 内容 | 当前状态 | 参与身份 | 下一步 |
 |---|---|---|---|---|
 | [margo/conformance_test_toolkit #16](https://github.com/margo/conformance_test_toolkit/pull/16) | CTT 报告记录应用包来源 | merged | author; GitHub 作者 zw008 | 已合入 dev；通过 #17 跟踪 main 的承接 |
 | [margo/conformance_test_toolkit #20](https://github.com/margo/conformance_test_toolkit/pull/20) | 修复 Compose OTEL 参数插值和默认值解析 | merged | author; GitHub 作者 zw008 | 固定新提交重跑 CTT，不改写历史失败结果 |
+| [margo/conformance_test_toolkit #21](https://github.com/margo/conformance_test_toolkit/pull/21) | Compose OCI 格式及归档校验；PAX 元数据、逐 requirement 结果、超时 NOT RUN、REG-037 | open（2026-12-12 核对） | author; GitHub 作者 zw008 | 2026-12-12：1423179 已推送，四项审核意见已修改；76 tests/subtests、race 重复5次、go vet 通过；结果已贴 PR，等待 nitparihar 复审。合并后核对 dev 承接及 #18 关闭；不等于完整 CTT 或设备验收 |
 | [eclipse-tahu/tahu #472](https://github.com/eclipse-tahu/tahu/pull/472) | Python addMetric 默认时间戳按调用时计算 | open | author; GitHub 作者 zw008 | 2026-11-22 用户确认已注册并签署 ECA；GitHub 仍为 11-13 的旧 FAILURE，无 review/评论。官方重验返回 400：hCaptcha challenge response failed；需本人打开官方校验页完成验证码并重新验证，再核对状态；不改提交身份，与 #398 去重 |
 | [fledge-iot/fledge #1748](https://github.com/fledge-iot/fledge/pull/1748) | 补充通知 reason.data 文档、取值方法与单条/窗口边界 | open | author; GitHub 作者 zw008 | 2026-11-18：DCO 通过，无 review/评论；#304 补充原生回调边界验证，实际服务/插件仍待验证 |
 
@@ -28,7 +39,7 @@
 
 | 项目与记录 | 内容 | 当前状态 | 参与身份 | 下一步 |
 |---|---|---|---|---|
-| [margo/conformance_test_toolkit #18](https://github.com/margo/conformance_test_toolkit/issues/18) | CTT 漏检 rc.3 Compose OCI 组件格式 | open | author; GitHub 作者 zw008 | 关注修复并准备错误包/修正包正反样例 |
+| [margo/conformance_test_toolkit #18](https://github.com/margo/conformance_test_toolkit/issues/18) | CTT 漏检 rc.3 Compose OCI 组件格式 | open | author; GitHub 作者 zw008 | 2026-12-12：#21 已推送 1423179，正反样例保留；等待复审/合并后核对 #18 关闭 |
 | [margo/conformance_test_toolkit #19](https://github.com/margo/conformance_test_toolkit/issues/19) | OTEL 插值被误判为非 OTLP exporter | closed | author; GitHub 作者 zw008 | 关联已合并 #20；关闭不等于本地已重测 |
 | [margo/sandbox #490](https://github.com/margo/sandbox/issues/490) | Compose 更新删除命名状态卷 | open | author; GitHub 作者 zw008 | 关注修复并验证审计、密钥及配置保留 |
 | [margo/sandbox #491](https://github.com/margo/sandbox/issues/491) | 错误 servicePort 与 CLI 误报成功 | open | author; GitHub 作者 zw008 | 重跑拒绝参数，分别确认退出码与 WFM 状态 |

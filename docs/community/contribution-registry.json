@@ -28,11 +28,35 @@
     },
     {
       "repo": "margo/conformance_test_toolkit",
+      "number": 21,
+      "kind": "pr",
+      "role": "author",
+      "summary": "Compose OCI 格式及归档校验；PAX 元数据、逐 requirement 结果、超时 NOT RUN、REG-037",
+      "next_action": "2026-12-12：1423179 已推送，四项审核意见已修改；76 tests/subtests、race 重复5次、go vet 通过；结果已贴 PR，等待 nitparihar 复审。合并后核对 dev 承接及 #18 关闭；不等于完整 CTT 或设备验收",
+      "review_followup": {
+        "checked_date": "2026-12-12",
+        "commit": "1423179c5b76958cc9b423414dd89cdd09f96282",
+        "result_comment_url": "https://github.com/margo/conformance_test_toolkit/pull/21#issuecomment-7646546888",
+        "evidence": "docs/community/2026-12-12-ctt21-review.md",
+        "status": "open; awaiting maintainer re-review",
+        "validation": {
+          "platform": "macOS/arm64",
+          "go_version": "1.26.4",
+          "passing_tests_and_subtests": 76,
+          "race_repetitions": 5,
+          "go_vet": "passed",
+          "diff_check": "passed before commit"
+        },
+        "limits": "Local tests only; no upstream CI, live registry, WFM/device or full conformance claim"
+      }
+    },
+    {
+      "repo": "margo/conformance_test_toolkit",
       "number": 18,
       "kind": "issue",
       "role": "author",
       "summary": "CTT 漏检 rc.3 Compose OCI 组件格式",
-      "next_action": "关注修复并准备错误包/修正包正反样例"
+      "next_action": "修复已在 #21 的 1423179 推送并贴本地测试结果；等待复审/合并，随后核对 dev 承接及 #18 关闭；剩余 Archive 规则另行跟踪"
     },
     {
       "repo": "margo/conformance_test_toolkit",

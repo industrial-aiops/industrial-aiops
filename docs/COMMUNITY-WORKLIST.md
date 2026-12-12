@@ -52,8 +52,12 @@ No new upstream submission or hardware/runtime validation is implied.
 - [ ] Follow [MIAF credentials #94](https://github.com/margo/symphony/pull/94)
   (Draft; SVID rotation remains open) and [EasyCLI logs #518](https://github.com/margo/sandbox/issues/518)
   (assigned). Observation only until a concrete uncovered problem is identified.
-- [ ] Track [CTT #21](https://github.com/margo/conformance_test_toolkit/pull/21)
-  review; do not equate the proposal with merged conformance support.
+- [x] CTT #21: address the four required review points in `1423179` and push the original PR (2026-12-12).
+- [x] Preserve digest-pinned 0.33.0 rejection / 0.34.0 acceptance; pass 76 tests/subtests, five race repetitions and go vet locally; post results.
+- [ ] Wait for nitparihar's re-review of [CTT #21](https://github.com/margo/conformance_test_toolkit/pull/21); address any further feedback on the same PR.
+- [ ] After merge, verify the target/dev branch includes the fix and confirm #18 closure; track remaining Archive rules in the separate upstream issue when created. No complete conformance/device acceptance is implied.
+  [Result receipt and exact commands](community/2026-12-12-ctt21-review.md).
+
 
 ## Authorized submissions — 2026-11-17
 
