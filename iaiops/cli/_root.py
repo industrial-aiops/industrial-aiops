@@ -49,6 +49,7 @@ from iaiops.cli.scan import scan_app
 from iaiops.cli.secret import secret_app
 from iaiops.cli.sensor import sensor_app
 from iaiops.cli.serial import serial_app
+from iaiops.cli.shift_brief import shift_brief_cmd
 from iaiops.cli.store import store_app
 from iaiops.cli.tags import tags_app
 from iaiops.cli.verify import verify_app
@@ -179,6 +180,9 @@ def mcp_cmd() -> None:
     from mcp_server.server import main as _mcp_main
 
     _mcp_main()
+
+
+app.command("shift-brief")(shift_brief_cmd)
 
 
 # Un-bypassable audit: govern every registered command (see iaiops.cli._govern).

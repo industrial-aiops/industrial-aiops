@@ -16,9 +16,15 @@ P-A4 pilot/commercial boundaries stay outside this public repository. No new pro
 
 - [x] P-A1 local implementation and focused review: 62 tests passed;
   [contract and evidence](PROCESS-DRIFT.md). Unreleased; full CI/field validation pending.
-- [ ] P-A1b license verification and reproducible simulation benchmark.
-- [ ] P-A2 deterministic shift brief after evaluation inputs are available.
-- [ ] P-A3 explicit customer policy; P-A4 private read-only pilot boundary.
+- [x] P-A1b first bounded simulation evaluation: official V1 terms and three file
+  checksums verified, fixed xmeas_9/run1 normal/IDV13 evaluation replayed. **9h27m
+  post-injection delay**, not early-warning evidence. [Recipe](../demo/process-drift/tep/README.md).
+  Raw/derived TEP files stay outside Git; full-dataset/field validation remains open.
+- [x] P-A2 local deterministic shift brief: TEP drift/quality replay, explicit missing
+  alarm/loop evidence, synthetic complete-composition regression. [Contract](SHIFT-BRIEF.md).
+- [ ] P-A3 blocked on an actual operator/group assessment policy; no guessed ratios.
+  P-A4 internal two-week pilot boundary drafted in the workspace, outside MIT;
+  field access, customer confirmation and outreach are not performed.
 
 ## Community validation — updated 2026-12-07
 

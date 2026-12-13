@@ -1,0 +1,32 @@
+{
+  "schema": "iaiops.tep-source/v1",
+  "dataset_doi": "10.7910/DVN/6C3JR1",
+  "version": "1.0",
+  "checked": "2026-12-13",
+  "terms_url": "https://dataverse.harvard.edu/api/datasets/:persistentId/versions/1.0/customlicense?persistentId=doi:10.7910/DVN/6C3JR1",
+  "terms_label": "Custom Dataset Terms; public-domain dedication with disclaimer and no-endorsement condition",
+  "redistribution_plan": "raw data stays outside repository",
+  "files": [
+    {
+      "name": "TEP_FaultFree_Training.RData",
+      "doi": "10.7910/DVN/6C3JR1/TMBUVJ",
+      "page": "https://dataverse.harvard.edu/file.xhtml?persistentId=doi:10.7910/DVN/6C3JR1/TMBUVJ&version=1.0",
+      "official_md5": "ec126484534331f85001d8c4ebce6d17",
+      "displayed_size_mb": 23.5
+    },
+    {
+      "name": "TEP_FaultFree_Testing.RData",
+      "doi": "10.7910/DVN/6C3JR1/Q4NOFD",
+      "page": "https://dataverse.harvard.edu/file.xhtml?persistentId=doi:10.7910/DVN/6C3JR1/Q4NOFD&version=1.0",
+      "official_md5": "38ad9810fc871026157086ae2c2f0ee9",
+      "displayed_size_mb": 45.1
+    },
+    {
+      "name": "TEP_Faulty_Testing.RData",
+      "doi": "10.7910/DVN/6C3JR1/IL0XP0",
+      "page": "https://dataverse.harvard.edu/file.xhtml?persistentId=doi:10.7910/DVN/6C3JR1/IL0XP0&version=1.0",
+      "official_md5": "556bdb64c83021bc0c5f92e427753565",
+      "displayed_size_mb": 798.1
+    }
+  ]
+}

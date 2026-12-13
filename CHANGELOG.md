@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- Add frozen single-channel drift evaluation with abstention/episode/delay metrics,
+  hashed replay bundles and an optional operator-run TEP converter. Raw data stays
+  local; first simulation score is not evidence of predictive field warning.
+- Add an audited deterministic offline shift brief using existing drift, quality,
+  loop and alarm engines; missing declarations/evidence remain insufficient.
+
 - Add pure frozen-reference slow statistical drift assessment (CUSUM/EWMA and
   robust slope), shared by audited CLI and governed MCP. Bad/unknown evidence
   breaks continuity; thin history abstains. Synthetic local verification only.

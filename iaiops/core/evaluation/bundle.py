@@ -39,12 +39,18 @@ def engine_hashes() -> dict:
     }
 
 
-def export_bundle(out: Path, entries: dict[str, bytes]) -> None:
+def export_bundle(
+    out: Path,
+    entries: dict[str, bytes],
+    *,
+    schema: str = "iaiops.pdm-bundle/v1",
+    additional_engine_hashes: dict | None = None,
+) -> None:
     manifest = {
-        "schema": "iaiops.pdm-bundle/v1",
+        "schema": schema,
         "package_version": __version__,
         "source_state": "local invocation; package metadata alone is not a source revision",
-        "engine_sha256": engine_hashes(),
+        "engine_sha256": {**engine_hashes(), **(additional_engine_hashes or {})},
         "unsigned_inventory": True,
         "files": {
             n: {"sha256": hashlib.sha256(b).hexdigest(), "bytes": len(b)}
@@ -64,7 +70,13 @@ def export_bundle(out: Path, entries: dict[str, bytes]) -> None:
         z.writestr("manifest.json", json_bytes(manifest))
 
 
-def read_evaluation(path: Path) -> tuple[dict, bytes, bytes, bytes]:
+def read_evaluation(
+    path: Path,
+    *,
+    schema: str = "iaiops.pdm-bundle/v1",
+    evaluator=evaluate,
+    additional_engine_hashes: dict | None = None,
+) -> tuple[dict, bytes, bytes, bytes]:
     path = path.expanduser()
     if path.stat().st_size > 8_000_000:
         raise ValueError("Evaluation archive exceeds 8 MB")
@@ -80,8 +92,9 @@ def read_evaluation(path: Path) -> tuple[dict, bytes, bytes, bytes]:
         manifest = json.loads(entries["manifest.json"])
         if (
             not isinstance(manifest, dict)
-            or manifest.get("schema") != "iaiops.pdm-bundle/v1"
-            or manifest.get("engine_sha256") != engine_hashes()
+            or manifest.get("schema") != schema
+            or manifest.get("engine_sha256")
+            != {**engine_hashes(), **(additional_engine_hashes or {})}
         ):
             raise ValueError("Incompatible evaluation engine; rerun with the pinned source")
         if not isinstance(manifest.get("files"), dict) or set(manifest["files"]) != expected - {
@@ -95,7 +108,7 @@ def read_evaluation(path: Path) -> tuple[dict, bytes, bytes, bytes]:
             }:
                 raise ValueError("Evaluation evidence hash mismatch")
         report = json.loads(entries["evaluation.json"])
-        if evaluate(json.loads(entries["input.json"])) != report:
+        if evaluator(json.loads(entries["input.json"])) != report:
             raise ValueError("Evaluation does not reproduce from input")
         return (
             report,

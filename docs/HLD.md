@@ -1459,3 +1459,19 @@ bad evidence breaks monitoring; process changes require a fresh reference.
 Statistical signals and conditional ETA cannot establish cause or physical RUL.
 [Contract and local evidence](PROCESS-DRIFT.md). TEP/public benchmark and actual
 plant validation are separate subsequent gates; protocol levels remain unchanged.
+
+
+## Frozen process evaluation and shift brief — 2026-12-13 (local, unreleased)
+
+MIT offline/single-call correctness: `core/evaluation/drift.py` scores causal
+prefixes under a frozen policy; labels never reach the detector. It reuses the
+bounded unsigned PdM bundle inventory with a separate schema and pinned engine
+fingerprints. Default PdM bundle behavior remains unchanged. The optional RData
+converter is a developer fixture, outside runtime/core dependencies.
+
+`core/reporting/shift.py` composes existing pure engines for supplied replay
+windows. Audited CLI exports bounded deterministic HTML; no device I/O, model,
+automatic point mapping, human confirmation or write-back. Missing alarm/PV/SP/OP
+evidence abstains. This does not implement operator/group control assessment
+ratios or a persistent enterprise shift-delivery service. Pilot/commercial scope
+stays in private/workspace documents under §8.3. [Contract](SHIFT-BRIEF.md).

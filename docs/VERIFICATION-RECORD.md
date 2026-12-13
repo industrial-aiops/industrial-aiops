@@ -1,5 +1,22 @@
 # 验证记录 — what has actually been run, per protocol
 
+## 2026-12-13 — frozen process simulation and deterministic brief
+
+226 local regressions passed across drift/evaluation/brief, existing PdM/baseline,
+CLI/MCP governance, audit origins, alarm/loop/quality and brand isolation. Ruff
+lint/format and Bandit Medium+ passed on changed code. HTML rendering received
+an additional focused check after presentation refinement.
+
+Official TEP V1 files matched official MD5, with actual SHA-256 recorded. Native
+RData conversion and frozen xmeas_9/run1 normal/IDV13 evaluation completed; bundle
+inventory/source/recomputed results replayed. First post-injection signal was
+**9h27m late**, not predictive lead. Four of 192 assessments abstained; zero false
+alert episodes in 54.05 scored normal hours. Single-channel/run scope only.
+TEP brief has drift/quality evidence; alarm and loop mapping remain missing.
+Raw/derived inputs and HTML stay in local workspace testdata, outside Git.
+[Evidence and limits](evidence/process/tep-2026-12-13/README.md).
+No CI, release, plant/device verification or protocol-level change.
+
 ## 2026-12-13 — slow-drift local synthetic regression
 
 P-A1 local candidate, unreleased: 62 focused tests passed (drift, prior baseline,
