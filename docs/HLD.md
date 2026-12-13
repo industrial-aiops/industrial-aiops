@@ -1447,3 +1447,15 @@ for a disposable instance. Source-host metric freshness and opaque callback rece
 remain advisory observations; site semantics and physical health are unconfirmed.
 Development presence, local fixtures and actual service/platform acceptance are
 tracked separately in the community handoff and verification queue.
+
+
+## Slow statistical drift — 2026-12-13 (local, unreleased)
+
+MIT single-call correctness under §8.3: pure `core/brain/drift.py` reuses
+normal-band learning and robust slope primitives. The supplied normal reference
+is frozen; no model, automatic learning, operating-mode inference or device I/O.
+CLI and governed MCP share the engine and existing audit boundaries. Missing or
+bad evidence breaks monitoring; process changes require a fresh reference.
+Statistical signals and conditional ETA cannot establish cause or physical RUL.
+[Contract and local evidence](PROCESS-DRIFT.md). TEP/public benchmark and actual
+plant validation are separate subsequent gates; protocol levels remain unchanged.

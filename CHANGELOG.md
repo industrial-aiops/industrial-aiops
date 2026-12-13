@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Add pure frozen-reference slow statistical drift assessment (CUSUM/EWMA and
+  robust slope), shared by audited CLI and governed MCP. Bad/unknown evidence
+  breaks continuity; thin history abstains. Synthetic local verification only.
+
 - Prepare operator-run community review tools and lab examples for Margo, Fledge,
   Sparkplug, SEAPATH and UA Cloud Library. Runtime validation is deferred; no protocol
   runtime, device-write capability or dependency change.

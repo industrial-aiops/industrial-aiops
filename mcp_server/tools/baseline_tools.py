@@ -1,6 +1,6 @@
 """Conservative baseline MCP tools — "change-log baseline", NOT anomaly detection.
 
-Four low-risk brain tools over the LOCAL SQLite history (``~/.iaiops/data.db``)
+Low-risk brain tools over the LOCAL SQLite history (``~/.iaiops/data.db``)
 and the owner-only baseline store (``~/.iaiops/baselines.json``). No device I/O
 anywhere: ``baseline_learn``/``baseline_check`` read data the operator already
 collected; ``baseline_record_change`` writes only local metadata (an operator
@@ -216,3 +216,30 @@ def baseline_check_in_context(
     return check_in_context(
         samples, contextual, context, margin_mad=margin_mad, sustain_n=sustain_n
     )
+
+
+@mcp.tool()
+@governed_tool(risk_level="low")
+@tool_errors("dict")
+def slow_drift_analysis(
+    reference: list[dict[str, Any]],
+    samples: list[dict[str, Any]],
+    tag: str,
+    max_gap_s: float,
+    lower: Optional[float] = None,
+    upper: Optional[float] = None,
+    changes: Optional[list[dict[str, Any]]] = None,
+) -> dict:
+    """[READ][risk=low] Detect statistical drift from supplied frozen normal history.
+
+    No device I/O, training or physical diagnosis. Supply timestamped good-quality
+    rows, explicit tag and maximum continuous gap in seconds. Requires at least
+    100 normal-reference samples spanning one day, followed by 30 contiguous good
+    monitoring samples. Bad/unknown/blind data resets monitoring; missing evidence
+    is insufficient_data. Optional limits support conditional linear ETA only.
+    Caller declares a common operating regime and unit; this tool does not infer
+    either. Recorded process changes require a new post-change reference.
+    """
+    from iaiops.core.brain.drift import slow_drift
+
+    return slow_drift(reference, samples, tag, max_gap_s, lower, upper, changes=changes)

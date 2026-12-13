@@ -1,5 +1,14 @@
 # 验证记录 — what has actually been run, per protocol
 
+## 2026-12-13 — slow-drift local synthetic regression
+
+P-A1 local candidate, unreleased: 62 focused tests passed (drift, prior baseline,
+contextual baseline and server governance). Shared CLI/MCP engine equivalence and
+CLI failed-audit refusal passed. Changed-code Ruff/format and Bandit Medium+ pass.
+No plant/TEP data, device or live Collector was tested; no protocol level changes.
+[Scope and evidence](PROCESS-DRIFT.md). Full CI and public simulation evaluation
+remain pending, separate from this deterministic synthetic check.
+
 ## Merge review — 2026-12-07
 
 The operator requested review and merge to main. The local isolated review-gate

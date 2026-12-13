@@ -4,6 +4,22 @@
 > ideas land; pull items into a release when picked up. (The HLD these slot into is
 > an internal design doc, not shipped in this repo.)
 
+## Process reasoning sequence — 2026-12-13 (development, unreleased)
+
+P-A1 first: a pure frozen-reference drift engine shared by CLI and governed MCP.
+Use tabular CUSUM, EWMA and timestamp-based slope; invalid quality and gaps reset
+monitoring. Thin/constant reference or insufficient contiguous evidence abstains.
+Signals are statistical observations, not physical causes or calibrated risk.
+Next: P-A1b TEP license/source verification and frozen evaluation, then P-A2 shift
+brief. P-A3 requires a real operator assessment policy before implementation;
+P-A4 pilot/commercial boundaries stay outside this public repository. No new protocol.
+
+- [x] P-A1 local implementation and focused review: 62 tests passed;
+  [contract and evidence](PROCESS-DRIFT.md). Unreleased; full CI/field validation pending.
+- [ ] P-A1b license verification and reproducible simulation benchmark.
+- [ ] P-A2 deterministic shift brief after evaluation inputs are available.
+- [ ] P-A3 explicit customer policy; P-A4 private read-only pilot boundary.
+
 ## Community validation — updated 2026-12-07
 
 [Weekend validation queue](community/2026-12-02-weekend-validation.md).
