@@ -27,10 +27,10 @@ inventory and recomputed evaluation. Deterministic HTML was compared byte-for-by
 with rendering the same input. TEP drift/quality sections have evidence; absent
 alarm log and PV/SP/OP mapping remain `insufficient_data`, all **待人确认**.
 
-Local reusable files:
+Local metadata/cache files (raw files subsequently moved to the lab VM):
 
 - `testdata/tep-v1/{source.json,download-receipts.json,README.md}`
-- three original `.RData` files, unchanged and outside Git;
+- original `.RData` files are now on the lab VM, unchanged and outside Git;
 - `results/dataset.json`, `evaluation.zip`, `shift-input.json`, `shift-brief.html`;
 - local result logs, `artifact-index.json` and persisted `audit/` state.
 
@@ -38,3 +38,29 @@ All results are simulation/replay evidence. No hardware, field-data collection,
 PLC write, formal certification, protocol-level promotion, CI or release occurred.
 [Source/terms review](source-review.md), [recipe](../../../../demo/process-drift/tep/README.md),
 [brief contract](../../../SHIFT-BRIEF.md).
+
+
+## Completed Linux VM migration/replay
+
+At the operator's request, detailed evaluation moved to a 2-vCPU/32-GB Linux VM.
+Original commit `8f2ec47` was imported as a single-commit shallow checkout from an
+offline Git bundle; its worktree stayed clean. Initial archive-only brand gates
+failed because Git's index was absent; original Git metadata was supplied and
+all 226 regressions then passed. No test was skipped or relaxed. Ruff lint/format
+and Bandit Medium+ passed. The optional converter and development dependencies
+remain isolated from installed product/system services.
+
+All three VM source SHA-256s matched the Mac receipts. Native conversion on Linux
+produced the identical normalized-input SHA-256; evaluation metrics matched,
+bundle replay passed and exported HTML matched a fresh render. Audit chain: six
+checked rows, zero unhashed. Conversion: 19.37s, child RSS high water 8198920 KiB
+(~7.8 GiB), one BLAS/OMP thread, nice 10 and 14 GiB address-space cap. Resource
+receipts use Python's standard library after finding the external timer absent;
+the initial setup failure remains preserved in the private lab logs.
+
+Raw data, frozen checkout/environment, offline dependencies, rerun script and
+complete artifacts remain on the VM. After successful verification, 908887717
+bytes of duplicate raw files were removed from the Mac. Private workspace
+`testdata/tep-v1/location.json` is the current location registry; small HTML/ZIP
+receipts are cached locally, all outside Git. See `vm-replay-summary.json` and
+`vm-tests.log` / `vm-lint.log`. No host/IP/credential is required in this public record.

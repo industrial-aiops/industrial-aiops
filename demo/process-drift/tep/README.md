@@ -9,10 +9,14 @@ Review the current versioned terms before downloading. The converter neither
 accepts terms nor downloads files. `source.json` pins the three official file DOIs
 and MD5s; `file_receipt` checks these and computes SHA-256 from actual bytes.
 
-Local raw files and derived inputs/HTML are in the **workspace**, outside every
-Git checkout: `testdata/tep-v1/`. Keep them there; do not stage them. The source
+The private **workspace** location registry is `testdata/tep-v1/location.json`,
+outside every Git checkout. The operator subsequently moved raw files, frozen
+source/environment and detailed reruns to a Linux lab VM to save Mac resources.
+Only small metadata/HTML/evidence caches remain on the Mac. Do not stage data. The source
 review and small result receipts are under `docs/evidence/process/tep-2026-12-13/`.
 No public download credentials, dataset bytes or decoded sample arrays are committed.
+Simulation quality is declared `good` by the adapter; the files do not provide
+actual device quality flags. Bad/unknown-quality behavior is tested synthetically.
 
 ## Frozen recipe
 

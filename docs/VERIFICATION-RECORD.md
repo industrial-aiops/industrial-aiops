@@ -13,7 +13,13 @@ inventory/source/recomputed results replayed. First post-injection signal was
 **9h27m late**, not predictive lead. Four of 192 assessments abstained; zero false
 alert episodes in 54.05 scored normal hours. Single-channel/run scope only.
 TEP brief has drift/quality evidence; alarm and loop mapping remain missing.
-Raw/derived inputs and HTML stay in local workspace testdata, outside Git.
+Detailed replay subsequently completed on a 2-vCPU/32-GB Linux VM at original
+commit 8f2ec47: all 226 regressions and static gates passed. Native normalized
+input and metrics match the Mac, bundle replay and HTML determinism passed,
+and six audit-chain rows verified. Conversion RSS ~7.8 GiB, elapsed 19.37s.
+Raw data/environment now remain on the VM, outside Git; 867 MiB of duplicate
+Mac raw data was removed after SHA-256 and native-replay verification. Private
+workspace testdata keeps the location registry and small result cache.
 [Evidence and limits](evidence/process/tep-2026-12-13/README.md).
 No CI, release, plant/device verification or protocol-level change.
 
