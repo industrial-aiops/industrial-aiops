@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 0.37.0 — 2026-12-13
+
 - Add frozen single-channel drift evaluation with abstention/episode/delay metrics,
   hashed replay bundles and an optional operator-run TEP converter. Raw data stays
   local; first simulation score is not evidence of predictive field warning.
