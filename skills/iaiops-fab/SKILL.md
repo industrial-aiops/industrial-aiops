@@ -73,6 +73,7 @@ description: >-
   **不内置任何 CVE 库**(过期却看着像最新的库比没有更糟),由现场挂载文件、离线可用,每条必须带来源。
   读不出固件报 `version_unknown`,读得出但排不了序报 `version_unparsed` —— 都不算通过;
   公告没提到的设备**不出现在结果里**,那是「未知」不是「没有」。
+- 慢漂移：`slow_drift_analysis` —— 冻结正常参考的 CUSUM/EWMA 与稳健斜率；证据不足拒答，统计信号不确认物理根因。
 - 基线：`baseline_learn` `baseline_check` `baseline_record_change` `baseline_status`
   （change-log 基线：拒学薄历史、只报持续越带、每次告警必引基线样本 —— 非黑盒异常检测）
 - 合规/信创：`compliance_mapping` `compliance_frameworks` `compliance_dengbao_levels`
