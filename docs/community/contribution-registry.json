@@ -96,7 +96,7 @@
       "kind": "comment",
       "role": "commenter",
       "summary": "补充 RS-485 冲突与资源预留用例",
-      "next_action": "观察资源预留语义与维护者回应",
+      "next_action": "2026-12-13 核对：SUP 于 12-04 closed_unmerged；核心拆分后由后续 SUP 承接，不应视为已批准。继续关注资源预留、冲突解决及秘密引用边界",
       "comment_id": 6730346103
     },
     {
@@ -105,7 +105,7 @@
       "kind": "comment",
       "role": "commenter",
       "summary": "询问规范增强与部署衔接",
-      "next_action": "核对后续回应和规范变更",
+      "next_action": "2026-12-13：仍 open；12-11 新讨论支持可选微服务组合。关注 #168 与 core/deployment 拆分，保留卷保留和就绪期限问题；暂无要求本人改码",
       "comment_id": 6730348290
     },
     {
@@ -197,6 +197,22 @@
       "role": "commenter",
       "summary": "提供同版本重配置与审计状态保留的应用供应商验收附录，联动 #156/回执机制",
       "next_action": "已于 2026-12-03 回复；等待 SUP 负责人反馈，未提交实现 PR；测试仍留到周末"
+    },
+    {
+      "repo": "margo/symphony",
+      "number": 92,
+      "kind": "pr",
+      "role": "author",
+      "summary": "并发 bundle 替换与 manifest 版本保护",
+      "next_action": "2026-12-13：已补充源码/测试场景说明（评论 7664137635）；等待回应。固定 Go1.25.10/依赖下载超时，未完成新重跑；非现场测试结果"
+    },
+    {
+      "repo": "margo/symphony",
+      "number": 93,
+      "kind": "pr",
+      "role": "author",
+      "summary": "同名多版本 onboarding 与未就绪包部署拒绝",
+      "next_action": "2026-12-13：无新反馈；仍待精确 EasyCLI/NBI 双版本实验与独立的未就绪包拒绝证据，不重复旧回复"
     }
   ],
   "drafts": [

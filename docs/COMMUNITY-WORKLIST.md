@@ -6,6 +6,20 @@ create a scheduled automation. Actual participation and PR states are recorded i
 existing Tahu #472 and Margo submissions. Planned directions are not completed registrations. No paid membership,
 registration, outreach or upstream submission is implied by this list.
 
+## Margo review sweep — 2026-12-13
+
+[Checked sources, outcomes and limits](community/2026-12-13-margo-followup.md).
+
+- [x] Check own Margo PRs/issues, tracked specification topics and forum topic 43.
+- [x] Reply to Symphony #92 with the pinned concurrent-poll scenario; [receipt](https://github.com/margo/symphony/pull/92#issuecomment-7664137635). This is a source/test clarification, not a fresh passing run.
+- [ ] Retry the pinned #92 original/fixed/race/vet workflow when Go 1.25.10 and Sandbox `64d7a743` downloads are available; this attempt was blocked before test execution.
+- [ ] #93 still needs exact EasyCLI/NBI lab evidence for distinct versions, plus independent incomplete-package refusal. No new maintainer feedback; do not duplicate the existing reply.
+- [x] Confirm specification #237 merged into pre-draft on 2026-12-08.
+- [ ] Validate #237 parameter precedence (user value, then default, otherwise omit), no unresolved null/empty serialization, no carried-forward absent target and explicit empty parameter map. Spec merge alone does not establish Sandbox/client support.
+- [x] Note SUP #66 closed without merge on 2026-12-04; track successor SUPs rather than treating its original proposal as accepted.
+- [ ] Follow SUP #103's 2026-12-11 application-vendor composition discussion and #168; keep named-volume retention/readiness questions open. No request to modify our code was posted.
+- [ ] CTT #21 awaits re-review; #201 awaits response. No new direct change requests or new forum reply at this check.
+
 ## Weekend validation queue — updated 2026-12-02
 
 Local review-gate tests passed (39) on 2026-12-07 during the authorized merge
@@ -41,8 +55,8 @@ No new upstream submission or hardware/runtime validation is implied.
   and [immutability issue #238](https://github.com/margo/specification/issues/238)
   against existing package/component/image receipts. Distinguish digests at each
   layer, tag mutation, and runtime image references; do not claim implementation.
-- [ ] Review [allowEmpty #237](https://github.com/margo/specification/pull/237)
-  for missing/empty/default parameter boundaries; runtime checks await environment.
+- [x] Review [allowEmpty #237](https://github.com/margo/specification/pull/237)
+  merged into pre-draft on 2026-12-08; runtime checks remain in the dated sweep above.
 - [ ] Track CTT tasks [#519](https://github.com/margo/sandbox/issues/519),
   [#520](https://github.com/margo/sandbox/issues/520),
   [#521](https://github.com/margo/sandbox/issues/521),
