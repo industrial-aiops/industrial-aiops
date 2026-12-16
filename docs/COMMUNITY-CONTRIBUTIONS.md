@@ -9,6 +9,13 @@
 重要更正：zw008 已有 Tahu #472、Margo CTT #16/#20 等外部提交。
 此前本聊天中“尚未向外部提交”的概括不完整，应以本台账核对结果为准。
 
+## 定向更新：CTT #21 已合并、剩余规则另建 #22 — 2026-12-16
+
+本节覆盖下方历史快照中的 #21/#18 状态：#21 已合入 **dev**，合并提交 `a3167b23f8f79c43f076a2aa46a4c924d22f0f42`；#18 已关闭。
+[维护者独立复测](https://github.com/margo/conformance_test_toolkit/pull/21#issuecomment-7733407639)确认 `1177fbe` 的 race/vet、REG-022 与 NOT RUN 报告、0.33.0 拒绝及 0.34.0 Compose 检查通过。文档两段历史清理已推送 `ec4f845`。
+按[关闭留言](https://github.com/margo/conformance_test_toolkit/issues/18#issuecomment-7760924498)要求，已创建 [#22](https://github.com/margo/conformance_test_toolkit/issues/22)，逐项列出 REG-026、028、030–034 和建议验收标准。
+#22 是覆盖率跟踪项；未认领实现、未承诺截止时间，也不代表七条规则已实现或发现七个新缺陷。下方日期较早的 open/待复审描述保留为历史记录。
+
 ## 定向更新：Margo follow-up — 2026-12-13
 
 本次仅核对 Margo 跟进项，其余历史快照不更新。

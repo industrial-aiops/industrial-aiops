@@ -6,6 +6,14 @@ create a scheduled automation. Actual participation and PR states are recorded i
 existing Tahu #472 and Margo submissions. Planned directions are not completed registrations. No paid membership,
 registration, outreach or upstream submission is implied by this list.
 
+## CTT completion and remaining coverage — 2026-12-16
+
+- [x] #21 merged into dev as `a3167b2`; #18 closed. Maintainer independently retested `1177fbe` (race/vet, unreadable-archive NOT RUN reporting and released 0.33.0 rejection / 0.34.0 Compose acceptance).
+- [x] Remove both dated follow-up sections from the upstream documentation (`ec4f845`); checks and fixture provenance retained.
+- [x] Create one [remaining-rule tracking issue #22](https://github.com/margo/conformance_test_toolkit/issues/22) at the maintainer's request, covering REG-026, REG-028 and REG-030–034 with proposed acceptance tests.
+- [ ] Await scope/implementation planning on #22. No owner/deadline commitment and no claim that the seven checks are implemented or validated.
+- [ ] Check actual dev/release inclusion before reporting released CTT support; merger into dev does not establish full conformance or device acceptance.
+
 ## Margo review sweep — 2026-12-13
 
 [Checked sources, outcomes and limits](community/2026-12-13-margo-followup.md).
@@ -18,7 +26,7 @@ registration, outreach or upstream submission is implied by this list.
 - [ ] Validate #237 parameter precedence (user value, then default, otherwise omit), no unresolved null/empty serialization, no carried-forward absent target and explicit empty parameter map. Spec merge alone does not establish Sandbox/client support.
 - [x] Note SUP #66 closed without merge on 2026-12-04; track successor SUPs rather than treating its original proposal as accepted.
 - [ ] Follow SUP #103's 2026-12-11 application-vendor composition discussion and #168; keep named-volume retention/readiness questions open. No request to modify our code was posted.
-- [ ] CTT #21 awaits re-review; #201 awaits response. No new direct change requests or new forum reply at this check.
+- [x] CTT #21 re-review completed and merged on 2026-12-16 (see completion entry above); #201 remains awaiting response as of the dated sweep.
 
 ## Weekend validation queue — updated 2026-12-02
 
@@ -68,8 +76,8 @@ No new upstream submission or hardware/runtime validation is implied.
   (assigned). Observation only until a concrete uncovered problem is identified.
 - [x] CTT #21: address the four required review points in `1423179` and push the original PR (2026-12-12).
 - [x] Preserve digest-pinned 0.33.0 rejection / 0.34.0 acceptance; pass 76 tests/subtests, five race repetitions and go vet locally; post results.
-- [ ] Wait for nitparihar's re-review of [CTT #21](https://github.com/margo/conformance_test_toolkit/pull/21); address any further feedback on the same PR.
-- [ ] After merge, verify the target/dev branch includes the fix and confirm #18 closure; track remaining Archive rules in the separate upstream issue when created. No complete conformance/device acceptance is implied.
+- [x] CTT #21 maintainer re-review and dev merge completed (2026-12-16).
+- [x] Confirm #21 merged into dev and #18 closed; remaining Archive rules now tracked in #22. No complete conformance/device acceptance is implied.
   [Result receipt and exact commands](community/2026-12-12-ctt21-review.md).
 
 

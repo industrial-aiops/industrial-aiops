@@ -32,7 +32,7 @@
       "kind": "pr",
       "role": "author",
       "summary": "Compose OCI 格式及归档校验；PAX 元数据、逐 requirement 结果、超时 NOT RUN、REG-037",
-      "next_action": "2026-12-12：1423179 已推送，四项审核意见已修改；76 tests/subtests、race 重复5次、go vet 通过；结果已贴 PR，等待 nitparihar 复审。合并后核对 dev 承接及 #18 关闭；不等于完整 CTT 或设备验收",
+      "next_action": "2026-12-16：已合入 dev（a3167b2）；维护者独立复测 1177fbe 通过，文档清理 ec4f845 完成。#18 已关闭；剩余七条 Archive 规则由 #22 跟踪，无实现承诺或截止时间",
       "review_followup": {
         "checked_date": "2026-12-12",
         "commit": "1423179c5b76958cc9b423414dd89cdd09f96282",
@@ -48,6 +48,14 @@
           "diff_check": "passed before commit"
         },
         "limits": "Local tests only; no upstream CI, live registry, WFM/device or full conformance claim"
+      },
+      "completion": {
+        "checked_date": "2026-12-16",
+        "status": "merged",
+        "target_branch": "dev",
+        "merge_commit": "a3167b23f8f79c43f076a2aa46a4c924d22f0f42",
+        "maintainer_retest_url": "https://github.com/margo/conformance_test_toolkit/pull/21#issuecomment-7733407639",
+        "followup_issue_url": "https://github.com/margo/conformance_test_toolkit/issues/22"
       }
     },
     {
@@ -56,7 +64,7 @@
       "kind": "issue",
       "role": "author",
       "summary": "CTT 漏检 rc.3 Compose OCI 组件格式",
-      "next_action": "修复已在 #21 的 1423179 推送并贴本地测试结果；等待复审/合并，随后核对 dev 承接及 #18 关闭；剩余 Archive 规则另行跟踪"
+      "next_action": "2026-12-16：已由 #21 修复并关闭；不重开。维护者要求的剩余 REG-026/028/030–034 已另建 #22"
     },
     {
       "repo": "margo/conformance_test_toolkit",
@@ -213,6 +221,14 @@
       "role": "author",
       "summary": "同名多版本 onboarding 与未就绪包部署拒绝",
       "next_action": "2026-12-13：无新反馈；仍待精确 EasyCLI/NBI 双版本实验与独立的未就绪包拒绝证据，不重复旧回复"
+    },
+    {
+      "repo": "margo/conformance_test_toolkit",
+      "number": 22,
+      "kind": "issue",
+      "role": "author",
+      "summary": "跟踪剩余七条 Compose Archive 校验及验收标准：REG-026/028/030–034",
+      "next_action": "2026-12-16：按维护者要求创建；等待社区确认范围和安排，无实现认领、截止时间或新缺陷复现声明"
     }
   ],
   "drafts": [
