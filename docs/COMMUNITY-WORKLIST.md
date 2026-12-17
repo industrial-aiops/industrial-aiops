@@ -6,6 +6,39 @@ create a scheduled automation. Actual participation and PR states are recorded i
 existing Tahu #472 and Margo submissions. Planned directions are not completed registrations. No paid membership,
 registration, outreach or upstream submission is implied by this list.
 
+## Symphony #93 / Sandbox #491 implementation follow-up — 2026-12-17
+
+- [x] Inspect latest Symphony main `58f8bb1` and Sandbox main `3239ba39`; the old conversion/port-override paths are superseded upstream.
+- [x] Refresh #93 on main, remove obsolete conversion changes/tests and keep deployment readiness/HTTP error guards. Complete PENDING/FAILED fixtures write rows on original main; candidate `fc7ef8d` rejects them without writes.
+- [x] Manager/vendor tests with race repeated 25 times and vet pass locally; the focused fork Linux/Go 1.25.10 job also passes. Upstream CI approval is separate.
+- [x] Submit [Sandbox #545](https://github.com/margo/sandbox/pull/545) for remaining interactive false success/zero exit and non-interactive set-e cleanup; 7 offline tests pass, with 3 failures on original main.
+- [ ] Await maintainer review of #93/#545; address further comments on the existing PRs.
+- [ ] Fresh latest-main two-release onboarding and real WFM/device refusal checks remain pending: lab SSH to 192.168.1.23 timed out. No new live deployment was attempted.
+
+[Detailed evidence and limits](community/2026-12-17-margo-readiness-cli.md).
+
+## CTT completion and remaining coverage — 2026-12-16
+
+- [x] #21 merged into dev as `a3167b2`; #18 closed. Maintainer independently retested `1177fbe` (race/vet, unreadable-archive NOT RUN reporting and released 0.33.0 rejection / 0.34.0 Compose acceptance).
+- [x] Remove both dated follow-up sections from the upstream documentation (`ec4f845`); checks and fixture provenance retained.
+- [x] Create one [remaining-rule tracking issue #22](https://github.com/margo/conformance_test_toolkit/issues/22) at the maintainer's request, covering REG-026, REG-028 and REG-030–034 with proposed acceptance tests.
+- [ ] Await scope/implementation planning on #22. No owner/deadline commitment and no claim that the seven checks are implemented or validated.
+- [ ] Check release inclusion before reporting released CTT support; dev merge is confirmed but does not establish a published release, full conformance or device acceptance.
+
+## Margo review sweep — 2026-12-13
+
+[Checked sources, outcomes and limits](community/2026-12-13-margo-followup.md).
+
+- [x] Check own Margo PRs/issues, tracked specification topics and forum topic 43.
+- [x] Reply to Symphony #92 with the pinned concurrent-poll scenario; [receipt](https://github.com/margo/symphony/pull/92#issuecomment-7664137635). This is a source/test clarification, not a fresh passing run.
+- [ ] Retry the pinned #92 original/fixed/race/vet workflow when Go 1.25.10 and Sandbox `64d7a743` downloads are available; this attempt was blocked before test execution.
+- [ ] #93 still needs exact EasyCLI/NBI lab evidence for distinct versions, plus independent incomplete-package refusal. No new maintainer feedback; do not duplicate the existing reply.
+- [x] Confirm specification #237 merged into pre-draft on 2026-12-08.
+- [ ] Validate #237 parameter precedence (user value, then default, otherwise omit), no unresolved null/empty serialization, no carried-forward absent target and explicit empty parameter map. Spec merge alone does not establish Sandbox/client support.
+- [x] Note SUP #66 closed without merge on 2026-12-04; track successor SUPs rather than treating its original proposal as accepted.
+- [ ] Follow SUP #103's 2026-12-11 application-vendor composition discussion and #168; keep named-volume retention/readiness questions open. No request to modify our code was posted.
+- [x] CTT #21 re-review completed and merged on 2026-12-16 (see completion entry above); #201 remains awaiting response as of the dated sweep.
+
 ## Weekend validation queue — updated 2026-12-02
 
 Local review-gate tests passed (39) on 2026-12-07 during the authorized merge
@@ -41,8 +74,8 @@ No new upstream submission or hardware/runtime validation is implied.
   and [immutability issue #238](https://github.com/margo/specification/issues/238)
   against existing package/component/image receipts. Distinguish digests at each
   layer, tag mutation, and runtime image references; do not claim implementation.
-- [ ] Review [allowEmpty #237](https://github.com/margo/specification/pull/237)
-  for missing/empty/default parameter boundaries; runtime checks await environment.
+- [x] Review [allowEmpty #237](https://github.com/margo/specification/pull/237)
+  merged into pre-draft on 2026-12-08; runtime checks remain in the dated sweep above.
 - [ ] Track CTT tasks [#519](https://github.com/margo/sandbox/issues/519),
   [#520](https://github.com/margo/sandbox/issues/520),
   [#521](https://github.com/margo/sandbox/issues/521),
@@ -54,8 +87,8 @@ No new upstream submission or hardware/runtime validation is implied.
   (assigned). Observation only until a concrete uncovered problem is identified.
 - [x] CTT #21: address the four required review points in `1423179` and push the original PR (2026-12-12).
 - [x] Preserve digest-pinned 0.33.0 rejection / 0.34.0 acceptance; pass 76 tests/subtests, five race repetitions and go vet locally; post results.
-- [ ] Wait for nitparihar's re-review of [CTT #21](https://github.com/margo/conformance_test_toolkit/pull/21); address any further feedback on the same PR.
-- [ ] After merge, verify the target/dev branch includes the fix and confirm #18 closure; track remaining Archive rules in the separate upstream issue when created. No complete conformance/device acceptance is implied.
+- [x] CTT #21 maintainer re-review and dev merge completed (2026-12-16).
+- [x] Confirm #21 merged into dev and #18 closed; remaining Archive rules now tracked in #22. No complete conformance/device acceptance is implied.
   [Result receipt and exact commands](community/2026-12-12-ctt21-review.md).
 
 

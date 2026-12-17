@@ -1,6 +1,6 @@
 # 社区贡献与 PR 跟踪台账
 
-最后核对：2026-11-22 09:49:16（Asia/Shanghai）。
+全量 API 快照核对：2026-11-22 09:49:16（Asia/Shanghai）；后续定向更新按下方日期记录。
 
 只读 GitHub API 快照；不是实时状态，也不是账号全部活动清单。
 合并按 merged_at 判断，closed 不自动算合并；自身 PR、他人承接 PR、
@@ -8,6 +8,29 @@
 
 重要更正：zw008 已有 Tahu #472、Margo CTT #16/#20 等外部提交。
 此前本聊天中“尚未向外部提交”的概括不完整，应以本台账核对结果为准。
+
+## 定向更新：部署就绪与 CLI 剩余修复 — 2026-12-17
+
+[Symphony #93](https://github.com/margo/symphony/pull/93) 已更新为基于当前 main 的部署就绪保护，转换相关改动已被上游替代并移除，提交 `fc7ef8d`。本地 race25次/vet 和 fork Linux focused job 通过；尚未合并。
+[Sandbox #545](https://github.com/margo/sandbox/pull/545) 已提交 `fa0e9cb`，补齐 #491 关闭后仍存在的交互错误传播和非交互清理边界；7项离线测试通过，原 main 对照3项失败。
+Sandbox #490 已因更新流程尚不支持而关闭，状态卷保留不算已修复，后续通过 specification #201 跟踪。
+[详细记录](community/2026-12-17-margo-readiness-cli.md)。当前实验机 SSH 超时，最新 main 的真实双版本 onboarding/WFM/device 复测仍待完成；历史现场数据不改写为新版本实测。
+
+## 定向更新：CTT #21 已合并、剩余规则另建 #22 — 2026-12-16
+
+本节覆盖下方历史快照中的 #21/#18 状态：#21 已合入 **dev**，合并提交 `a3167b23f8f79c43f076a2aa46a4c924d22f0f42`；#18 已关闭。
+[维护者独立复测](https://github.com/margo/conformance_test_toolkit/pull/21#issuecomment-7733407639)确认 `1177fbe` 的 race/vet、REG-022 与 NOT RUN 报告、0.33.0 拒绝及 0.34.0 Compose 检查通过。文档两段历史清理已推送 `ec4f845`。
+按[关闭留言](https://github.com/margo/conformance_test_toolkit/issues/18#issuecomment-7760924498)要求，已创建 [#22](https://github.com/margo/conformance_test_toolkit/issues/22)，逐项列出 REG-026、028、030–034 和建议验收标准。
+#22 是覆盖率跟踪项；未认领实现、未承诺截止时间，也不代表七条规则已实现或发现七个新缺陷。下方日期较早的 open/待复审描述保留为历史记录。
+
+## 定向更新：Margo follow-up — 2026-12-13
+
+本次仅核对 Margo 跟进项，其余历史快照不更新。
+Symphony #92/#93、CTT #21 仍 open，无新的直接修改要求。
+[#92 场景说明已补发](https://github.com/margo/symphony/pull/92#issuecomment-7664137635)；新重跑因工具链/依赖下载超时未执行，不新增通过结论。
+规范 #237 已于 12-08 合入 pre-draft；SUP #66 于 12-04 关闭但未合并，不能算正式接受。
+SUP #103 在 12-11 新增应用供应商组合场景讨论；#201 与论坛 topic 43 暂无新回复。
+[详细来源与后续任务](community/2026-12-13-margo-followup.md)。
 
 ## 定向更新：Margo CTT #21 — 2026-12-12
 
