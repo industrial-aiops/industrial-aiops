@@ -9,6 +9,12 @@
 重要更正：zw008 已有 Tahu #472、Margo CTT #16/#20 等外部提交。
 此前本聊天中“尚未向外部提交”的概括不完整，应以本台账核对结果为准。
 
+## 定向更新：部署就绪与 CLI 剩余修复 — 2026-12-17
+
+[Symphony #93](https://github.com/margo/symphony/pull/93) 已更新为基于当前 main 的部署就绪保护，转换相关改动已被上游替代并移除，提交 `fc7ef8d`。本地 race25次/vet 和 fork Linux focused job 通过；尚未合并。
+[Sandbox #545](https://github.com/margo/sandbox/pull/545) 已提交 `fa0e9cb`，补齐 #491 关闭后仍存在的交互错误传播和非交互清理边界；7项离线测试通过，原 main 对照3项失败。
+[详细记录](community/2026-12-17-margo-readiness-cli.md)。当前实验机 SSH 超时，最新 main 的真实双版本 onboarding/WFM/device 复测仍待完成；历史现场数据不改写为新版本实测。
+
 ## 定向更新：CTT #21 已合并、剩余规则另建 #22 — 2026-12-16
 
 本节覆盖下方历史快照中的 #21/#18 状态：#21 已合入 **dev**，合并提交 `a3167b23f8f79c43f076a2aa46a4c924d22f0f42`；#18 已关闭。

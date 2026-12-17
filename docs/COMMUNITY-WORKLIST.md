@@ -6,6 +6,17 @@ create a scheduled automation. Actual participation and PR states are recorded i
 existing Tahu #472 and Margo submissions. Planned directions are not completed registrations. No paid membership,
 registration, outreach or upstream submission is implied by this list.
 
+## Symphony #93 / Sandbox #491 implementation follow-up — 2026-12-17
+
+- [x] Inspect latest Symphony main `58f8bb1` and Sandbox main `3239ba39`; the old conversion/port-override paths are superseded upstream.
+- [x] Refresh #93 on main, remove obsolete conversion changes/tests and keep deployment readiness/HTTP error guards. Complete PENDING/FAILED fixtures write rows on original main; candidate `fc7ef8d` rejects them without writes.
+- [x] Manager/vendor tests with race repeated 25 times and vet pass locally; the focused fork Linux/Go 1.25.10 job also passes. Upstream CI approval is separate.
+- [x] Submit [Sandbox #545](https://github.com/margo/sandbox/pull/545) for remaining interactive false success/zero exit and non-interactive set-e cleanup; 7 offline tests pass, with 3 failures on original main.
+- [ ] Await maintainer review of #93/#545; address further comments on the existing PRs.
+- [ ] Fresh latest-main two-release onboarding and real WFM/device refusal checks remain pending: lab SSH to 192.168.1.23 timed out. No new live deployment was attempted.
+
+[Detailed evidence and limits](community/2026-12-17-margo-readiness-cli.md).
+
 ## CTT completion and remaining coverage — 2026-12-16
 
 - [x] #21 merged into dev as `a3167b2`; #18 closed. Maintainer independently retested `1177fbe` (race/vet, unreadable-archive NOT RUN reporting and released 0.33.0 rejection / 0.34.0 Compose acceptance).

@@ -88,7 +88,7 @@
       "kind": "issue",
       "role": "author",
       "summary": "错误 servicePort 与 CLI 误报成功",
-      "next_action": "重跑拒绝参数，分别确认退出码与 WFM 状态"
+      "next_action": "原 issue 已关闭；main 非交互错误检查已存在，交互误报成功和 set-e 清理缺口由新 PR #545 补齐；7项离线测试通过，待复审及真实环境验证"
     },
     {
       "repo": "margo/specification",
@@ -219,8 +219,8 @@
       "number": 93,
       "kind": "pr",
       "role": "author",
-      "summary": "同名多版本 onboarding 与未就绪包部署拒绝",
-      "next_action": "2026-12-13：无新反馈；仍待精确 EasyCLI/NBI 双版本实验与独立的未就绪包拒绝证据，不重复旧回复"
+      "summary": "基于最新 main 收窄为部署就绪保护；HTTP 409/400 与零写入回归",
+      "next_action": "2026-12-17：fc7ef8d 已推送，目标改为 main；过时转换改动已移除。本地 manager/vendor race25次/vet 与 fork Linux focused job 通过；等待复审。实验机 SSH 超时，最新 main 双版本现场复测仍待完成"
     },
     {
       "repo": "margo/conformance_test_toolkit",
@@ -229,6 +229,14 @@
       "role": "author",
       "summary": "跟踪剩余七条 Compose Archive 校验及验收标准：REG-026/028/030–034",
       "next_action": "2026-12-16：按维护者要求创建；等待社区确认范围和安排，无实现认领、截止时间或新缺陷复现声明"
+    },
+    {
+      "repo": "margo/sandbox",
+      "number": 545,
+      "kind": "pr",
+      "role": "author",
+      "summary": "EasyCLI 交互部署失败传播与非交互 set-e 临时文件清理",
+      "next_action": "2026-12-17：已提交 fa0e9cb；7项离线测试、bash -n、ShellCheck error级及 diff检查通过；原 main 三项回归失败。等待维护者复审，不重开 #491"
     }
   ],
   "drafts": [
