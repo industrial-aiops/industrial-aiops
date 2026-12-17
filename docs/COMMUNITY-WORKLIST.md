@@ -23,7 +23,7 @@ registration, outreach or upstream submission is implied by this list.
 - [x] Remove both dated follow-up sections from the upstream documentation (`ec4f845`); checks and fixture provenance retained.
 - [x] Create one [remaining-rule tracking issue #22](https://github.com/margo/conformance_test_toolkit/issues/22) at the maintainer's request, covering REG-026, REG-028 and REG-030–034 with proposed acceptance tests.
 - [ ] Await scope/implementation planning on #22. No owner/deadline commitment and no claim that the seven checks are implemented or validated.
-- [ ] Check actual dev/release inclusion before reporting released CTT support; merger into dev does not establish full conformance or device acceptance.
+- [ ] Check release inclusion before reporting released CTT support; dev merge is confirmed but does not establish a published release, full conformance or device acceptance.
 
 ## Margo review sweep — 2026-12-13
 
