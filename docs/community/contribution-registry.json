@@ -80,7 +80,7 @@
       "kind": "issue",
       "role": "author",
       "summary": "Compose 更新删除命名状态卷",
-      "next_action": "关注修复并验证审计、密钥及配置保留"
+      "next_action": "2026-12-16 已关闭：理由为 Sandbox 不支持更新流程，不等于状态卷保留问题已修复；通过 specification #201 跟踪升级/重配置与审计状态保留验收"
     },
     {
       "repo": "margo/sandbox",

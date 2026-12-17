@@ -13,6 +13,7 @@
 
 [Symphony #93](https://github.com/margo/symphony/pull/93) 已更新为基于当前 main 的部署就绪保护，转换相关改动已被上游替代并移除，提交 `fc7ef8d`。本地 race25次/vet 和 fork Linux focused job 通过；尚未合并。
 [Sandbox #545](https://github.com/margo/sandbox/pull/545) 已提交 `fa0e9cb`，补齐 #491 关闭后仍存在的交互错误传播和非交互清理边界；7项离线测试通过，原 main 对照3项失败。
+Sandbox #490 已因更新流程尚不支持而关闭，状态卷保留不算已修复，后续通过 specification #201 跟踪。
 [详细记录](community/2026-12-17-margo-readiness-cli.md)。当前实验机 SSH 超时，最新 main 的真实双版本 onboarding/WFM/device 复测仍待完成；历史现场数据不改写为新版本实测。
 
 ## 定向更新：CTT #21 已合并、剩余规则另建 #22 — 2026-12-16
