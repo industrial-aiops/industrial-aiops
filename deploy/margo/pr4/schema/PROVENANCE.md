@@ -12,3 +12,6 @@ ae73f79bc459bede7393268164b61148fea81513. Review its application-description.md,
 application-registry.md and observability/collecting-workload-observability-data.md.
 Core structural validation and our bounded package checks are not full Compose,
 MIAF, platform interoperability or certification tests.
+
+The scoped .gitattributes entries preserve upstream bytes and permit their
+existing trailing whitespace only; SHA-256 tests still detect any content change.
