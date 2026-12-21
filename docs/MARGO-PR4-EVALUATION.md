@@ -28,6 +28,12 @@ The runtime image is the unchanged official 0.37.0 factory index, digest-pinned.
 
 ## Delivered and pending
 
+[PR #308](https://github.com/industrial-aiops/industrial-aiops/pull/308) tracks source
+integration. Its implementation commit `ca6b139` passed all six repository CI jobs.
+A separate source review rebuilt the delivery and matched the recorded tarball
+SHA-256 and both OCI manifest digests. Source integration does not publish or
+sign the evaluation artifacts and does not complete external platform acceptance.
+
 See the [English standalone demo guide](../deploy/margo/pr4/README.md) and
 [working queue](COMMUNITY-WORKLIST.md). The builder emits two OCI layouts plus a
 delivery tarball and content hashes. It publishes nothing and does not sign the

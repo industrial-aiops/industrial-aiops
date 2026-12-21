@@ -10,6 +10,8 @@ registration, outreach or upstream submission is implied by this list.
 
 [Difference assessment](MARGO-PR4-EVALUATION.md) and [English demo/setup guide](../deploy/margo/pr4/README.md).
 
+- [x] Review [PR #308](https://github.com/industrial-aiops/industrial-aiops/pull/308): independently rebuild the delivery kit and match its recorded SHA-256 and both OCI manifest digests. All six CI jobs passed for implementation commit `ca6b139`; source integration is tracked by that PR. Artifact publication and vendor acceptance remain separate gates.
+
 - [x] Pin PR4 core `21f6129` and Compose `ae73f79`; record source hashes/license and inspect actual rc.3 rejection under the PR4 schema.
 - [x] Prepare separate `0.37.0-pr4.1` evaluation descriptor/profile, digest-pinned official 0.37.0 runtime and deterministic OCI-layout/delivery-kit builder.
 - [x] Include all config assets; use isolated named state, no network/ports/secrets, and a scripted synthetic evidence workflow through the existing governed CLI.

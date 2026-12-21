@@ -2,6 +2,12 @@
 
 ## Margo PR4 evaluation preparation — application supplier
 
+Source review for [PR #308](https://github.com/industrial-aiops/industrial-aiops/pull/308)
+reproduced the recorded delivery SHA-256 and both OCI manifest digests from a new
+output directory. All six repository CI jobs passed for `ca6b139`
+([run](https://github.com/industrial-aiops/industrial-aiops/actions/runs/50715755935)).
+The preparation results and external acceptance limits below remain distinct.
+
 Separate `0.37.0-pr4.1` candidate: pinned PR4 core/Compose sources, schema controls,
 23 focused/package regressions and static checks passed. ORAS 1.2.0 reads/pulls both
 prepared OCI layouts. Official immutable 0.37.0 runtime signature verified with
