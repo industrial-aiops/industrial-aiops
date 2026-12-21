@@ -1,5 +1,9 @@
 # `deploy/margo/` — iaiops as a Margo edge application
 
+For the separately versioned PR4 evaluation kit, use the [English setup/demo guide](pr4/README.md)
+and [difference assessment](../../docs/MARGO-PR4-EVALUATION.md). It includes prepared OCI layouts
+and local verification; registry publication and multi-vendor acceptance remain pending.
+
 > **Status: packaged + signed, but NOT Margo-compliant yet.** iaiops ships as a [Margo](https://margo.org/)-style
 > edge application: per-profile signed OCI images on GHCR + a signed OCI application package
 > (with a signed GitHub release tarball as a mirror), descriptor built to Margo `v1.0.0-rc.3`.

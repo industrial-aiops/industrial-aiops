@@ -1,0 +1,39 @@
+services:
+  iaiops-pr4-eval:
+    image: ghcr.io/industrial-aiops/iaiops@sha256:37543749590665e3897be8235a3e4b05dae3559eb66fa4c89203635bd5f81be4
+    entrypoint: [python, /opt/iaiops-eval/entrypoint.py]
+    network_mode: none
+    read_only: true
+    user: "10001:10001"
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    tmpfs: [/tmp]
+    environment:
+      IAIOPS_HOME: /home/iaiops/.iaiops
+      IAIOPS_NO_EGRESS: "1"
+      OTEL_METRICS_EXPORTER: none
+    configs:
+      - source: eval-entrypoint
+        target: /opt/iaiops-eval/entrypoint.py
+      - source: eval-runner
+        target: /opt/iaiops-eval/run_demo.py
+      - source: eval-dataset
+        target: /opt/iaiops-eval/dataset.json
+    volumes:
+      - iaiops-pr4-eval-state:/home/iaiops/.iaiops
+    restart: "no"
+    healthcheck:
+      test: [CMD, python, /opt/iaiops-eval/entrypoint.py, --check]
+      interval: 10s
+      timeout: 5s
+      start_period: 30s
+      retries: 6
+configs:
+  eval-entrypoint:
+    file: ./fixtures/entrypoint.py
+  eval-runner:
+    file: ./fixtures/run_demo.py
+  eval-dataset:
+    file: ./fixtures/dataset.json
+volumes:
+  iaiops-pr4-eval-state:

@@ -268,6 +268,9 @@ jobs:
       - name: Validate against the vendored Margo v1.0.0-rc.3 schema
         run: ./scripts/margo_validate.sh
 
+      - name: Validate the separate PR4 evaluation descriptor and controls
+        run: ./scripts/margo_pr4_validate.sh
+
       # Advisory: tells us the spec moved, never fails somebody's PR. Re-vendor
       # deliberately (copy the files, bump the commit in PROVENANCE.md, re-run).
       - name: Upstream schema drift (advisory)

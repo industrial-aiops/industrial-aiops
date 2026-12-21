@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Prepare a separate Margo PR4 offline evaluation kit, pinned schema/Compose
+  provenance, reproducible OCI layouts and English setup/demo instructions.
+  Local package/container verification only; multi-vendor acceptance pending.
+
 ## 0.37.0 — 2026-12-13
 
 - Add frozen single-channel drift evaluation with abstention/episode/delay metrics,
