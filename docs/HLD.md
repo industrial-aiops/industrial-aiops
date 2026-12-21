@@ -1475,3 +1475,17 @@ automatic point mapping, human confirmation or write-back. Missing alarm/PV/SP/O
 evidence abstains. This does not implement operator/group control assessment
 ratios or a persistent enterprise shift-delivery service. Pilot/commercial scope
 stays in private/workspace documents under §8.3. [Contract](SHIFT-BRIEF.md).
+
+
+## Margo PR4 application-supplier evaluation
+
+`deploy/margo/pr4/` and `scripts/margo_pr4_package.py` provide a separately
+versioned evaluation delivery using the published immutable 0.37.0 runtime.
+The offline workload reuses the existing governed evaluation/confirmation CLI;
+its mounted scripts are test fixtures, not replacement engine modules. It adds
+no public MCP tool, protocol connector, model dependency or device-write path.
+The PR4 core schema and Compose supplemental specification are independently
+pinned. OCI layouts are prepared without publication/signing. WFM/Target MIAF,
+placement and actual multi-vendor acceptance are external gates; local Docker
+and a scripted reviewer establish neither physical semantics nor certification.
+[Assessment, boundaries and evidence](MARGO-PR4-EVALUATION.md).

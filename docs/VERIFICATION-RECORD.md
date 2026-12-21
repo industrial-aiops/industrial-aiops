@@ -1,5 +1,16 @@
 # 验证记录 — what has actually been run, per protocol
 
+## Margo PR4 evaluation preparation — application supplier
+
+Separate `0.37.0-pr4.1` candidate: pinned PR4 core/Compose sources, schema controls,
+23 focused/package regressions and static checks passed. ORAS 1.2.0 reads/pulls both
+prepared OCI layouts. Official immutable 0.37.0 runtime signature verified with
+the committed public key and default cosign checks. Docker 27.5.1 Linux/aarch64
+ran the no-network synthetic CLI fixture, refused premature confirmation and
+preserved receipts/ZIP hashes across restart; temporary container/volume removed.
+No new artifact publication/signature, Margo WFM/Target pairing, MIAF, Collector
+or live-device acceptance. [Receipts and limits](evidence/margo/pr4-evaluation/README.md).
+
 ## 2026-12-13 — frozen process simulation and deterministic brief
 
 226 local regressions passed across drift/evaluation/brief, existing PdM/baseline,

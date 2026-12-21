@@ -1,0 +1,14 @@
+{
+  "schema": "Core PR4 positive/negative upstream controls and evaluation descriptor passed; legacy rc.3 descriptor rejected for old fields/missing key",
+  "pytest": "23 passed (PR4 delivery/evidence + existing Margo package regression)",
+  "ruff": "lint and format passed",
+  "bandit": "Medium+ zero on new Python code",
+  "shell": "bash -n and ShellCheck error-level passed",
+  "runtime_signature": "cosign verify --key deploy/margo/cosign.pub passed with default checks; bundled transparency-log proof verified offline",
+  "runtime_component_identity": "Tested Compose tar.gz bytes equal final delivery archive bytes",
+  "oras_layout_identity": "ORAS 1.2.0 pulled margo.yaml and iaiops-pr4-eval.tar.gz from final layouts; both exactly match prepared bytes",
+  "oci_publication": "NOT RUN",
+  "multi_vendor_wfm_target": "NOT RUN",
+  "collector": "NOT RUN",
+  "mcp_socket": "NOT RUN"
+}

@@ -6,6 +6,25 @@ create a scheduled automation. Actual participation and PR states are recorded i
 existing Tahu #472 and Margo submissions. Planned directions are not completed registrations. No paid membership,
 registration, outreach or upstream submission is implied by this list.
 
+## PR4 evaluation / Plugfest preparation
+
+[Difference assessment](MARGO-PR4-EVALUATION.md) and [English demo/setup guide](../deploy/margo/pr4/README.md).
+
+- [x] Pin PR4 core `21f6129` and Compose `ae73f79`; record source hashes/license and inspect actual rc.3 rejection under the PR4 schema.
+- [x] Prepare separate `0.37.0-pr4.1` evaluation descriptor/profile, digest-pinned official 0.37.0 runtime and deterministic OCI-layout/delivery-kit builder.
+- [x] Include all config assets; use isolated named state, no network/ports/secrets, and a scripted synthetic evidence workflow through the existing governed CLI.
+- [x] Pass PR4 core schema controls, 23 focused/package regressions and static checks; independently read/pull both OCI layouts with ORAS 1.2.0.
+- [x] Verify the runtime image signature with the committed public key; replay the official image on local Docker, verify health/evidence and unchanged restart receipts, export evidence and remove only the temporary project/volume.
+- [x] Prepare English instructions, a short demo script and an empty two-vendor acceptance template. Empty pairing fields are NOT RUN, not local Docker results.
+- [ ] Agree registry namespace and trust/signing policy; transfer, sign and verify the evaluation artifacts. Prepared OCI references are not currently published by this work.
+- [ ] Obtain one independent WFM/Workload Target pairing, then a second vendor pair; verify onboarding/install/status/cleanup against identical digests.
+- [ ] Confirm architecture, Compose configs, writable volume and MIAF trust/identity setup with each platform supplier. Core schema success is not MIAF or platform acceptance.
+- [ ] Separately validate MCP access/secret provisioning, Collector endpoint injection/reception and platform/container observability; this offline candidate exports no metrics.
+- [ ] Run same-version reconfiguration/audit retention only where explicitly supported (#201); a local container restart is not upgrade/rollback evidence.
+- [ ] Confirm Plugfest registration deadline and participation details with organizers before scheduling attendance; no registration or outreach performed here.
+
+[Local verification and artifact identities](evidence/margo/pr4-evaluation/README.md).
+
 ## Symphony #93 / Sandbox #491 implementation follow-up — 2026-12-17
 
 - [x] Inspect latest Symphony main `58f8bb1` and Sandbox main `3239ba39`; the old conversion/port-override paths are superseded upstream.

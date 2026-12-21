@@ -4,6 +4,15 @@
 > ideas land; pull items into a release when picked up. (The HLD these slot into is
 > an internal design doc, not shipped in this repo.)
 
+## Margo PR4 evaluation candidate
+
+Separate application-supplier evaluation `0.37.0-pr4.1` reuses the unchanged
+published iaiops 0.37.0 runtime. [Difference assessment](MARGO-PR4-EVALUATION.md)
+and [working queue](COMMUNITY-WORKLIST.md). Core schema, local OCI/package checks
+and local Docker evidence do not establish cross-vendor WFM/Target compatibility.
+Publication/signing of evaluation artifacts, MIAF/platform pairing, Collector
+reception and supported lifecycle acceptance remain open. No new protocol/tool.
+
 ## Process reasoning sequence — 2026-12-13 (0.37.0 release scope)
 
 P-A1 first: a pure frozen-reference drift engine shared by CLI and governed MCP.
