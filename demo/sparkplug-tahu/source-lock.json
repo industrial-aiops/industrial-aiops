@@ -1,0 +1,8 @@
+{
+  "upstream_commit": "5736e404889d4b95910613040a99ba79589ffb13",
+  "source_sha256": {
+    "sparkplug_b.py": "87f6136977f7e39dbfea9df3d6f36ccd88d7dae12e9b46433187598ff5e33b11",
+    "sparkplug_b_pb2.py": "8297b74e5499befc42469c21714a9bb61e05e75e042e43589f1e4514bb4f2e41",
+    "array_packer.py": "4854506d19210e5106877a2d9c44316610fd75c544ddc68931d7f18fc058206b"
+  }
+}

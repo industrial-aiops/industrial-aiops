@@ -1,5 +1,9 @@
 # Industrial-AIOps — Roadmap (pending features)
 
+Current #295 overlap and live acceptance gaps: [review](community/PR295-REVIEW.md).
+Independent eKuiper/Tahu demos stay Draft; parent-death/history/readiness core fixes
+are already released. Current contribution states: [ledger](COMMUNITY-CONTRIBUTIONS.md).
+
 > Backlog of features to add over time. Grouped by priority. Add to this list as
 > ideas land; pull items into a release when picked up. (The HLD these slot into is
 > an internal design doc, not shipped in this repo.)
@@ -1101,6 +1105,18 @@ over this window, with who confirmed what, signed" — is `iaiops-enterprise` E8
   master password (read from `IAIOPS_NEW_MASTER_PASSWORD`, never argv).
 
 ## Ecosystem / edge packaging (Margo)
+
+The 13–19 November community workstreams (LF Energy listing, eKuiper examples,
+Tahu interoperability and Margo follow-up) are tracked in
+[`COMMUNITY-INTEGRATION-HLD.md`](COMMUNITY-INTEGRATION-HLD.md). The first software
+smokes live under `demo/ekuiper` and `demo/sparkplug-tahu`; wider coverage remains
+open as described there.
+
+**2026-11-13 scope correction:** the sandbox maintainer confirmed that workload
+update is not currently specified or implemented; fresh deployment and removal
+are the supported operations. The trial below verified both. In-place update is
+a future capability, rather than a blocker for that supported-operation trial.
+See [sandbox #490 clarification](https://github.com/margo/sandbox/issues/490#issuecomment-6815806491).
 > Positioning + gap in `docs/MARGO-ALIGNMENT.md`. iaiops is a natural **Margo edge application**
 > (governed, neutral, air-gap friendly). **NOT Margo-compliant yet** — packaging is delivered and
 > the official Application Supplier CTT passed on Ubuntu 24.04 for 0.33.0; the
