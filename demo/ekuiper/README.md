@@ -1,6 +1,6 @@
 # iaiops → MQTT → LF Edge eKuiper
 
-This integration uses the released iaiops 0.34.0 governed `uns_publish` tool and
+This integration uses the released iaiops 0.37.0 governed `uns_publish` tool and
 eKuiper 2.4.2. It publishes already-read, **simulated** meter points to a local
 broker, selects operator-declared good-quality points, and computes two-second
 processing-time windows. No OT device or control channel is involved.
@@ -12,7 +12,7 @@ input `tags` dictionary is not copied. Human point semantics remain operator dec
 
 ## Run
 
-1. Install `iaiops[mqtt]==0.34.0` in a dedicated Python environment.
+1. Install `iaiops[mqtt]==0.37.0` in a dedicated Python environment.
 2. Run a local test broker on loopback port 18883 with anonymous access confined
    to this isolated lab. Run the checksum-verified official eKuiper 2.4.2 release
    with `MQTT_SOURCE__DEFAULT__SERVER=tcp://127.0.0.1:18883` and its REST API on

@@ -38,7 +38,7 @@
         "commit": "1423179c5b76958cc9b423414dd89cdd09f96282",
         "result_comment_url": "https://github.com/margo/conformance_test_toolkit/pull/21#issuecomment-7646546888",
         "evidence": "docs/community/2026-12-12-ctt21-review.md",
-        "status": "open; awaiting maintainer re-review",
+        "status": "historical review completed; merged into dev, see completion",
         "validation": {
           "platform": "macOS/arm64",
           "go_version": "1.26.4",
@@ -122,7 +122,13 @@
       "kind": "pr",
       "role": "author",
       "summary": "Python addMetric 默认时间戳按调用时计算",
-      "next_action": "2026-11-22 用户确认已注册并签署 ECA；GitHub 仍为 11-13 的旧 FAILURE，无 review/评论。官方重验返回 400：hCaptcha challenge response failed；需本人打开官方校验页完成验证码并重新验证，再核对状态；不改提交身份，与 #398 去重"
+      "next_action": "ECA 已通过：eclipsefdn/eca SUCCESS（2026-12-02 检查）；PR 仍 open，等待维护者 review。无需重复注册或重签 ECA；后续与 #398 去重",
+      "legal_check": {
+        "context": "eclipsefdn/eca",
+        "state": "SUCCESS",
+        "checked_at": "2026-12-25",
+        "last_run": "2026-12-02T06:21:24Z"
+      }
     },
     {
       "repo": "industrial-aiops/industrial-aiops",
@@ -130,7 +136,7 @@
       "kind": "pr",
       "role": "author",
       "summary": "初始 eKuiper/Tahu 互操作试验",
-      "next_action": "审查与后续试验重叠；Draft 不等于交付"
+      "next_action": "已同步 main 0.37.0；独立编码器六项回归及现有 Sparkplug/tap 合计82项通过。保留 Draft，真实 broker/eKuiper、新增设备路径、重连/event-time/TLS 验证待完成；详见 community/PR295-REVIEW.md"
     },
     {
       "repo": "industrial-aiops/industrial-aiops",
@@ -146,7 +152,7 @@
       "kind": "pr",
       "role": "author",
       "summary": "父节点 NDEATH 拒绝设备缓存、外部 Tahu 报文回归",
-      "next_action": "main 已有，尚未发布；扩展 broker 生命周期矩阵"
+      "next_action": "已合并且包含在 v0.35.0 起的发布中；扩展独立编码器/真实 broker 生命周期验证"
     },
     {
       "repo": "industrial-aiops/industrial-aiops",
@@ -162,7 +168,7 @@
       "kind": "pr",
       "role": "author",
       "summary": "Fledge/PIVOT 贡献材料与后续提交记录",
-      "next_action": "对应上游 Fledge #1748 和 PIVOT #2 回复；自身 PR 仍单独跟踪"
+      "next_action": "已合并；对应 Fledge #1748 与 PIVOT #2 的当前状态见本次 API 快照"
     },
     {
       "repo": "fledge-iot/fledge",
@@ -187,7 +193,7 @@
       "kind": "pr",
       "role": "author",
       "summary": "社区贡献台账、只读 GitHub API 刷新与提交身份核对",
-      "next_action": "持续刷新；包括外部 PR、讨论、ECA 阻塞和自身草稿，Draft 不等于已合入"
+      "next_action": "已合并；维护 registry 并以只读 API 刷新台账；当前状态与历史实验结论分开"
     },
     {
       "repo": "industrial-aiops/industrial-aiops",
@@ -195,7 +201,7 @@
       "kind": "pr",
       "role": "author",
       "summary": "Fledge 原生投递回调边界复现及 2026-11-18 社区跟进",
-      "next_action": "5 组内容及失败/空回调检查通过；脚手架不等于完整服务，下一步真实插件捕获"
+      "next_action": "已合并；本地原生回调边界验证不等于完整服务，实际插件捕获仍待验证"
     },
     {
       "repo": "margo/specification",
@@ -212,7 +218,7 @@
       "kind": "pr",
       "role": "author",
       "summary": "并发 bundle 替换与 manifest 版本保护",
-      "next_action": "2026-12-13：已补充源码/测试场景说明（评论 7664137635）；等待回应。固定 Go1.25.10/依赖下载超时，未完成新重跑；非现场测试结果"
+      "next_action": "已补充并发场景说明；跟进当前 review/CI，真实实验环境回归仍单列"
     },
     {
       "repo": "margo/symphony",
@@ -220,7 +226,7 @@
       "kind": "pr",
       "role": "author",
       "summary": "基于最新 main 收窄为部署就绪保护；HTTP 409/400 与零写入回归",
-      "next_action": "2026-12-17：fc7ef8d 已推送，目标改为 main；过时转换改动已移除。本地 manager/vendor race25次/vet 与 fork Linux focused job 通过；等待复审。实验机 SSH 超时，最新 main 双版本现场复测仍待完成"
+      "next_action": "fc7ef8d 就绪保护已推送，过时转换路径已移除；等待维护者反馈。历史 race25次/vet 与 fork CI 不能替代现场验证"
     },
     {
       "repo": "margo/conformance_test_toolkit",
@@ -237,6 +243,38 @@
       "role": "author",
       "summary": "EasyCLI 交互部署失败传播与非交互 set-e 临时文件清理",
       "next_action": "2026-12-17：已提交 fa0e9cb；7项离线测试、bash -n、ShellCheck error级及 diff检查通过；原 main 三项回归失败。等待维护者复审，不重开 #491"
+    },
+    {
+      "repo": "industrial-aiops/industrial-aiops",
+      "number": 305,
+      "kind": "pr",
+      "role": "author",
+      "summary": "社区验证工具与 Margo 验收清单",
+      "next_action": "已合并；39项本地回归通过，真实环境和原生插件验证仍待完成"
+    },
+    {
+      "repo": "industrial-aiops/industrial-aiops",
+      "number": 306,
+      "kind": "pr",
+      "role": "author",
+      "summary": "CTT #21 审核修改与测试台账",
+      "next_action": "已合并；后续 CTT #21 已合入 dev，七条剩余规则见 #22"
+    },
+    {
+      "repo": "industrial-aiops/industrial-aiops",
+      "number": 307,
+      "kind": "pr",
+      "role": "author",
+      "summary": "Margo 贡献结果与就绪修复跟进",
+      "next_action": "已合并；等待上游复审并在恢复实验环境后验证"
+    },
+    {
+      "repo": "industrial-aiops/industrial-aiops",
+      "number": 308,
+      "kind": "pr",
+      "role": "author",
+      "summary": "Margo PR4 评估包和英文 demo",
+      "next_action": "已合并 main dc0e92bf；签名发布、跨厂商 WFM/Target 和 Collector 验收仍待完成"
     }
   ],
   "drafts": [

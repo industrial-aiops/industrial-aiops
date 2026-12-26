@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import argparse
 import base64
+import hashlib
 import json
 import os
 import subprocess
@@ -41,6 +42,10 @@ def main():
     parser.add_argument("--tahu-core", required=True, type=Path)
     parser.add_argument("--port", type=int, default=18883)
     args = parser.parse_args()
+    lock = json.loads(Path(__file__).with_name("source-lock.json").read_text())
+    for name, digest in lock["source_sha256"].items():
+        if hashlib.sha256((args.tahu_core / name).read_bytes()).hexdigest() != digest:
+            parser.error(f"Pinned Tahu source mismatch: {name}")
     env = dict(
         os.environ,
         PYTHONPATH=str(args.tahu_core.resolve()),
@@ -50,6 +55,7 @@ def main():
         subprocess.check_output(
             [sys.executable, str(Path(__file__).with_name("encode_fixture.py"))],
             env=env,
+            timeout=15,
         )
     )
     client = mqtt.Client(mqtt.CallbackAPIVersion.VERSION2)
@@ -70,14 +76,13 @@ def main():
     energy = "iaiops-community/node:Energy"
 
     def publish(kind, key):
-        client.publish(
-            f"{prefix}/{kind}/node", base64.b64decode(fixture[key]), qos=1
-        ).wait_for_publish(timeout=3)
+        info = client.publish(f"{prefix}/{kind}/node", base64.b64decode(fixture[key]), qos=1)
+        info.wait_for_publish(timeout=3)
+        assert info.is_published(), "node publish not acknowledged"
 
     try:
         with mqtt_tap_session(target) as reader:
             tap = reader.iaiops_uns_tap
-            time.sleep(0.2)
             publish("NBIRTH", "birth")
             value, timestamp = eventually(lambda: tap.read(power), 42.0)
             results.append("Tahu NBIRTH named metric")
@@ -88,9 +93,39 @@ def main():
             publish("NDATA", "data")
             eventually(lambda: tap.read(power), 43.0)
             results.append("alias-only NDATA")
+
+            # Device frames use their own topic suffix and alias namespace.
+            def device_publish(kind, key):
+                info = client.publish(
+                    f"{prefix}/{kind}/node/device", base64.b64decode(fixture[key]), qos=1
+                )
+                info.wait_for_publish(timeout=3)
+                assert info.is_published(), "device publish not acknowledged"
+
+            device_publish("DBIRTH", "device_birth")
+            for metric, expected in [
+                ("Count", -7),
+                ("Running", True),
+                ("Label", "pump-a"),
+                ("Power", 12.5),
+            ]:
+                eventually(
+                    lambda metric=metric: tap.read(f"iaiops-community/node/device:{metric}"),
+                    expected,
+                )
+            results.append("Tahu device Int32/Boolean/String/Double")
+            device_publish("DDATA", "device_data")
+            eventually(lambda: tap.read("iaiops-community/node/device:Power"), 13.5)
+            results.append("device alias-only DDATA")
+            device_publish("DDEATH", "device_death")
+            eventually(lambda: tap.read("iaiops-community/node/device:Power"), error="DEAD")
+            results.append("DDEATH refuses device cache")
+            device_publish("DBIRTH", "device_birth")
+            eventually(lambda: tap.read("iaiops-community/node/device:Power"), 12.5)
             publish("NDEATH", "death")
             eventually(lambda: tap.read(power), error="DEAD")
-            results.append("NDEATH refuses cached value")
+            eventually(lambda: tap.read("iaiops-community/node/device:Power"), error="DEAD")
+            results.append("NDEATH refuses node and child-device cache")
             publish("NBIRTH", "rebirth")
             eventually(lambda: tap.read(energy), 44.0)
             eventually(lambda: tap.read(power), error="Nothing has been published")

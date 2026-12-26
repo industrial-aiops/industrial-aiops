@@ -1,14 +1,9 @@
-# Community integration plan and design — November 2026
+# Community integration design — refreshed against 0.37.0
 
-Owner: wei <zhouwei008@gmail.com>. Initial execution window: **13–19 November 2026**.
-External review/merge dates are controlled by each upstream community.
-
-| Workstream | 13–14 November | 15–17 November | 18–19 November |
-|---|---|---|---|
-| LF Energy Landscape | Submit the energy repository entry and pure SVG logo | Address review feedback | Record accepted/pending status |
-| LF Edge eKuiper | Pin stable release; run governed MQTT egress and quality/window smoke | Reconnect and event-time assessment; document reproducible setup | Review a runnable example and propose it to upstream |
-| Eclipse Tahu / Sparkplug | Independent Tahu encoder through a real broker | Broaden to device lifecycle and supported datatypes; distinguish defects from unsupported scope | Submit reproducible findings or integration documentation |
-| Margo | Follow CTT #20 and sandbox #490/#491; clarify update scope | If merged, rerun the unmodified official CTT commit | Update the published verification record |
+Owner: wei <zhouwei008@gmail.com>. The original November execution plan is
+historical. Current gaps and completed overlap are in [PR #295 review](community/PR295-REVIEW.md)
+and the [worklist](COMMUNITY-WORKLIST.md). Historical 0.34.0 live receipts remain
+unchanged; setup commands target 0.37.0 without claiming a fresh live pass.
 
 ## Architecture and ownership
 
@@ -29,7 +24,7 @@ flowchart LR
 
 ### eKuiper contract
 
-Use released iaiops 0.34.0 and eKuiper 2.4.2. `uns_publish` accepts the top-level
+Use released iaiops 0.37.0 and eKuiper 2.4.2. `uns_publish` accepts the top-level
 `quality` field and normalizes it into `tags.quality`; arbitrary input `tags`
 are not forwarded. The demo declares quality explicitly, filters good samples,
 and uses `omitIfEmpty` to suppress empty-window payloads. Missing observations
@@ -62,9 +57,9 @@ trial is therefore complete for those supported operations. An in-place update
 is a future capability, not a remaining blocker for that trial.
 [Maintainer response](https://github.com/margo/sandbox/issues/490#issuecomment-6815806491).
 
-CTT #20 remains a pending contribution at `149801d`; a revised-branch pass must
-not be described as an unmodified upstream `dev` pass. Sandbox #491 remains a
-separate report about an invalid port override and false-success CLI output.
+CTT #20 and #21 are merged; #18/#491 are closed. Remaining CTT Archive coverage
+is tracked by #22 and the CLI follow-up by Sandbox #545. Closure is not proof of
+full device conformance or corrected state preservation; see the refreshed ledger.
 
 ## Submission principles
 

@@ -1,5 +1,12 @@
 # 验证记录 — what has actually been run, per protocol
 
+## PR #295 refresh — 2026-12-25
+
+Independent Tahu source pinned to `5736e404`, fixture/source hashes recorded.
+Six new offline cases plus existing Sparkplug/tap tests: **82 passed** on current
+0.37.0 checkout. Expanded live MQTT/eKuiper runner is NOT RUN: Docker daemon is
+unavailable. Earlier November live evidence remains historical. [Review and gaps](community/PR295-REVIEW.md).
+
 ## Margo PR4 evaluation preparation — application supplier
 
 Source review for [PR #308](https://github.com/industrial-aiops/industrial-aiops/pull/308)

@@ -10,7 +10,7 @@ death, rebirth and staleness. It is **not** a complete independent EoN implement
 Sparkplug TCK run, commercial device test or Sparkplug Compatible certification.
 
 Run an isolated anonymous broker on loopback port 18883 (test data only), install
-`iaiops[sparkplug]==0.34.0`, and extract the pinned Tahu source. Then:
+`iaiops[sparkplug]==0.37.0`, and extract the pinned Tahu source. Then:
 
 ```sh
 python verify_live.py --tahu-core /path/to/tahu/python/core --port 18883
@@ -24,3 +24,21 @@ The script publishes only test NBIRTH/NDATA/NDEATH payloads and never sends NCMD
 The pinned broker command/configuration is also provided in
 [`../ekuiper/README.md`](../ekuiper/README.md). This decoder test does not depend on
 the eKuiper process.
+
+## Current review and reproducible offline coverage
+
+The live runner verifies SHA-256 of all three upstream Python source files against
+`source-lock.json` before importing them, checks PUBACK completion and relies on
+the installed tap's SUBACK readiness rather than a fixed pre-publish sleep.
+Expanded device Int32/Boolean/String/Double, DDATA, DDEATH and parent NDEATH paths
+are implemented. They have **not** been rerun against a real broker in this review.
+
+The separately recorded upstream-encoded device/history bytes are replayed by:
+
+```sh
+python -m pytest -q tests/test_tahu_interop_fixture.py
+```
+
+Run that from the source checkout with its development dependencies. This is six
+parameterized/offline cases, not live MQTT, reconnect, EoN or TCK acceptance.
+See [the current review](../../docs/community/PR295-REVIEW.md) for remaining gates.
