@@ -221,6 +221,12 @@ OTLP/HTTP 目的地址必须是本机或实验/现场私网的 Collector，拒�
 设备完成部署/更新/删除，只能说明参考环境中的生命周期成功；不能称为商用 WFM 兼容、
 不可变主机验证或 Margo-compliant。真实 OT 硬件验证仍单列。
 
+**状态更新（2026-11-14）**：上述进程健康 OTLP 与 Compose Archive 修正已随 0.34.0 发布；
+官方 sandbox 的 WFM→Compose 设备新部署、MCP 鉴权、OTLP 收包和删除已实测，见
+`docs/evidence/margo/sandbox-wfm-compose-v0.34.0-2026-11-10.md`。前文关于下一版的
+描述保留 0.33.0 审核时的历史背景。维护者已明确当前 sandbox 不支持原地更新；
+同名 apply 是新部署，不能据此宣称保留状态的升级成功。商用 WFM、不可变主机及真机仍单列验证。
+
 ### 7.3 D7 — 拒绝无状态托管，本地 stdio 保持一等公民
 
 两个独立理由：
@@ -382,6 +388,14 @@ OTLP/HTTP 目的地址必须是本机或实验/现场私网的 Collector，拒�
 它不只是 onboarding —— 现场每次变更后都该重跑，也是给客户看的成熟度基线。
 ~~**尚未实现**~~ → **已发布 #166**（2026-08-24 更正）：`iaiops readiness`，
 引擎在 `iaiops/core/readiness/`。零联网,并且实现了本节 §9.4 的边界 ——「只报告,永不替你填」。
+
+2026-11-22 候选增量（未发布）：`iaiops diagnostic-card` 在同一 `core/readiness`
+层增加单窗口的输送线停机观测就绪度，配置声明与样本证据分别判断。它不把原有
+`readiness` 的离线配置检查升级成实时采集证明：明确窗口、源时间、质量、完整性与
+人工位号声明均满足后，才调用既有 `measure_availability`。导出本地 HTML 卡及带哈希
+清单的复跑 ZIP；回放永不声明当前可用，也不根据运行状态推断物理根因。首轮仅在
+Sandbox 参考栈上验证源码覆盖运行，不等同于已发布包或跨厂商验证。详见
+[首版用例与导出契约](../demo/sandbox-readiness/README.md)。
 
 ### 9.4 边界
 
@@ -1403,3 +1417,79 @@ E4 串口 ASCII（#267）随 **0.31.0** 发布。E4 的实现要点：`serial` �
 | D59 | 开关量（NPN / PNP / 干接点）经 PLC 或 Modbus DI 模块读入；带类型的点加 `di:` / `co:`，不新开 connector | 它们从不直接接电脑；DI 模块是最常见的改造接法，缺的只是采集路径 |
 | D60 | 开关量通道的有效电平 `active: high \| low` **必填、无默认**；入库的是「是否动作」 | 常闭开关「有工件」时输出 0；猜电平会把有和无整个反过来 |
 | D61 | 开关量点不得承担产量计数角色；readiness 报缺口并要求计数器；判断不了（缺电平、描述读不了）同样报缺口 | D45 的落实：轮询通断漏短脉冲，偏低得看起来合理。**本版只检查 Modbus 点**（`di:` / `co:` / 开关量 `ch:`）；PLC 位（S7 / MC / FINS / OPC-UA 布尔量）与 `oee measure` 的拒算是后续 |
+
+
+## PdM P0 评估与人工反馈（2026-11-22，候选、未发布）
+
+归属 §8.3 的 MIT 单次调用正确性：`core/evaluation` 仅编排已有 `pdm_forecast`、
+case 确认和维修日志归一化，不拟合新模型，也不调整阈值或自动学习。
+`iaiops pdm-evaluation run/open-case/feedback` 由现有 CLI 治理统一审计；不新增 MCP
+工具或设备接触。多人派工、审批、跨站留存不进入该层。
+
+评估以人工声明的资产/源组和工况/单位约束冻结阈值；标签仅用于评分，不能进入
+预测或给 case 自动确认。缺失/无效证据是 abstention，不能算正常；事件召回仍计入
+未评分的正事件。报告覆盖率、评分时长、误报/小时、匹配提前量和阈值 ETA 误差，
+不把阈值越界等同于物理故障，不把拟合质量当寿命正确概率。
+
+case 增加可选 `evidence_ref`，兼容旧数据；confirm/dismiss 保留它，重开不能抹去
+已有绑定或把另一份输入/阈值的结论挪过来。反馈导出预测、case 快照、人工声明、
+维修记录以及可找到的审计引用。维修 cause 必须与已确认 cause 一致，显式调用
+`corpus_from_maintenance_log(..., learn=False)`；无自动训练/规则变更。CLI 的 `--by`
+是声明身份，不构成人员认证；哈希清单也不是组织签名或长期留存背书。
+
+[契约、指标口径与隔离用例](../demo/pdm-feedback/README.md)。
+
+
+## Community developer fixtures — 2026-12-02
+
+`demo/community/` and `scripts/community/` contain operator-run review fixtures
+that reuse the existing decoding/cache engine and upstream lab interfaces. They
+add no public CLI/MCP tool, model dependency, protocol connector or device-write
+path. Margo runners operate on isolated source copies or explicitly acknowledged
+lab package onboarding. The Fledge library is a capture-only development plugin
+for a disposable instance. Source-host metric freshness and opaque callback receipts
+remain advisory observations; site semantics and physical health are unconfirmed.
+Development presence, local fixtures and actual service/platform acceptance are
+tracked separately in the community handoff and verification queue.
+
+
+## Slow statistical drift — 2026-12-13 (local, unreleased)
+
+MIT single-call correctness under §8.3: pure `core/brain/drift.py` reuses
+normal-band learning and robust slope primitives. The supplied normal reference
+is frozen; no model, automatic learning, operating-mode inference or device I/O.
+CLI and governed MCP share the engine and existing audit boundaries. Missing or
+bad evidence breaks monitoring; process changes require a fresh reference.
+Statistical signals and conditional ETA cannot establish cause or physical RUL.
+[Contract and local evidence](PROCESS-DRIFT.md). TEP/public benchmark and actual
+plant validation are separate subsequent gates; protocol levels remain unchanged.
+
+
+## Frozen process evaluation and shift brief — 2026-12-13 (local, unreleased)
+
+MIT offline/single-call correctness: `core/evaluation/drift.py` scores causal
+prefixes under a frozen policy; labels never reach the detector. It reuses the
+bounded unsigned PdM bundle inventory with a separate schema and pinned engine
+fingerprints. Default PdM bundle behavior remains unchanged. The optional RData
+converter is a developer fixture, outside runtime/core dependencies.
+
+`core/reporting/shift.py` composes existing pure engines for supplied replay
+windows. Audited CLI exports bounded deterministic HTML; no device I/O, model,
+automatic point mapping, human confirmation or write-back. Missing alarm/PV/SP/OP
+evidence abstains. This does not implement operator/group control assessment
+ratios or a persistent enterprise shift-delivery service. Pilot/commercial scope
+stays in private/workspace documents under §8.3. [Contract](SHIFT-BRIEF.md).
+
+
+## Margo PR4 application-supplier evaluation
+
+`deploy/margo/pr4/` and `scripts/margo_pr4_package.py` provide a separately
+versioned evaluation delivery using the published immutable 0.37.0 runtime.
+The offline workload reuses the existing governed evaluation/confirmation CLI;
+its mounted scripts are test fixtures, not replacement engine modules. It adds
+no public MCP tool, protocol connector, model dependency or device-write path.
+The PR4 core schema and Compose supplemental specification are independently
+pinned. OCI layouts are prepared without publication/signing. WFM/Target MIAF,
+placement and actual multi-vendor acceptance are external gates; local Docker
+and a scripted reviewer establish neither physical semantics nor certification.
+[Assessment, boundaries and evidence](MARGO-PR4-EVALUATION.md).

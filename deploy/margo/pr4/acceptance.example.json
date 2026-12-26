@@ -1,0 +1,9 @@
+{
+  "schema": "iaiops.pr4-pairing-evidence/v1",
+  "evaluation_version": "0.37.0-pr4.1",
+  "pairings": [
+    {"label": "vendor-pair-A", "vendor": null, "wfm_version": null, "target_version": null, "architecture": null, "deployment_id": null, "application_digest": null, "component_digest": null, "runtime_image_digest": null, "authoritative_state": null, "container_health": null, "result": "NOT RUN", "evidence_files": []},
+    {"label": "independent-vendor-pair-B", "vendor": null, "wfm_version": null, "target_version": null, "architecture": null, "deployment_id": null, "application_digest": null, "component_digest": null, "runtime_image_digest": null, "authoritative_state": null, "container_health": null, "result": "NOT RUN", "evidence_files": []}
+  ],
+  "limits": "No values may be inferred from the local Docker demonstration. Record actual vendor responses; retain failures and missing evidence."
+}

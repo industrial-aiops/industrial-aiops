@@ -4,6 +4,237 @@
 > ideas land; pull items into a release when picked up. (The HLD these slot into is
 > an internal design doc, not shipped in this repo.)
 
+## Margo PR4 evaluation candidate
+
+Separate application-supplier evaluation `0.37.0-pr4.1` reuses the unchanged
+published iaiops 0.37.0 runtime. [Difference assessment](MARGO-PR4-EVALUATION.md)
+and [working queue](COMMUNITY-WORKLIST.md). Core schema, local OCI/package checks
+and local Docker evidence do not establish cross-vendor WFM/Target compatibility.
+Publication/signing of evaluation artifacts, MIAF/platform pairing, Collector
+reception and supported lifecycle acceptance remain open. No new protocol/tool.
+
+## Process reasoning sequence — 2026-12-13 (0.37.0 release scope)
+
+P-A1 first: a pure frozen-reference drift engine shared by CLI and governed MCP.
+Use tabular CUSUM, EWMA and timestamp-based slope; invalid quality and gaps reset
+monitoring. Thin/constant reference or insufficient contiguous evidence abstains.
+Signals are statistical observations, not physical causes or calibrated risk.
+Next: P-A1b TEP license/source verification and frozen evaluation, then P-A2 shift
+brief. P-A3 requires a real operator assessment policy before implementation;
+P-A4 pilot/commercial boundaries stay outside this public repository. No new protocol.
+
+- [x] P-A1 local implementation and focused review: 62 tests passed;
+  [contract and evidence](PROCESS-DRIFT.md). Main CI passed; official-package VM replay and field validation tracked separately.
+- [x] P-A1b first bounded simulation evaluation: official V1 terms and three file
+  checksums verified, fixed xmeas_9/run1 normal/IDV13 evaluation replayed. **9h27m
+  post-injection delay**, not early-warning evidence. [Recipe](../demo/process-drift/tep/README.md).
+  Raw/derived TEP files stay outside Git; full-dataset/field validation remains open.
+- [x] P-A2 local deterministic shift brief: TEP drift/quality replay, explicit missing
+  alarm/loop evidence, synthetic complete-composition regression. [Contract](SHIFT-BRIEF.md).
+- [ ] P-A3 blocked on an actual operator/group assessment policy; no guessed ratios.
+  P-A4 internal two-week pilot boundary drafted in the workspace, outside MIT;
+  field access, customer confirmation and outreach are not performed.
+
+## Community validation — updated 2026-12-07
+
+[Weekend validation queue](community/2026-12-02-weekend-validation.md).
+The scoped source/materials completion review is dated 2026-12-03 under
+`demo/community/`. Failure exits, setup receipts and actual EasyCLI routing are
+covered by 39 local regression tests passed during the authorized merge review
+on 2026-12-07; Ruff and Bandit Medium+ passed. Required PR CI is separate.
+Native plugin builds, upstream patch execution, lab tests and external submissions
+remain deferred. Margo #92/#93 online reproduction
+and Fledge real-plugin acceptance remain open.
+Sparkplug/SEAPATH fixture observations are not hardware or service validation.
+
+## P1 — Margo health-metric reception on a second platform (2026-11-22; NOT RUN)
+
+Reuse the existing exporter (HLD §7.2.1); this is a package-verification task,
+not an exporter rewrite. Compare the same signed application/component/image
+artifacts on the reference Sandbox and an independent second Margo environment.
+A candidate WFM on the same Sandbox is not that second vendor/platform.
+
+The [Margo collector connection specification](https://docs.margo.org/specification/observability/collecting-workload-observability-data#connecting-to-the-opentelemetry-collector)
+requires device injection of `HTTP_OTEL_EXPORTER_OTLP_ENDPOINT`. Released
+[v0.35.0 telemetry](https://github.com/industrial-aiops/industrial-aiops/blob/v0.35.0/mcp_server/telemetry.py)
+reads `OTEL_EXPORTER_OTLP_METRICS_ENDPOINT`; the same lookup remains in 0.36.0.
+The existing `otelMetricsEndpoint` parameter maps to the latter variable. This
+is a statically identified integration risk, **not a reproduced device failure**.
+The [0.35.0 Sandbox record](evidence/margo/released-0.35.0-sandbox-2026-11-22/README.md)
+and the 0.36.0 PdM/WFM trials do not contain Collector-reception evidence.
+
+- [ ] Pin and verify the same signed package, Compose component and runtime image
+  digests for both environments and every phase. Use configuration parameters only;
+  no repackaging, source overlay, replacement exporter or rebuilt application image.
+- [ ] Record platform/device versions, injected endpoint variables, descriptor
+  defaults, actual application endpoint and local Collector configuration. Select
+  a Collector address/port distinct from the application's hard-coded fallback so
+  an accidental localhost match cannot mask missing mapping. Never export secrets.
+- [ ] With explicit `otelMetricsExporter=otlp` and egress permitted only to the test
+  Collector, first test device-default injection without an operator endpoint
+  override. Record whether an actual platform mapping exists and what the Collector
+  receives; do not infer success/failure from variable names or static CTT results.
+- [ ] On the unchanged signed artifacts, explicitly set `otelMetricsEndpoint` to
+  that same reachable private-IP/loopback Collector URL ending in `/v1/metrics`.
+  Capture received OTLP/HTTP protobuf data for `iaiops.process.uptime`,
+  `iaiops.audit.events`, `iaiops.audit.errors` and `iaiops.audit.available`.
+  Run a synthetic governed operation to create a known audit-count change.
+- [ ] Set the exporter back to `none`; after a bounded, recorded drain interval
+  covering export/flush timing, verify no new **IAIops application** metrics arrive.
+  Distinguish those metrics from ongoing platform/Collector telemetry. Use normal
+  deletion/fresh deployment if the platform lacks parameter-update support.
+- [ ] Inspect received payloads and attributes: process/audit health counters only;
+  no OT point values/names, diagnostic text, audit rows or credentials. Preserve
+  timestamped on/off receipts and reproducible commands with the artifact manifest,
+  then remove test workloads/configuration and restore the device agent.
+
+Acceptance is actual Collector reception when explicitly enabled and no new app
+metrics after disabling, with unchanged signed artifacts and no OT data export.
+Report device-default injection separately from the explicit-parameter path. This
+would complement CTT PR #20's static-check evidence; it must not turn a CTT runtime
+`NOT RUN` row into an asserted pass or be called formal Margo certification.
+
+## 0.36.0 release verification (2026-11-22)
+
+The P0 PdM evaluation/feedback workflow is included in 0.36.0. Release publication
+and package-only Sandbox verification are complete: see the
+[released 0.36.0 evidence](evidence/pdm/released-0.36.0-sandbox-2026-11-22/README.md).
+Four feedback states, refusal paths and audit/maintenance references passed using
+the official image and wheel. The earlier local candidate record remains historical.
+
+## P0 PdM reproducible evaluation and feedback (2026-11-22; released 0.36.0)
+
+MIT single-call/offline capability (HLD §8.3), using existing `pdm_forecast`,
+`case confirm` and maintenance-log normalization. No device writes, model dependency,
+automatic threshold adjustment, fleet dispatch or organization-level attestation.
+
+- [x] Export a pinned evaluation bundle with exact input, declared asset/source
+  group split, frozen threshold/policy revision, per-window forecasts and metrics.
+  Reject split leakage and invalid clocks; missing/bad evidence is abstention,
+  never a healthy negative. Report coverage, event recall, false alarms per scored
+  observation-hour and bounded lead time; threshold ETA error is not physical RUL.
+- [x] Define a versioned feedback contract binding evaluation/window hashes to
+  existing cases and explicit maintenance records. Pending, confirmed, false alarm
+  and inconclusive remain distinct; no inference can create a human label.
+- [x] Run a synthetic degradation → case confirm → maintenance-feedback example,
+  export its audit references, and test malformed/leaky/insufficient/contradictory
+  evidence and policy denial. Benchmark ground truth is never auto-confirmation.
+- [x] Review and run applicable regression, Ruff and Bandit gates. Physical PdM,
+  public-dataset performance and calibrated lifetime uncertainty remain unverified.
+
+Released command/contract: [PdM reference guide](../demo/pdm-feedback/README.md).
+The scripted synthetic reviewer is not a real plant/human validation.
+
+## 0.35.0 release verification (2026-11-22)
+
+The diagnostic-card and MQTT acknowledgement fixes are included in 0.35.0.
+Release publication and package-only Sandbox validation are complete: see the
+[released 0.35.0 evidence](evidence/margo/released-0.35.0-sandbox-2026-11-22/README.md).
+Prior source-overlay records remain historical, not released-package evidence.
+
+## MQTT subscription readiness (2026-11-22; unreleased)
+
+- [x] Reproduce the startup race: session returns before broker SUBACK, so a
+  one-shot non-retained publish can be lost before the subscription exists.
+- [x] Bound startup by target timeout and require a matching successful SUBACK;
+  reject failed subscribe requests/denied acknowledgements. Keep stale-value refusal.
+- [x] Replace publisher sleeps with PUBACK completion; test delayed/denied/missing
+  acknowledgements.
+- [x] Confirm the real-broker repeated run: five complete passes (20 tests).
+  Remote CI is checked after integration; see the delivery run link.
+
+## Sandbox diagnostic readiness reference scenario (2026-11-22; candidate, unreleased)
+
+Scope: MIT single-installation capability under HLD §8.3. One Sandbox platform,
+one synthetic conveyor-stop scenario and an explicitly human-declared point map.
+No device writes, inferred tag roles, external model dependency or fleet governance.
+
+- [x] Add a local diagnostic readiness card: show configuration readiness separately
+  from evidence readiness for the named capability and exact observation window.
+  Missing mapping, missing/invalid/stale samples or inconsistent timestamps must
+  produce actionable gaps, never a definite root cause or a healthy-device claim.
+- [x] Supply sufficient/insufficient synthetic evidence cases and expected results,
+  using the existing analysis engine. Keep declared semantics and evidence provenance.
+- [x] Export a local evidence bundle: raw inputs, window/assessment/diagnostic results,
+  audit references and SHA-256 inventory; retain application/component/image digests
+  and deployment/platform identity with explicit unverified/missing states.
+- [x] Run offline regression, governance/brand/model-boundary checks and real Sandbox
+  reference validation; record source/artifact pins and limitations. A candidate build
+  or source overlay is not verification of the unchanged published 0.34.1 artifact.
+
+Acceptance: the sufficient case yields a bounded, evidence-backed diagnostic result;
+removing a required input yields insufficient evidence and no definite cause. Report
+time-to-first-result with fixed prerequisites, plus downgrade/authorization checks.
+Candidate `c04b732` implements `iaiops diagnostic-card`; see
+[`demo/sandbox-readiness`](../demo/sandbox-readiness/README.md) and the
+[actual Sandbox source-overlay evidence](evidence/margo/readiness-sandbox-2026-11-22/README.md).
+No physical cause is inferred: the first capability observes stops/duration.
+
+Second-vendor interoperability, organization-level signing/retention and full Margo
+certification are excluded. OTLP receipt already has prior evidence; do not rebuild
+it as a prerequisite for this first slice.
+
+## Historical replay cache correction (2026-11-21; local main only, not released)
+
+Offline synthetic protobuf replay reproduces historical metrics replacing live
+values in the Sparkplug tap. The local fix excludes `is_historical` metrics from
+the live-read cache, including its freshness timer. Regression coverage includes
+NDATA/DDATA, metric names/aliases, history-only and mixed payloads, expiry and
+recovery by a new live publish. Physical gateway store-and-forward and OEE
+validation remain pending; see the dated verification record.
+
+## Community participation and maintenance (2026-11-16)
+
+Daily-work queue: [COMMUNITY-WORKLIST.md](COMMUNITY-WORKLIST.md).
+Participation/PR ledger: [COMMUNITY-CONTRIBUTIONS.md](COMMUNITY-CONTRIBUTIONS.md).
+Continue Margo;
+explore Sparkplug/Tahu, Fledge, LF Energy FledgePOWER/SEAPATH and OPC Foundation
+open-source projects through reproducible issues and small useful contributions.
+These are planned participation directions, not completed registrations or integrations.
+The worklist and the three prerequisite maintenance changes landed on main in
+[PR #299](https://github.com/industrial-aiops/industrial-aiops/pull/299); no new package release was made.
+
+### Community first experiment (2026-11-16; merged 2026-11-17)
+
+[Entry points and evidence](community/2026-11-16-entry-points.md). Offline payloads
+from a pinned external Tahu Python helper reproduced an iaiops child-device cache
+remaining readable after NDEATH. The regression and parent-death refusal fix landed
+on main in PR #300, not yet released. LF Energy and OPC UA runtime candidates remain pending;
+existing upstream issues/PRs are linked to avoid duplicate work.
+
+### Fledge notification probe (2026-11-17)
+
+[Source/function execution report](community/2026-11-17-fledge-notification.md).
+Five pinned upstream C++ enrichment cases preserve values under `reason.data`.
+Full notification-service/delivery-plugin execution and version comparison remain
+pending; do not call the issue an end-to-end reproduction or a Fledge integration.
+
+### Community contribution drafts (2026-11-17; historical contribution)
+
+[Prepared Fledge doc patch and PIVOT example probe](community/2026-11-17-contribution-drafts.md).
+The Fledge patch was applied and its added RST rendered; it was submitted as upstream #1748.
+PIVOT example inspection is not schema/protocol validation or typed-model generation.
+
+### Community follow-up (2026-11-18; historical probe)
+
+[Status and Fledge callback-boundary evidence](community/2026-11-18-follow-up.md).
+Resolve Tahu's ECA account association through the user; do not change commit
+identity speculatively. Native callback probe is not full service/plugin validation.
+
+## Source handoff — joint production/traffic demo (2026-11-13)
+
+Source handoff is now on main via PR #299, based on released 0.34.1.
+The delivery branch is retained for existing links; this is not a new published
+package/container feature:
+`demo/joint-traffic/` provides a split-host synthetic Modbus fixture, read-only
+TCP relay, existing governed CLI collection and a shared evidence timeline.
+An application connection cutoff is contrasted with an observed production stop.
+Actual monitor CSV import is manual; no proprietary monitor API is integrated.
+
+Still pending external validation: Linux guest deployment, IMH/IMC runtime and
+network visibility, actual monitor event export and clock alignment, and physical
+devices. A software-only loopback test does not close those gaps.
+
 ## OT engineer trust — research findings → work items (2026-10-19)
 
 Source: the user's market research (PLCtalk threads on GenAI writing PLC code and on
@@ -28,7 +259,7 @@ field engineers before building beyond the minimal versions.
   **Minimal version shipped in 0.32.0**: `iaiops program xref-config` / MCP
   `plc_program_xref_config` — AWL/.scl × s7 and L5X × Logix only; every other pair
   is reported as not comparable, with no lists.
-  **Follow-up merged to `main` in #282 (unreleased):** Logix live reads compare
+  **Follow-up shipped in 0.33.0 (#282):** Logix live reads compare
   the L5X controller name with the online name (not a unique device ID); S7
   AWL/SCL has no CPU identity, so an operator must attest export origin through
   the CLI before live reads.
@@ -887,7 +1118,9 @@ See [sandbox #490 clarification](https://github.com/margo/sandbox/issues/490#iss
 > the official Application Supplier CTT passed on Ubuntu 24.04 for 0.33.0; the
 > 0.34.0 run reported one disputed failure. The released 0.34.0 package deployed
 > through the official sandbox WFM and Compose device, with OTLP receipt; safe
-> in-place update, commercial WFM and immutable-host validation remain `待核实`.
+> in-place update is not supported by the current sandbox and is not a gate for
+> its supported fresh-deploy/delete lifecycle. Commercial WFM and immutable-host
+> validation remain `待核实`.
 > See `docs/MARGO-CTT-VALIDATION.md`. Contributor-first (free); paid
 > membership only on customer pull.
 - ✅ **Container (OCI) image per edition profile** (2026-07-15) — reproducible, headless MCP

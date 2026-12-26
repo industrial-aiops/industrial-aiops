@@ -9,6 +9,8 @@ margin are flagged — every flag cites its baseline samples.
 
 from __future__ import annotations
 
+from pathlib import Path
+
 import typer
 
 from iaiops.cli._common import _emit, cli_errors
@@ -75,3 +77,78 @@ def status_cmd(
 
 
 __all__ = ["baseline_app"]
+
+
+@baseline_app.command("drift")
+@cli_errors
+def drift_cmd(source: Path = typer.Option(..., "--input")) -> None:
+    """Assess supplied frozen-reference samples; no device I/O or baseline writes."""
+    import hashlib
+    import json
+
+    from iaiops.cli.diagnostic_card import _read
+    from iaiops.core.brain.drift import slow_drift
+    from iaiops.core.governance.audit import get_engine
+
+    raw = _read(source)
+    payload = json.loads(raw)
+    if not isinstance(payload, dict):
+        raise ValueError("Drift input must be a JSON object")
+    try:
+        report = slow_drift(**payload)
+    except TypeError as exc:
+        raise ValueError(f"Invalid drift input fields: {exc}") from exc
+    if not get_engine().log(
+        skill="baseline",
+        tool="slow_drift",
+        origin="cli",
+        risk_level="low",
+        params={"input_sha256": hashlib.sha256(raw).hexdigest()},
+        result={"status": report["status"]},
+    ):
+        raise ValueError("Drift audit failed; no assessment emitted")
+    _emit(report)
+
+
+@baseline_app.command("drift-evaluate")
+@cli_errors
+def drift_evaluate_cmd(
+    source: Path = typer.Option(..., "--input"),
+    out: Path = typer.Option(..., "--out"),
+) -> None:
+    """Export a bounded frozen-policy simulation assessment; no device I/O."""
+    import json
+
+    from iaiops.cli.diagnostic_card import _read
+    from iaiops.cli.pdm_evaluation import _audit
+    from iaiops.core.evaluation import drift as evaluation
+    from iaiops.core.evaluation.bundle import export_bundle
+    from iaiops.core.readiness.diagnostic_export import json_bytes
+
+    raw = _read(source)
+    report = evaluation.evaluate(json.loads(raw))
+    export_bundle(
+        out,
+        {
+            "input.json": raw,
+            "evaluation.json": json_bytes(report),
+            "audit-reference.json": _audit("drift_evaluation", raw),
+        },
+        schema="iaiops.drift-evaluation-bundle/v1",
+        additional_engine_hashes=evaluation.engine_hashes(),
+    )
+    _emit(report["metrics"])
+
+
+@baseline_app.command("drift-replay")
+@cli_errors
+def drift_replay_cmd(source: Path = typer.Option(..., "--bundle")) -> None:
+    """Verify inventory, pinned source and recomputed metrics of a local bundle."""
+    from iaiops.cli.diagnostic_card import _read
+    from iaiops.cli.pdm_evaluation import _audit
+    from iaiops.core.evaluation.drift import read_bundle
+
+    raw = _read(source)
+    report = read_bundle(source)
+    _audit("drift_replay", raw)
+    _emit(report["metrics"])

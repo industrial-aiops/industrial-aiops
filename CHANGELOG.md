@@ -2,6 +2,68 @@
 
 ## Unreleased
 
+- Prepare a separate Margo PR4 offline evaluation kit, pinned schema/Compose
+  provenance, reproducible OCI layouts and English setup/demo instructions.
+  Local package/container verification only; multi-vendor acceptance pending.
+
+## 0.37.0 — 2026-12-13
+
+- Add frozen single-channel drift evaluation with abstention/episode/delay metrics,
+  hashed replay bundles and an optional operator-run TEP converter. Raw data stays
+  local; first simulation score is not evidence of predictive field warning.
+- Add an audited deterministic offline shift brief using existing drift, quality,
+  loop and alarm engines; missing declarations/evidence remain insufficient.
+
+- Add pure frozen-reference slow statistical drift assessment (CUSUM/EWMA and
+  robust slope), shared by audited CLI and governed MCP. Bad/unknown evidence
+  breaks continuity; thin history abstains. Synthetic local verification only.
+
+- Prepare operator-run community review tools and lab examples for Margo, Fledge,
+  Sparkplug, SEAPATH and UA Cloud Library. Runtime validation is deferred; no protocol
+  runtime, device-write capability or dependency change.
+
+## 0.36.0 — 2026-11-22
+
+- Add an offline `pdm-evaluation run/open-case/feedback` workflow: frozen-policy
+  evaluation with declared asset/source splits, explicit abstention/coverage,
+  threshold-event metrics, hashed reproduction bundles and existing case/maintenance
+  linkage. Human confirmation remains explicit; no training or threshold update.
+- Preserve optional case evidence bindings through confirmation/dismissal and reject
+  attempts to rebind a PdM case to different prediction evidence.
+
+## 0.35.0 — 2026-11-22
+
+- Wait for broker connection and matching successful SUBACK before yielding an
+  MQTT tap session. Bound startup by the configured timeout; fail explicitly on
+  denied/missing acknowledgements. Real-broker tests wait for PUBACK rather than sleeps.
+
+- Add an audited offline `diagnostic-card` CLI and local HTML/ZIP evidence export
+  for the single-platform synthetic conveyor reference scenario. Separate declared
+  configuration from window-specific sample sufficiency; withhold observations
+  for missing/invalid/stale evidence. Replays never establish live readiness.
+
+- Keep Sparkplug historical/store-and-forward metrics out of the live-read
+  cache, preserving current values and their original freshness deadline.
+  Verified by offline synthetic protobuf replay only, not a physical gateway or OEE run.
+
+- Refuse cached Sparkplug device readings after their parent node NDEATH; add
+  an offline external-Tahu payload regression and community exploration evidence.
+
+- Align the `all` extra with the OPC UA pyOpenSSL compatibility floor (26.4).
+- Update the source-only IGEL joint demo baseline to 0.34.1; retain dated 0.33.0
+  verification records. This does not establish IGEL runtime validation.
+- Add local CA-chain/CRL OPC UA validation evidence and a community worklist.
+
+## 0.34.1 — 2026-11-14
+
+- Clarify MCP directory descriptions, explicit profile/stdio startup, writable
+  audit state and Glama claim/build settings; include maintainer `zw008`.
+- Reconcile released 0.33/0.34 capabilities with the roadmap and README.
+  Margo sandbox evidence covers fresh deployment and deletion; in-place
+  updates remain unsupported by that reference environment.
+- Refresh package, registry and edge image pins. Runtime behavior and governed
+  tool count are unchanged; scan-evidence Draft PRs are not included.
+
 ## 0.34.0 — 2026-11-09
 
 ### Margo edge health telemetry and rc.3 Compose Archive

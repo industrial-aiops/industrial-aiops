@@ -1,0 +1,10 @@
+{
+  "upstream": "https://github.com/OPCFoundation/UA-CloudLibrary",
+  "commit": "327821e8859c5131b85de55f801f8eb4b0eba68f",
+  "source_sha256": {
+    "UACloudLibraryServer/Controllers/UploadController.cs": "e3d3540e4be9b43d2ab034fbe5b79de11c5ed8999d0545d3541abb752217e2cf",
+    "Tests/CloudLibClientTests/UploadWithValues.cs": "ae96b7fe1f126855a47d35795b765f0a15b390950c2eef1d2a2d046f0d176259"
+  },
+  "status": "development draft; not applied, compiled, tested or submitted",
+  "gate": "Reproduce through the private web-upload endpoint; run existing upload regression suite before external submission"
+}

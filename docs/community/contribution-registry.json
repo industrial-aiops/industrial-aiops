@@ -1,0 +1,256 @@
+{
+  "owner": "zw008",
+  "scope": "本轮已核对的工业 OT 社区记录，非账号全部 GitHub 活动",
+  "records": [
+    {
+      "repo": "margo/conformance_test_toolkit",
+      "number": 16,
+      "kind": "pr",
+      "role": "author",
+      "summary": "CTT 报告记录应用包来源",
+      "next_action": "已合入 dev；通过 #17 跟踪 main 的承接"
+    },
+    {
+      "repo": "margo/conformance_test_toolkit",
+      "number": 17,
+      "kind": "pr",
+      "role": "related",
+      "summary": "他人发起的 dev→main 汇总，包含 #16",
+      "next_action": "不是本人提交；核对实际运行版本"
+    },
+    {
+      "repo": "margo/conformance_test_toolkit",
+      "number": 20,
+      "kind": "pr",
+      "role": "author",
+      "summary": "修复 Compose OTEL 参数插值和默认值解析",
+      "next_action": "固定新提交重跑 CTT，不改写历史失败结果"
+    },
+    {
+      "repo": "margo/conformance_test_toolkit",
+      "number": 21,
+      "kind": "pr",
+      "role": "author",
+      "summary": "Compose OCI 格式及归档校验；PAX 元数据、逐 requirement 结果、超时 NOT RUN、REG-037",
+      "next_action": "2026-12-16：已合入 dev（a3167b2）；维护者独立复测 1177fbe 通过，文档清理 ec4f845 完成。#18 已关闭；剩余七条 Archive 规则由 #22 跟踪，无实现承诺或截止时间",
+      "review_followup": {
+        "checked_date": "2026-12-12",
+        "commit": "1423179c5b76958cc9b423414dd89cdd09f96282",
+        "result_comment_url": "https://github.com/margo/conformance_test_toolkit/pull/21#issuecomment-7646546888",
+        "evidence": "docs/community/2026-12-12-ctt21-review.md",
+        "status": "open; awaiting maintainer re-review",
+        "validation": {
+          "platform": "macOS/arm64",
+          "go_version": "1.26.4",
+          "passing_tests_and_subtests": 76,
+          "race_repetitions": 5,
+          "go_vet": "passed",
+          "diff_check": "passed before commit"
+        },
+        "limits": "Local tests only; no upstream CI, live registry, WFM/device or full conformance claim"
+      },
+      "completion": {
+        "checked_date": "2026-12-16",
+        "status": "merged",
+        "target_branch": "dev",
+        "merge_commit": "a3167b23f8f79c43f076a2aa46a4c924d22f0f42",
+        "maintainer_retest_url": "https://github.com/margo/conformance_test_toolkit/pull/21#issuecomment-7733407639",
+        "followup_issue_url": "https://github.com/margo/conformance_test_toolkit/issues/22"
+      }
+    },
+    {
+      "repo": "margo/conformance_test_toolkit",
+      "number": 18,
+      "kind": "issue",
+      "role": "author",
+      "summary": "CTT 漏检 rc.3 Compose OCI 组件格式",
+      "next_action": "2026-12-16：已由 #21 修复并关闭；不重开。维护者要求的剩余 REG-026/028/030–034 已另建 #22"
+    },
+    {
+      "repo": "margo/conformance_test_toolkit",
+      "number": 19,
+      "kind": "issue",
+      "role": "author",
+      "summary": "OTEL 插值被误判为非 OTLP exporter",
+      "next_action": "关联已合并 #20；关闭不等于本地已重测"
+    },
+    {
+      "repo": "margo/sandbox",
+      "number": 490,
+      "kind": "issue",
+      "role": "author",
+      "summary": "Compose 更新删除命名状态卷",
+      "next_action": "2026-12-16 已关闭：理由为 Sandbox 不支持更新流程，不等于状态卷保留问题已修复；通过 specification #201 跟踪升级/重配置与审计状态保留验收"
+    },
+    {
+      "repo": "margo/sandbox",
+      "number": 491,
+      "kind": "issue",
+      "role": "author",
+      "summary": "错误 servicePort 与 CLI 误报成功",
+      "next_action": "原 issue 已关闭；main 非交互错误检查已存在，交互误报成功和 set-e 清理缺口由新 PR #545 补齐；7项离线测试通过，待复审及真实环境验证"
+    },
+    {
+      "repo": "margo/specification",
+      "number": 145,
+      "kind": "issue",
+      "role": "commenter",
+      "summary": "参与敏感信息管理策略讨论",
+      "next_action": "关注外部密钥引用与部署凭据边界"
+    },
+    {
+      "repo": "margo/specification-enhancements",
+      "number": 66,
+      "kind": "comment",
+      "role": "commenter",
+      "summary": "补充 RS-485 冲突与资源预留用例",
+      "next_action": "2026-12-13 核对：SUP 于 12-04 closed_unmerged；核心拆分后由后续 SUP 承接，不应视为已批准。继续关注资源预留、冲突解决及秘密引用边界",
+      "comment_id": 6730346103
+    },
+    {
+      "repo": "margo/specification-enhancements",
+      "number": 103,
+      "kind": "comment",
+      "role": "commenter",
+      "summary": "询问规范增强与部署衔接",
+      "next_action": "2026-12-13：仍 open；12-11 新讨论支持可选微服务组合。关注 #168 与 core/deployment 拆分，保留卷保留和就绪期限问题；暂无要求本人改码",
+      "comment_id": 6730348290
+    },
+    {
+      "repo": "eclipse-tahu/tahu",
+      "number": 472,
+      "kind": "pr",
+      "role": "author",
+      "summary": "Python addMetric 默认时间戳按调用时计算",
+      "next_action": "2026-11-22 用户确认已注册并签署 ECA；GitHub 仍为 11-13 的旧 FAILURE，无 review/评论。官方重验返回 400：hCaptcha challenge response failed；需本人打开官方校验页完成验证码并重新验证，再核对状态；不改提交身份，与 #398 去重"
+    },
+    {
+      "repo": "industrial-aiops/industrial-aiops",
+      "number": 295,
+      "kind": "pr",
+      "role": "author",
+      "summary": "初始 eKuiper/Tahu 互操作试验",
+      "next_action": "审查与后续试验重叠；Draft 不等于交付"
+    },
+    {
+      "repo": "industrial-aiops/industrial-aiops",
+      "number": 299,
+      "kind": "pr",
+      "role": "author",
+      "summary": "IGEL 基线、依赖下限、PKI 与社区清单",
+      "next_action": "IGEL/AGNES 与独立厂商 PKI 验证仍单列"
+    },
+    {
+      "repo": "industrial-aiops/industrial-aiops",
+      "number": 300,
+      "kind": "pr",
+      "role": "author",
+      "summary": "父节点 NDEATH 拒绝设备缓存、外部 Tahu 报文回归",
+      "next_action": "main 已有，尚未发布；扩展 broker 生命周期矩阵"
+    },
+    {
+      "repo": "industrial-aiops/industrial-aiops",
+      "number": 301,
+      "kind": "pr",
+      "role": "author",
+      "summary": "Fledge 通知函数复现及 #300 状态同步",
+      "next_action": "实际 delivery-plugin 入参与完整服务仍待验证"
+    },
+    {
+      "repo": "industrial-aiops/industrial-aiops",
+      "number": 302,
+      "kind": "pr",
+      "role": "author",
+      "summary": "Fledge/PIVOT 贡献材料与后续提交记录",
+      "next_action": "对应上游 Fledge #1748 和 PIVOT #2 回复；自身 PR 仍单独跟踪"
+    },
+    {
+      "repo": "fledge-iot/fledge",
+      "number": 1748,
+      "kind": "pr",
+      "role": "author",
+      "summary": "补充通知 reason.data 文档、取值方法与单条/窗口边界",
+      "next_action": "2026-11-18：DCO 通过，无 review/评论；#304 补充原生回调边界验证，实际服务/插件仍待验证"
+    },
+    {
+      "repo": "fledge-power/fledgepower-pivot-model",
+      "number": 2,
+      "comment_id": 6946004370,
+      "kind": "comment",
+      "role": "commenter",
+      "summary": "提交三个 PIVOT 示例的无损读取结果，询问权威 schema 和 Python API",
+      "next_action": "等待维护者明确模型定义；这是讨论回复，不是实现 PR"
+    },
+    {
+      "repo": "industrial-aiops/industrial-aiops",
+      "number": 303,
+      "kind": "pr",
+      "role": "author",
+      "summary": "社区贡献台账、只读 GitHub API 刷新与提交身份核对",
+      "next_action": "持续刷新；包括外部 PR、讨论、ECA 阻塞和自身草稿，Draft 不等于已合入"
+    },
+    {
+      "repo": "industrial-aiops/industrial-aiops",
+      "number": 304,
+      "kind": "pr",
+      "role": "author",
+      "summary": "Fledge 原生投递回调边界复现及 2026-11-18 社区跟进",
+      "next_action": "5 组内容及失败/空回调检查通过；脚手架不等于完整服务，下一步真实插件捕获"
+    },
+    {
+      "repo": "margo/specification",
+      "number": 201,
+      "comment_id": 7367894577,
+      "kind": "comment",
+      "role": "commenter",
+      "summary": "提供同版本重配置与审计状态保留的应用供应商验收附录，联动 #156/回执机制",
+      "next_action": "已于 2026-12-03 回复；等待 SUP 负责人反馈，未提交实现 PR；测试仍留到周末"
+    },
+    {
+      "repo": "margo/symphony",
+      "number": 92,
+      "kind": "pr",
+      "role": "author",
+      "summary": "并发 bundle 替换与 manifest 版本保护",
+      "next_action": "2026-12-13：已补充源码/测试场景说明（评论 7664137635）；等待回应。固定 Go1.25.10/依赖下载超时，未完成新重跑；非现场测试结果"
+    },
+    {
+      "repo": "margo/symphony",
+      "number": 93,
+      "kind": "pr",
+      "role": "author",
+      "summary": "基于最新 main 收窄为部署就绪保护；HTTP 409/400 与零写入回归",
+      "next_action": "2026-12-17：fc7ef8d 已推送，目标改为 main；过时转换改动已移除。本地 manager/vendor race25次/vet 与 fork Linux focused job 通过；等待复审。实验机 SSH 超时，最新 main 双版本现场复测仍待完成"
+    },
+    {
+      "repo": "margo/conformance_test_toolkit",
+      "number": 22,
+      "kind": "issue",
+      "role": "author",
+      "summary": "跟踪剩余七条 Compose Archive 校验及验收标准：REG-026/028/030–034",
+      "next_action": "2026-12-16：按维护者要求创建；等待社区确认范围和安排，无实现认领、截止时间或新缺陷复现声明"
+    },
+    {
+      "repo": "margo/sandbox",
+      "number": 545,
+      "kind": "pr",
+      "role": "author",
+      "summary": "EasyCLI 交互部署失败传播与非交互 set-e 临时文件清理",
+      "next_action": "2026-12-17：已提交 fa0e9cb；7项离线测试、bash -n、ShellCheck error级及 diff检查通过；原 main 三项回归失败。等待维护者复审，不重开 #491"
+    }
+  ],
+  "drafts": [
+    {
+      "project": "OPC Foundation / UA Cloud Library",
+      "status": "development_draft",
+      "summary": "旧 #326 已关闭；multipart 有效流长度候选补丁及 Web 回归测试已编写",
+      "next_action": "周末仅在私有服务运行现有测试和 multipart 新测试；未应用/编译/外投，不宣称 HTTP 缺陷已复现"
+    },
+    {
+      "project": "SEAPATH",
+      "status": "development_draft",
+      "summary": "LVM 失败路径测试补丁、源码 pin 探针及独立新鲜度诊断工具已编写",
+      "next_action": "周末验证原生测试及实际 timer/node_exporter；当前无已确认运行缺陷，不外投未经验证的修复"
+    }
+  ]
+}

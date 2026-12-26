@@ -1,0 +1,20 @@
+{
+  "revision": "tep-v1-xmeas9-run1-first-20261213",
+  "column": "xmeas_9",
+  "reference_run": 1,
+  "evaluation_run": 1,
+  "unit": "dataset units; physical unit unverified",
+  "condition": "TEP V1 simulation; field applicability unverified",
+  "choice": "Single fixed column/run; selected before evaluating held-out values; no claim of physical point semantics",
+  "parameters": {
+    "max_gap_s": 181,
+    "stride_samples": 10,
+    "alpha": 0.2,
+    "cusum_k": 0.5,
+    "cusum_h": 5,
+    "ewma_limit": 3,
+    "min_reference_samples": 100,
+    "min_reference_span_s": 86400,
+    "min_monitor_samples": 30
+  }
+}

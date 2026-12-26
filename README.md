@@ -20,15 +20,29 @@ Prefer a container? The published image is **cosign-signed** and runs **non-root
 over stdio, so keep stdin open and mount a volume for the audit store:
 
 ```bash
-cosign verify --key deploy/margo/cosign.pub ghcr.io/industrial-aiops/iaiops:0.34.0-factory
+cosign verify --key deploy/margo/cosign.pub ghcr.io/industrial-aiops/iaiops:0.37.0-factory
 docker run -i --rm -v iaiops-state:/home/iaiops/.iaiops \
-  ghcr.io/industrial-aiops/iaiops:0.34.0-factory
+  ghcr.io/industrial-aiops/iaiops:0.37.0-factory
 ```
 
 For a hardened or air-gapped deployment (read-only rootfs, `cap_drop: ALL`, no-new-privileges,
 optional on-box LLM) use [`deploy/margo/compose.yaml`](deploy/margo/compose.yaml) and
 [`deploy/airgap/`](deploy/airgap/). The analysis engine needs **no GPU and no model API** — it is
 deterministic; an LLM is optional and only *phrases* the verdict.
+
+## MCP directory overview
+
+Industrial-AIOps connects AI agents and command-line workflows to industrial data.
+Use it to inventory configured assets, collect bounded samples, inspect alarms and
+data quality, calculate OEE from declared tag semantics, and investigate downtime
+with evidence from collected history. Protocol support includes OPC UA, Modbus,
+Siemens S7, MQTT/Sparkplug B and BACnet; coverage and verification vary by connector.
+
+MCP and CLI share the same governance and audit engine. Analysis is deterministic;
+a language model is optional. Select an explicit MCP profile such as `factory` or
+`building`; the base server does not start without a selection. Device writes,
+where supported, have additional safeguards. No tool deploys PLC logic.
+See [Glama setup and listing text](docs/GLAMA.md) for container and directory settings.
 
 ## What you get
 
@@ -37,7 +51,7 @@ deterministic; an LLM is optional and only *phrases* the verdict.
 | **Reads** | OPC-UA (+ Historical Access, tag auto-discovery) · Modbus TCP/RTU · S7comm · Mitsubishi MC · Omron FINS · MTConnect · MQTT/Sparkplug B · EtherNet/IP · EtherCAT · PROFINET · SECS/GEM · HART-IP · BACnet/IP · IO-Link · serial ASCII instruments (RS-232/485, serial device servers) — plus read-only REST layers for BAS supervisors (Metasys / Niagara) and Ignition Gateway |
 | **Figures out** | downtime root cause (the flagship copilot), alarm floods (ISA-18.2), broken dataflows, data trustworthiness, OEE, asset inventory, legacy PLC program explainer (ST/AWL/L5X) |
 | **Governs** | audit · budget · risk-tier · undo — on *every* call, through one engine, from both MCP and CLI |
-| **Stays yours** | no telemetry or phone-home by default. Six tools *can* send data off-box by design (`stream_publish`, `stream_publish_event`, `uns_publish`, `historian_push`, `mqtt_publish`, `rca_narrate`) — `IAIOPS_NO_EGRESS=1` withholds all six for an air-gapped posture. A future-release Margo option exports only process health and audit counts to an explicitly configured local/private OTLP collector; it is also blocked by `IAIOPS_NO_EGRESS=1`. |
+| **Stays yours** | no telemetry or phone-home by default. Six tools *can* send data off-box by design (`stream_publish`, `stream_publish_event`, `uns_publish`, `historian_push`, `mqtt_publish`, `rca_narrate`) — `IAIOPS_NO_EGRESS=1` withholds all six for an air-gapped posture. Since 0.34.0, an opt-in Margo option exports only process health and audit counts to an explicitly configured local/private OTLP collector; it is also blocked by `IAIOPS_NO_EGRESS=1`. |
 
 Eleven editions ship in this package — ten per industry (fab · factory · process · building · water ·
 warehouse · clinical · pharma · renewables · plcnext), each adding its own read-only advisory checks,
@@ -64,6 +78,12 @@ command that advances it?** It is derived from your store and `config.yaml` ever
 time. The one thing it keeps is a namespace audit verdict, and that counts only for
 the broker and topic filter it was taken on and always shows its age — so edit
 `config.yaml` by hand and the answer stays true.
+
+**0.35.0 reference scenario:** `iaiops diagnostic-card` adds a window-specific
+HTML readiness snapshot and portable evidence ZIP for a synthetic conveyor on
+one Sandbox platform. [Run the two cases](demo/sandbox-readiness/README.md);
+[dated candidate trial](docs/evidence/margo/readiness-sandbox-2026-11-22/README.md).
+Replay sufficiency never establishes live readiness or a physical root cause.
 
 `readiness` reads your config and local store and answers one question: **which
 scenarios can this site run today, and what does each gap need?** Every gap comes
@@ -236,6 +256,7 @@ behind each claim. Every `待核实` is hardware-gated, not forgotten — each o
 | Alarm (ISA-18.2) | `alarm_flood_analysis` | flood episodes / chattering / stale / summary | R | low | {episodes[], chattering[], stale[], summary{}} |
 | Alarm (ISA-18.2) | `alarm_rationalization_worksheet` | CSV-exportable rationalization rows | R | low | {rows[], csv_path?} |
 | Baseline | `baseline_learn` | conservative change-log baseline (refuses thin history) | R | low | {band{p1,p99,median,mad} \| insufficient_data} |
+| Drift | `slow_drift_analysis` | frozen-reference statistical drift; thin evidence abstains, no physical diagnosis | R | low | {status, signal, cited samples} |
 | Baseline | `baseline_check` | silent-by-default violation check | R | low | {status, violations[] (cited)} |
 | Baseline | `baseline_record_change` | record operator change (restarts learning) | R | low | {recorded, change_point} |
 | Baseline | `baseline_status` | no_baseline / learning / ok / violation | R | low | {status, window} |
@@ -315,7 +336,7 @@ behind each claim. Every `待核实` is hardware-gated, not forgotten — each o
 
 *(The energy protocols — IEC-104 / DNP3 / IEC-61850 — moved to [`iaiops-energy`](https://github.com/industrial-aiops/industrial-aiops-energy) in 0.8.0; their tool matrix lives in that repo.)*
 
-**206 governed tools** = 189 read + 4 that change nothing on a device but send data off-box (`stream_publish`, `stream_publish_event`, `uns_publish`, `rca_narrate`) + 10 MOC-gated **device** writes + `historian_push` (a write, to a historian rather than to a device: `[WRITE][risk=low]`) + the 2 deprecated aliases below. The device writes are (`s7_write_db`, `mc_write_words`, `fins_write_words`, `mqtt_publish`, `eip_write_tag`, `ethercat_write_sdo`, `ethercat_set_state`, `profinet_dcp_set`, `bacnet_write_property`, `bas_command`). The read side now includes two vendor-REST **read-only** layers above the field protocols — a **BAS controller layer** (Metasys/Niagara, building edition) and an **Ignition Gateway MES/SCADA** layer (factory edition). ¹ The 2 deprecated aliases are the two deprecated brain aliases `health_summary` / `anomaly_scan`, renamed to `opcua_health_summary` / `opcua_anomaly_scan` in 0.10.0 — the deprecated aliases are **still registered** and will be removed in a future release (target: 1.0.0). Read-only per-edition tools load ONLY under their edition (see *per-edition tool modules* below), so a bare protocol / single-edition surface is smaller than this line-wide total. The table above is representative, not exhaustive; run `protocols_supported()` (or `iaiops protocols`) for the live map.
+**207 governed tools** = 190 read + 4 that change nothing on a device but send data off-box (`stream_publish`, `stream_publish_event`, `uns_publish`, `rca_narrate`) + 10 MOC-gated **device** writes + `historian_push` (a write, to a historian rather than to a device: `[WRITE][risk=low]`) + the 2 deprecated aliases below. The device writes are (`s7_write_db`, `mc_write_words`, `fins_write_words`, `mqtt_publish`, `eip_write_tag`, `ethercat_write_sdo`, `ethercat_set_state`, `profinet_dcp_set`, `bacnet_write_property`, `bas_command`). The read side now includes two vendor-REST **read-only** layers above the field protocols — a **BAS controller layer** (Metasys/Niagara, building edition) and an **Ignition Gateway MES/SCADA** layer (factory edition). ¹ The 2 deprecated aliases are the two deprecated brain aliases `health_summary` / `anomaly_scan`, renamed to `opcua_health_summary` / `opcua_anomaly_scan` in 0.10.0 — the deprecated aliases are **still registered** and will be removed in a future release (target: 1.0.0). Read-only per-edition tools load ONLY under their edition (see *per-edition tool modules* below), so a bare protocol / single-edition surface is smaller than this line-wide total. The table above is representative, not exhaustive; run `protocols_supported()` (or `iaiops protocols`) for the live map.
 
 ---
 
@@ -1356,7 +1377,7 @@ script — one entry per site/line, each a lean single- or dual-protocol server.
 ## Safety & governance
 
 - **Authenticated socket.** Over HTTP/SSE (`IAIOPS_MCP_TRANSPORT=streamable-http|sse`) every request must carry `Authorization: Bearer <token>` once `IAIOPS_MCP_TOKEN` (or `IAIOPS_MCP_TOKEN_FILE`) is set, and **a bind off loopback without a token refuses to start**. The shipped containers (Margo, airgap, Siemens IE, IGEL) therefore need the token injected from the secret store; `IAIOPS_ALLOWLIST_IPS` is an optional second layer, off by default (never set it to loopback only behind a container port mapping: callers arrive as the bridge gateway). One shared token, not per-user identity; no TLS of its own.
-- **Read-first.** 191 of the 206 tools are read-only (2 of them the deprecated aliases); 4 more change nothing on a device but send data off-box (`stream_publish`, `stream_publish_event`, `uns_publish`, `rca_narrate`), and `historian_push` writes to a historian rather than to a device. The 10 write/command tools (`s7_write_db`, `mc_write_words`, `fins_write_words`, `mqtt_publish`, `eip_write_tag`, `ethercat_write_sdo`, `ethercat_set_state`, `profinet_dcp_set`, `bacnet_write_property`, `bas_command`) are **OT-dangerous**: governed at **high risk_tier**, **off by default (dry-run)**, require a **double-confirm in the CLI**, and a recorded approver (one-shot `iaiops approve` tokens; with no `risk_tiers` configured, high/critical operations default to the `dual` tier) — **MOC discipline**. **All ten declare an undo** (no exemptions since 0.20.3); a successful write captures the BEFORE value/state and registers an inverse descriptor. The inverse honestly reports **"none"** where none exists — a *transient* (`retain=False`) `mqtt_publish` cannot be unsent, and `ethercat_set_state`'s `+ERR`/`NONE`/`BOOT` are not cleanly re-requestable AL-states. **An undo that over-promises is worse than none**, because someone will replay it onto live equipment. **`ethercat_set_state` can START or STOP machine motion.** 未经授权勿对生产控制系统写入.
+- **Read-first.** 192 of the 207 tools are read-only (2 of them the deprecated aliases); 4 more change nothing on a device but send data off-box (`stream_publish`, `stream_publish_event`, `uns_publish`, `rca_narrate`), and `historian_push` writes to a historian rather than to a device. The 10 write/command tools (`s7_write_db`, `mc_write_words`, `fins_write_words`, `mqtt_publish`, `eip_write_tag`, `ethercat_write_sdo`, `ethercat_set_state`, `profinet_dcp_set`, `bacnet_write_property`, `bas_command`) are **OT-dangerous**: governed at **high risk_tier**, **off by default (dry-run)**, require a **double-confirm in the CLI**, and a recorded approver (one-shot `iaiops approve` tokens; with no `risk_tiers` configured, high/critical operations default to the `dual` tier) — **MOC discipline**. **All ten declare an undo** (no exemptions since 0.20.3); a successful write captures the BEFORE value/state and registers an inverse descriptor. The inverse honestly reports **"none"** where none exists — a *transient* (`retain=False`) `mqtt_publish` cannot be unsent, and `ethercat_set_state`'s `+ERR`/`NONE`/`BOOT` are not cleanly re-requestable AL-states. **An undo that over-promises is worse than none**, because someone will replay it onto live equipment. **`ethercat_set_state` can START or STOP machine motion.** 未经授权勿对生产控制系统写入.
 - **Read/write authorisation is the caller's, not the tap's.** iaiops does not encode "this server may not write" by hiding tools — that decision belongs to the agent's judgement or account/permission management. The tap's guarantee is **un-bypassable audit on both front-ends**: every call, read or write, via an MCP tool **or** the `iaiops` CLI, runs through `@governed_tool` and leaves a row in `~/.iaiops/audit.db`. `IAIOPS_AUDIT_OPT_OUT=reads` is the one exception, set by the operator: it stops recording *successful declared reads*; writes, previews, egress, denials, failures and every CLI command are still recorded, and the opt-out leaves a marker row. On `iaiops-mcp` and the `iaiops` CLI the row records which front-end the call came through (`origin`: `mcp` or `cli`; empty — unknown, never read as human or agent — on rows written before this field existed and on servers that do not declare it), the MCP client's self-reported name, a per-session id, and, for tools with a preview flag, whether the call was a `preview` or an `apply`. Writes are additionally high `risk_tier`, MOC-gated, and undo-captured (see above). High/critical calls **fail closed** when the audit DB cannot be written.
 - **No-egress mode is enforced at registration.** `IAIOPS_NO_EGRESS=1` withholds the 6 tools that ship data off-box (`stream_publish`, `stream_publish_event`, `uns_publish`, `historian_push`, `mqtt_publish`, `rca_narrate`), fail-closed, for airgap/sealed-box deployments. This is a **data-exfiltration axis, not authorisation** — `historian_push` is low-risk (it changes nothing) yet pushes telemetry to an external TSDB, so this switch withholds it. Which tools count is derived from `@governed_tool(egress=True)` metadata and guarded by an AST scan in CI, so the *next* egress tool cannot silently escape the gate.
 - **An agent reads files only where the operator put them.** There are eight `plc_program_*` tools; seven accept a host file, while `plc_program_history` reads the local snapshot store. The 14 MCP paths that READ a host file the agent names — `sensor_import_iodd`, `sensor_profile_check`, those seven program tools, `device_advisory_check`, the `db=` override of `site_readiness` / `onboarding_status` / `onboarding_config_draft`, and `historian_push` with `sink="sqlite"` — resolve the path (`~`, `..`, every symlink) and refuse it, unread, unless it lies under `$IAIOPS_HOME`, the config directory, or a directory listed in `IAIOPS_AGENT_READ_DIRS` (`os.pathsep`-separated absolute paths, e.g. `~/exports:~/advisories`; set in the server's environment or `~/.iaiops/.env` — no tool writes either). An entry that is relative, `/`, contains the home directory, is owned by another user or is writable by group or others is ignored. The refusal says nothing about the file, not even whether it exists. The CLI reads any path the operator types.
