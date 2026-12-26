@@ -1,4 +1,4 @@
-# PR #295 review — 2026-12-25
+# PR #295 review — 2026-12-26
 
 Compared original head `3ac38dae` with main `dc0e92bf` (iaiops 0.37.0), then merged
 main into the same feature branch without changing main or other worktrees.

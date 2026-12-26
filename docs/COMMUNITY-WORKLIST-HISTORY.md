@@ -1,4 +1,4 @@
-# Historical worklist — frozen before 2026-12-25 cleanup
+# Historical worklist — frozen before 2026-12-26 cleanup
 
 Historical states below are superseded by [the active worklist](COMMUNITY-WORKLIST.md)
 and [the API ledger](COMMUNITY-CONTRIBUTIONS.md). Retained for experiment provenance.

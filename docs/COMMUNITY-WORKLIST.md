@@ -1,6 +1,6 @@
 # Community worklist
 
-Updated 2026-12-25. Current PR/issue state is in the refreshed
+Updated 2026-12-26. Current PR/issue state is in the refreshed
 [API ledger](COMMUNITY-CONTRIBUTIONS.md); historical plans and dated observations
 are retained in [the frozen history](COMMUNITY-WORKLIST-HISTORY.md). This list
 creates no scheduled task. Synthetic/source tests do not establish field acceptance.
