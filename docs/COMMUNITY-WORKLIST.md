@@ -13,6 +13,8 @@ creates no scheduled task. Synthetic/source tests do not establish field accepta
 - [x] Recognize released parent NDEATH/history-cache/SUBACK readiness fixes. Setup targets 0.37.0; November 0.34.0 live records remain historical.
 - [x] Pin all three Tahu encoder source hashes, bound subprocess execution and check PUBACK completion; remove obsolete tap startup sleep.
 - [x] Add six independently encoded offline datatype/device/history cases; 82 focused decoder/tap regressions pass. Ruff/format and Bandit Medium+ pass.
+- [x] Diagnose existing Modbus container CI failure: unpinned server API rejected identity. Pin fixture to locked pymodbus 3.14.0 and expose its version; rerun full CI before a pass claim.
+- [ ] Separately review declared Modbus dependency range against post-3.14 API changes; a pinned fixture does not validate every allowed 3.x version.
 - [ ] Run expanded device lifecycle through real MQTT, then eKuiper 2.4.2 with installed 0.37.0. Docker daemon unavailable during this review; no new live pass.
 - [ ] Assess broker restart/reconnect/Last Will, eKuiper source subscription readiness, declared event-time/late-data policy, TLS/auth and wider DataSet/Bytes/Template coverage. Current windows use processing time.
 - [ ] Keep Draft until scoped live acceptance is recorded. Commercial EoN, physical meter and TCK/certification are separate.

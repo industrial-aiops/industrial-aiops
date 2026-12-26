@@ -38,3 +38,18 @@ main into the same feature branch without changing main or other worktrees.
 
 Current contribution states are generated from read-only GitHub API into the
 [ledger](../COMMUNITY-CONTRIBUTIONS.md), with next actions in the registry/worklist.
+
+## Full CI exposed an independent test-fixture dependency drift
+
+Run [51930270927](https://github.com/industrial-aiops/industrial-aiops/actions/runs/51930270927)
+failed in both Python gates: 5106 passed / 39 skipped, one existing Modbus E2E
+failure. The dynamically installed server rejected `identity` before listening,
+so all scan ports were refused. The newly added Tahu tests passed.
+
+The E2E container now pins pymodbus 3.14.0, matching current `uv.lock`, and prints
+its version. Upstream [API changes](https://pymodbus.readthedocs.io/en/latest/source/api_changes.html)
+document removal of the server `identity` argument in 3.17. This fixes the fixture
+baseline without changing product requirements or hiding a failed observation.
+The actual package version in the failed container was not printed, so it is not
+claimed here. Latest-3.x connector compatibility is a separate verification task.
+Local Docker E2E remains unavailable; the next CI must run the real container case.
