@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites tests="112" failures="0" disabled="0" errors="0" time="5.635" timestamp="2026-12-27T23:12:05.690" name="AllTests">
+  <testsuite name="NotificationService" tests="6" failures="0" disabled="0" skipped="0" errors="0" time="5.265" timestamp="2026-12-27T23:12:05.691">
+    <testcase name="CallbackUrl" status="run" result="completed" time="0.047" timestamp="2026-12-27T23:12:05.691" classname="NotificationService" />
+    <testcase name="AddInstance" status="run" result="completed" time="0.037" timestamp="2026-12-27T23:12:05.739" classname="NotificationService" />
+    <testcase name="Instances" status="run" result="completed" time="0.037" timestamp="2026-12-27T23:12:05.777" classname="NotificationService" />
+    <testcase name="GetPlugins" status="run" result="completed" time="0.039" timestamp="2026-12-27T23:12:05.814" classname="NotificationService" />
+    <testcase name="Queue" status="run" result="completed" time="5.061" timestamp="2026-12-27T23:12:05.854" classname="NotificationService" />
+    <testcase name="RemoveInstance" status="run" result="completed" time="0.041" timestamp="2026-12-27T23:12:10.915" classname="NotificationService" />
+  </testsuite>
+  <testsuite name="FilterPipelineTest" tests="6" failures="0" disabled="0" skipped="0" errors="0" time="0.002" timestamp="2026-12-27T23:12:10.956">
+    <testcase name="PipelineLifecycle" status="run" result="completed" time="0" timestamp="2026-12-27T23:12:10.956" classname="FilterPipelineTest" />
+    <testcase name="ErrorHandling" status="run" result="completed" time="0" timestamp="2026-12-27T23:12:10.957" classname="FilterPipelineTest" />
+    <testcase name="FilteredDataManagement" status="run" result="completed" time="0" timestamp="2026-12-27T23:12:10.957" classname="FilterPipelineTest" />
+    <testcase name="DataProcessing" status="run" result="completed" time="0" timestamp="2026-12-27T23:12:10.958" classname="FilterPipelineTest" />
+    <testcase name="CallbackFunctions" status="run" result="completed" time="0" timestamp="2026-12-27T23:12:10.958" classname="FilterPipelineTest" />
+    <testcase name="MultipleInstances" status="run" result="completed" time="0" timestamp="2026-12-27T23:12:10.958" classname="FilterPipelineTest" />
+  </testsuite>
+  <testsuite name="AsyncConfigChangeTest" tests="8" failures="0" disabled="0" skipped="0" errors="0" time="0.128" timestamp="2026-12-27T23:12:10.959">
+    <testcase name="BasicConfigChangeQueuing" status="run" result="completed" time="0.016" timestamp="2026-12-27T23:12:10.959" classname="AsyncConfigChangeTest" />
+    <testcase name="MultipleRapidConfigChanges" status="run" result="completed" time="0.016" timestamp="2026-12-27T23:12:10.976" classname="AsyncConfigChangeTest" />
+    <testcase name="ConfigChildCreateAsync" status="run" result="completed" time="0.016" timestamp="2026-12-27T23:12:10.992" classname="AsyncConfigChangeTest" />
+    <testcase name="ConfigChildDeleteAsync" status="run" result="completed" time="0.015" timestamp="2026-12-27T23:12:11.008" classname="AsyncConfigChangeTest" />
+    <testcase name="ThreadSafety" status="run" result="completed" time="0.019" timestamp="2026-12-27T23:12:11.024" classname="AsyncConfigChangeTest" />
+    <testcase name="DifferentOperationTypes" status="run" result="completed" time="0.013" timestamp="2026-12-27T23:12:11.044" classname="AsyncConfigChangeTest" />
+    <testcase name="ConcurrentDifferentOperations" status="run" result="completed" time="0.016" timestamp="2026-12-27T23:12:11.057" classname="AsyncConfigChangeTest" />
+    <testcase name="EdgeCases" status="run" result="completed" time="0.013" timestamp="2026-12-27T23:12:11.074" classname="AsyncConfigChangeTest" />
+  </testsuite>
+  <testsuite name="DataAvailabilityRuleTest" tests="33" failures="0" disabled="0" skipped="0" errors="0" time="0.015" timestamp="2026-12-27T23:12:11.087">
+    <testcase name="Constructor" status="run" result="completed" time="0" timestamp="2026-12-27T23:12:11.087" classname="DataAvailabilityRuleTest" />
+    <testcase name="GetInfo" status="run" result="completed" time="0" timestamp="2026-12-27T23:12:11.088" classname="DataAvailabilityRuleTest" />
+    <testcase name="InitWithEmptyConfig" status="run" result="completed" time="0.001" timestamp="2026-12-27T23:12:11.088" classname="DataAvailabilityRuleTest" />
+    <testcase name="InitWithAuditCode" status="run" result="completed" time="0" timestamp="2026-12-27T23:12:11.090" classname="DataAvailabilityRuleTest" />
+    <testcase name="InitWithAssetCode" status="run" result="completed" time="0" timestamp="2026-12-27T23:12:11.091" classname="DataAvailabilityRuleTest" />
+    <testcase name="InitWithAlertsEnabled" status="run" result="completed" time="0" timestamp="2026-12-27T23:12:11.091" classname="DataAvailabilityRuleTest" />
+    <testcase name="InitWithMultipleAuditCodes" status="run" result="completed" time="0" timestamp="2026-12-27T23:12:11.091" classname="DataAvailabilityRuleTest" />
+    <testcase name="InitWithMultipleAssetCodes" status="run" result="completed" time="0" timestamp="2026-12-27T23:12:11.091" classname="DataAvailabilityRuleTest" />
+    <testcase name="TriggersWithNoConfig" status="run" result="completed" time="0" timestamp="2026-12-27T23:12:11.091" classname="DataAvailabilityRuleTest" />
+    <testcase name="TriggersWithAuditCode" status="run" result="completed" time="0" timestamp="2026-12-27T23:12:11.092" classname="DataAvailabilityRuleTest" />
+    <testcase name="TriggersWithAssetCode" status="run" result="completed" time="0" timestamp="2026-12-27T23:12:11.092" classname="DataAvailabilityRuleTest" />
+    <testcase name="TriggersWithAlertsEnabled" status="run" result="completed" time="0" timestamp="2026-12-27T23:12:11.092" classname="DataAvailabilityRuleTest" />
+    <testcase name="TriggersWithMultipleConfigurations" status="run" result="completed" time="0" timestamp="2026-12-27T23:12:11.092" classname="DataAvailabilityRuleTest" />
+    <testcase name="EvalWithInvalidJSON" status="run" result="completed" time="0" timestamp="2026-12-27T23:12:11.093" classname="DataAvailabilityRuleTest" />
+    <testcase name="EvalWithEmptyJSON" status="run" result="completed" time="0" timestamp="2026-12-27T23:12:11.093" classname="DataAvailabilityRuleTest" />
+    <testcase name="EvalWithMatchingAuditCode" status="run" result="completed" time="0" timestamp="2026-12-27T23:12:11.093" classname="DataAvailabilityRuleTest" />
+    <testcase name="EvalWithNonMatchingAuditCode" status="run" result="completed" time="0" timestamp="2026-12-27T23:12:11.094" classname="DataAvailabilityRuleTest" />
+    <testcase name="EvalWithTimestamp" status="run" result="completed" time="0.001" timestamp="2026-12-27T23:12:11.094" classname="DataAvailabilityRuleTest" />
+    <testcase name="EvalWithMultipleAuditCodes" status="run" result="completed" time="0" timestamp="2026-12-27T23:12:11.096" classname="DataAvailabilityRuleTest" />
+    <testcase name="ReasonWhenTriggered" status="run" result="completed" time="0.001" timestamp="2026-12-27T23:12:11.096" classname="DataAvailabilityRuleTest" />
+    <testcase name="ReasonWhenCleared" status="run" result="completed" time="0" timestamp="2026-12-27T23:12:11.098" classname="DataAvailabilityRuleTest" />
+    <testcase name="ReasonWithTimestamp" status="run" result="completed" time="0" timestamp="2026-12-27T23:12:11.098" classname="DataAvailabilityRuleTest" />
+    <testcase name="Reconfigure" status="run" result="completed" time="0" timestamp="2026-12-27T23:12:11.098" classname="DataAvailabilityRuleTest" />
+    <testcase name="EvalAuditCode" status="run" result="completed" time="0" timestamp="2026-12-27T23:12:11.099" classname="DataAvailabilityRuleTest" />
+    <testcase name="EmptyAuditCodeWithSpaces" status="run" result="completed" time="0" timestamp="2026-12-27T23:12:11.099" classname="DataAvailabilityRuleTest" />
+    <testcase name="EmptyAssetCodeWithSpaces" status="run" result="completed" time="0" timestamp="2026-12-27T23:12:11.099" classname="DataAvailabilityRuleTest" />
+    <testcase name="MalformedAlertsConfig" status="run" result="completed" time="0" timestamp="2026-12-27T23:12:11.099" classname="DataAvailabilityRuleTest" />
+    <testcase name="LongAuditCodeNames" status="run" result="completed" time="0" timestamp="2026-12-27T23:12:11.099" classname="DataAvailabilityRuleTest" />
+    <testcase name="SpecialCharactersInAuditCodes" status="run" result="completed" time="0" timestamp="2026-12-27T23:12:11.099" classname="DataAvailabilityRuleTest" />
+    <testcase name="Shutdown" status="run" result="completed" time="0" timestamp="2026-12-27T23:12:11.099" classname="DataAvailabilityRuleTest" />
+    <testcase name="PersistData" status="run" result="completed" time="0" timestamp="2026-12-27T23:12:11.100" classname="DataAvailabilityRuleTest" />
+    <testcase name="MultipleRapidEvaluations" status="run" result="completed" time="0" timestamp="2026-12-27T23:12:11.100" classname="DataAvailabilityRuleTest" />
+    <testcase name="ThreadSafetyTriggers" status="run" result="completed" time="0.001" timestamp="2026-12-27T23:12:11.100" classname="DataAvailabilityRuleTest" />
+  </testsuite>
+  <testsuite name="NotificationManager" tests="2" failures="0" disabled="0" skipped="0" errors="0" time="0.18" timestamp="2026-12-27T23:12:11.102">
+    <testcase name="DeletedDeliveryCategoryDoesNotEscape" status="run" result="completed" time="0.094" timestamp="2026-12-27T23:12:11.102" classname="NotificationManager" />
+    <testcase name="DeleteWaitsForConfigurationAndRecordsDeletion" status="run" result="completed" time="0.086" timestamp="2026-12-27T23:12:11.197" classname="NotificationManager" />
+  </testsuite>
+  <testsuite name="DeliveryPluginExpandMacrosTest" tests="11" failures="0" disabled="0" skipped="0" errors="0" time="0.004" timestamp="2026-12-27T23:12:11.283">
+    <testcase name="BasicStringMacroSubstitution" status="run" result="completed" time="0.002" timestamp="2026-12-27T23:12:11.283" classname="DeliveryPluginExpandMacrosTest" />
+    <testcase name="NumericMacroSubstitution" status="run" result="completed" time="0" timestamp="2026-12-27T23:12:11.285" classname="DeliveryPluginExpandMacrosTest" />
+    <testcase name="MacroWithDefaultValue" status="run" result="completed" time="0" timestamp="2026-12-27T23:12:11.286" classname="DeliveryPluginExpandMacrosTest" />
+    <testcase name="MultipleMacros" status="run" result="completed" time="0" timestamp="2026-12-27T23:12:11.286" classname="DeliveryPluginExpandMacrosTest" />
+    <testcase name="InvalidJSON" status="run" result="completed" time="0" timestamp="2026-12-27T23:12:11.286" classname="DeliveryPluginExpandMacrosTest" />
+    <testcase name="MissingDataElement" status="run" result="completed" time="0" timestamp="2026-12-27T23:12:11.286" classname="DeliveryPluginExpandMacrosTest" />
+    <testcase name="NoMacros" status="run" result="completed" time="0" timestamp="2026-12-27T23:12:11.287" classname="DeliveryPluginExpandMacrosTest" />
+    <testcase name="MacroWithoutDefault" status="run" result="completed" time="0" timestamp="2026-12-27T23:12:11.287" classname="DeliveryPluginExpandMacrosTest" />
+    <testcase name="DifferentNumericTypes" status="run" result="completed" time="0" timestamp="2026-12-27T23:12:11.287" classname="DeliveryPluginExpandMacrosTest" />
+    <testcase name="EmptyMessage" status="run" result="completed" time="0" timestamp="2026-12-27T23:12:11.287" classname="DeliveryPluginExpandMacrosTest" />
+    <testcase name="EmptyDataObjectBug" status="run" result="completed" time="0" timestamp="2026-12-27T23:12:11.287" classname="DeliveryPluginExpandMacrosTest" />
+  </testsuite>
+  <testsuite name="NotificationSubscriptionTest" tests="46" failures="0" disabled="0" skipped="0" errors="0" time="0.037" timestamp="2026-12-27T23:12:11.287">
+    <testcase name="SubscriptionElementConstructor" status="run" result="completed" time="0.001" timestamp="2026-12-27T23:12:11.287" classname="NotificationSubscriptionTest" />
+    <testcase name="SubscriptionElementWithInstance" status="run" result="completed" time="0" timestamp="2026-12-27T23:12:11.288" classname="NotificationSubscriptionTest" />
+    <testcase name="AssetSubscriptionElementConstructor" status="run" result="completed" time="0" timestamp="2026-12-27T23:12:11.289" classname="NotificationSubscriptionTest" />
+    <testcase name="AssetSubscriptionElementRegister" status="run" result="completed" time="0" timestamp="2026-12-27T23:12:11.289" classname="NotificationSubscriptionTest" />
+    <testcase name="AuditSubscriptionElementRegister" status="run" result="completed" time="0" timestamp="2026-12-27T23:12:11.289" classname="NotificationSubscriptionTest" />
+    <testcase name="StatsSubscriptionElementRegister" status="run" result="completed" time="0" timestamp="2026-12-27T23:12:11.289" classname="NotificationSubscriptionTest" />
+    <testcase name="AlertSubscriptionElementRegister" status="run" result="completed" time="0" timestamp="2026-12-27T23:12:11.289" classname="NotificationSubscriptionTest" />
+    <testcase name="AssetSubscriptionElementUnregister" status="run" result="completed" time="0" timestamp="2026-12-27T23:12:11.289" classname="NotificationSubscriptionTest" />
+    <testcase name="AuditSubscriptionElementUnregister" status="run" result="completed" time="0" timestamp="2026-12-27T23:12:11.289" classname="NotificationSubscriptionTest" />
+    <testcase name="StatsSubscriptionElementUnregister" status="run" result="completed" time="0" timestamp="2026-12-27T23:12:11.290" classname="NotificationSubscriptionTest" />
+    <testcase name="AlertSubscriptionElementUnregister" status="run" result="completed" time="0" timestamp="2026-12-27T23:12:11.290" classname="NotificationSubscriptionTest" />
+    <testcase name="AuditSubscriptionElementConstructor" status="run" result="completed" time="0" timestamp="2026-12-27T23:12:11.290" classname="NotificationSubscriptionTest" />
+    <testcase name="AuditSubscriptionElementGetKey" status="run" result="completed" time="0" timestamp="2026-12-27T23:12:11.290" classname="NotificationSubscriptionTest" />
+    <testcase name="StatsSubscriptionElementConstructor" status="run" result="completed" time="0" timestamp="2026-12-27T23:12:11.290" classname="NotificationSubscriptionTest" />
+    <testcase name="StatsSubscriptionElementGetKey" status="run" result="completed" time="0" timestamp="2026-12-27T23:12:11.290" classname="NotificationSubscriptionTest" />
+    <testcase name="StatsRateSubscriptionElementConstructor" status="run" result="completed" time="0" timestamp="2026-12-27T23:12:11.290" classname="NotificationSubscriptionTest" />
+    <testcase name="StatsRateSubscriptionElementRegister" status="run" result="completed" time="0" timestamp="2026-12-27T23:12:11.290" classname="NotificationSubscriptionTest" />
+    <testcase name="StatsRateSubscriptionElementUnregister" status="run" result="completed" time="0" timestamp="2026-12-27T23:12:11.290" classname="NotificationSubscriptionTest" />
+    <testcase name="StatsRateSubscriptionElementGetKey" status="run" result="completed" time="0" timestamp="2026-12-27T23:12:11.290" classname="NotificationSubscriptionTest" />
+    <testcase name="AlertSubscriptionElementConstructor" status="run" result="completed" time="0" timestamp="2026-12-27T23:12:11.291" classname="NotificationSubscriptionTest" />
+    <testcase name="AlertSubscriptionElementGetKey" status="run" result="completed" time="0" timestamp="2026-12-27T23:12:11.291" classname="NotificationSubscriptionTest" />
+    <testcase name="NotificationSubscriptionConstructor" status="run" result="completed" time="0" timestamp="2026-12-27T23:12:11.291" classname="NotificationSubscriptionTest" />
+    <testcase name="NotificationSubscriptionAddAssetSubscription" status="run" result="completed" time="0.026" timestamp="2026-12-27T23:12:11.291" classname="NotificationSubscriptionTest" />
+    <testcase name="NotificationSubscriptionAddAuditSubscription" status="run" result="completed" time="0.001" timestamp="2026-12-27T23:12:11.317" classname="NotificationSubscriptionTest" />
+    <testcase name="NotificationSubscriptionAddStatsSubscription" status="run" result="completed" time="0" timestamp="2026-12-27T23:12:11.319" classname="NotificationSubscriptionTest" />
+    <testcase name="NotificationSubscriptionAddAlertSubscription" status="run" result="completed" time="0" timestamp="2026-12-27T23:12:11.320" classname="NotificationSubscriptionTest" />
+    <testcase name="NotificationSubscriptionGetAllSubscriptions" status="run" result="completed" time="0" timestamp="2026-12-27T23:12:11.320" classname="NotificationSubscriptionTest" />
+    <testcase name="NotificationSubscriptionGetSubscription" status="run" result="completed" time="0" timestamp="2026-12-27T23:12:11.321" classname="NotificationSubscriptionTest" />
+    <testcase name="NotificationSubscriptionLockUnlock" status="run" result="completed" time="0" timestamp="2026-12-27T23:12:11.321" classname="NotificationSubscriptionTest" />
+    <testcase name="NotificationSubscriptionRemoveSubscription" status="run" result="completed" time="0" timestamp="2026-12-27T23:12:11.321" classname="NotificationSubscriptionTest" />
+    <testcase name="SubscriptionElementWithNullInstance" status="run" result="completed" time="0" timestamp="2026-12-27T23:12:11.321" classname="NotificationSubscriptionTest" />
+    <testcase name="MultipleSubscriptionsForSameAsset" status="run" result="completed" time="0" timestamp="2026-12-27T23:12:11.321" classname="NotificationSubscriptionTest" />
+    <testcase name="SubscriptionElementDestructor" status="run" result="completed" time="0" timestamp="2026-12-27T23:12:11.322" classname="NotificationSubscriptionTest" />
+    <testcase name="NotificationSubscriptionDestructor" status="run" result="completed" time="0" timestamp="2026-12-27T23:12:11.322" classname="NotificationSubscriptionTest" />
+    <testcase name="UrlEncoding" status="run" result="completed" time="0" timestamp="2026-12-27T23:12:11.322" classname="NotificationSubscriptionTest" />
+    <testcase name="SpecialCharactersInAssetName" status="run" result="completed" time="0" timestamp="2026-12-27T23:12:11.322" classname="NotificationSubscriptionTest" />
+    <testcase name="EmptyAssetName" status="run" result="completed" time="0" timestamp="2026-12-27T23:12:11.323" classname="NotificationSubscriptionTest" />
+    <testcase name="LongAssetName" status="run" result="completed" time="0" timestamp="2026-12-27T23:12:11.323" classname="NotificationSubscriptionTest" />
+    <testcase name="EmptyAuditCode" status="run" result="completed" time="0" timestamp="2026-12-27T23:12:11.323" classname="NotificationSubscriptionTest" />
+    <testcase name="ThreadSafety" status="run" result="completed" time="0.001" timestamp="2026-12-27T23:12:11.323" classname="NotificationSubscriptionTest" />
+    <testcase name="BasicConstructorTest" status="run" result="completed" time="0" timestamp="2026-12-27T23:12:11.324" classname="NotificationSubscriptionTest" />
+    <testcase name="ConstructorWithInstanceTest" status="run" result="completed" time="0" timestamp="2026-12-27T23:12:11.324" classname="NotificationSubscriptionTest" />
+    <testcase name="AuditConstructorTest" status="run" result="completed" time="0" timestamp="2026-12-27T23:12:11.324" classname="NotificationSubscriptionTest" />
+    <testcase name="StatsConstructorTest" status="run" result="completed" time="0" timestamp="2026-12-27T23:12:11.325" classname="NotificationSubscriptionTest" />
+    <testcase name="AlertConstructorTest" status="run" result="completed" time="0" timestamp="2026-12-27T23:12:11.325" classname="NotificationSubscriptionTest" />
+    <testcase name="NotificationSubscriptionConstructorTest" status="run" result="completed" time="0" timestamp="2026-12-27T23:12:11.325" classname="NotificationSubscriptionTest" />
+  </testsuite>
+</testsuites>

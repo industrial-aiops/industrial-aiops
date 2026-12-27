@@ -1,5 +1,13 @@
 # 验证记录 — what has actually been run, per protocol
 
+## Fledge cleanup regression — 2026-12-28
+
+[cleanup fix and receipts](community/2026-12-28-fledge-cleanup.md): original stock-plugin service abort reproduced; two original manager-method regressions fail, candidate 112 native cases and 50 focused repeats pass.
+Actual service passes 40 official-plugin and 10 capture-plugin cleanup cycles, plus
+a recreated-name trigger/clear callback pair with unchanged worker PID. Upstream
+notification-service #111 is submitted, not merged. Repeated whole-suite diagnostic,
+physical equipment and release compatibility matrix are not passing claims.
+
 ## Community current-target and actual-service checks — 2026-12-27
 
 [Margo results](community/2026-12-27-margo-rerun.md): #92 `e6e1d40`, #93 `f33fae7`,
