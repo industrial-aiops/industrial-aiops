@@ -1,0 +1,47 @@
+{
+  "recorded_at": "2026-12-27T08:05:37.943537+00:00",
+  "scope": "PH-1 synthetic-only contract; local source branch, not a release or scientific/customer validation",
+  "baseline_main": "43569f51a047fdbc850bc50b4acdaf49b45bd9b6",
+  "package_version": "0.37.0",
+  "attempts": 8,
+  "counts": {
+    "COMPLETE": 3,
+    "GAPS": 2,
+    "INDETERMINATE": 1,
+    "REVIEW_REQUIRED": 2
+  },
+  "audit_chain": {
+    "ok": true,
+    "checked": 1,
+    "unhashed": 0
+  },
+  "replay": "passed",
+  "combined_local_regressions": 147,
+  "test_files": [
+    "tests/test_lab_evidence_contract.py",
+    "tests/test_lab_evidence_demo.py",
+    "tests/test_evidence_bundle.py",
+    "tests/test_shift_brief.py"
+  ],
+  "static_checks": {
+    "ruff": "repository passed",
+    "ruff_format": "repository passed",
+    "bandit_medium_plus": "zero findings in iaiops, mcp_server and demo/lab-evidence"
+  },
+  "evaluator_sha256": "54561de81b584ec9f9dfb671d0b078b0fe4c9dfe95cecd94f32b222dc0d0beaa",
+  "bundle_sha256": "466115280dc512a6756941f1efcbf471434c944d617f38fd13a38ce351d8361a",
+  "files": {
+    "demo/lab-evidence/evidence_demo.py": "a0584c44589eb0c5c15f0b08e4dee8cad817f2bd59a64d253996352b4e73cdd1",
+    "demo/lab-evidence/run_demo.py": "babded93dbe3e456c024b945508eb4a3553123293c939cac7e507a737689847d",
+    "demo/lab-evidence/fixture.json": "450063db3ce75f0bf746633f2f31f8e74287766650f436c990a919196937b5a8",
+    "iaiops/core/evaluation/lab_evidence/__init__.py": "b24f3f3606092e77c1b66cd897db614f10517985d59a9397ca6b8d36e7f7eb27",
+    "iaiops/core/evaluation/lab_evidence/contract.py": "6cdcb4d0e37d70454919fd9ba0ce9d2ae0d2cc39165d0c4a998414bfed249f41",
+    "iaiops/core/evaluation/lab_evidence/evaluator.py": "39b7ded69bf8bb5f1c036f02b043e4236c243ac5e99e50874abd5aff07492fc6",
+    "tests/fixtures/lab_evidence/expected.json": "658e05c5cc5fe10fcda8a20461d2c07b7a531df0a2d9da3d42daec151aa62d57",
+    "tests/fixtures/lab_evidence/failures.json": "de2ffcac61f3a136381d838cc92b9666b02f4b901c00bfed11848a1058aea418"
+  },
+  "remote_ci": "not yet run at local receipt creation; follow the PR checks",
+  "real_customer_validation": "NOT RUN",
+  "vendor_parser_validation": "NOT RUN",
+  "scientific_method_validation": "NOT RUN"
+}

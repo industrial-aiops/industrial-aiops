@@ -59,7 +59,7 @@ does not establish scientific validity, calibration or customer acceptance.
 
 ```sh
 .venv/bin/python -m pip install -e '.[dev]'
-.venv/bin/python -m pytest -q tests/test_lab_evidence_demo.py
+.venv/bin/python -m pytest -q tests/test_lab_evidence_contract.py tests/test_lab_evidence_demo.py
 ```
 
 Tests cover absent, empty, stale, mismatched, unreadable, contradictory and
@@ -67,14 +67,16 @@ nonfinite evidence; duplicate/unknown identities; retries; inert HTML; audit ref
 no overwrite; archive bounds, hashes, source compatibility and recomputation.
 The manifest is unsigned. An actor who replaces the whole input and inventory can
 create a different reproducible bundle; this is not authenticity or chain of custody.
-Actual source evaluator bytes must match to replay; a future version needs the
+The wrapper, imported contract/evaluator/API and canonical-serialization source
+bytes must all match to replay; a future version needs the
 original source or an explicit migration, not silent reinterpretation.
 
 ## Reuse versus future work
 
 Uses the existing base AuditEngine, canonical JSON serialization and output-path
-validator. The only new evaluator is under `demo/`, outside the product's core and
-MCP surface. [Contract and capability map](../../docs/LAB-EVIDENCE.md).
+validator. The pure, synthetic-only evaluator and contract now live under
+`iaiops/core/evaluation/lab_evidence/`; the operator-run export/render wrapper stays
+in `demo/`. This source increment is unreleased and adds no CLI/MCP registration. [Contract and capability map](../../docs/LAB-EVIDENCE.md).
 Real customer export parsing, authoritative sample identity, method/QC review,
 clock verification, actual instrument/ELN/LIMS/CDS access, scientific review,
 organizational approval and ROI are separately [NOT RUN](../../docs/LAB-EVIDENCE-WORKLIST.md).
@@ -85,3 +87,18 @@ Source review and integration: [PR #309](https://github.com/industrial-aiops/ind
 The [pharmaceutical/laboratory roadmap](../../docs/PHARMA-LAB-ROADMAP.md) retains
 this demo in the main repository. Planned production modules/CLI/adapters are not
 part of this demo or the released pharma profile.
+
+## Hardened fixture contract (PH-1)
+
+[Fields, limits, clocks and error codes](../../docs/LAB-EVIDENCE-CONTRACT.md).
+The input remains synthetic-only. Unknown declaration fields and malformed types
+refuse evaluation with a stable error code and field path. Each attachment is
+limited to 262,144 UTF-8 bytes, combined content to 4,000,000 bytes and each trace
+to 10,000 CSV records. Unknown clocks/QC remain indeterminate; retests cannot
+hide an unverified clock in their ancestry. Fixed golden/failure fixtures and
+exact/over-limit regressions are committed.
+
+Previous PH-0 bundles require the original source checkout (for example
+`43569f51`); PH-1 will not silently reinterpret them. The original dated receipt
+is retained separately. [First real-export adapter checklist](../../docs/LAB-EXPORT-ADAPTER-CHECKLIST.md):
+authorized samples and actual vendor versions are still required before PH-2.

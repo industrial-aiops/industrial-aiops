@@ -53,8 +53,9 @@ is unchanged; any real external interface needs an explicit architecture decisio
 
 [Pharmaceutical/laboratory roadmap](PHARMA-LAB-ROADMAP.md) keeps the existing pharma
 manufacturing edition and the laboratory-evidence capability in the same monorepo.
-The current synthetic evaluator stays in demo/. Contract hardening precedes any
-product core/CLI promotion; real adapters need authorized versioned samples.
+PH-1 puts the pure, synthetic-only contract and evaluator in
+`iaiops/core/evaluation/lab_evidence/`; export/render/replay stay in `demo/`.
+[Contract hardening](LAB-EVIDENCE-CONTRACT.md) precedes a supported product CLI; real adapters need authorized versioned samples.
 No permanent product branch or independent package is created at this stage.
 
 ## Acceptance and limits

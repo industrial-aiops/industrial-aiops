@@ -5,11 +5,13 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import sys
 import zipfile
 from pathlib import Path
 
 from evidence_demo import export_bundle, replay
 
+from iaiops.core.evaluation.lab_evidence import ContractError, loads
 from iaiops.core.governance.audit import AuditEngine
 
 
@@ -27,7 +29,7 @@ def main():
     if args.out_dir.exists():
         parser.error("Choose a NEW output directory; existing evidence is never overwritten")
     args.out_dir.mkdir(parents=True, mode=0o700)
-    data = json.loads(Path(__file__).with_name("fixture.json").read_text())
+    data = loads(Path(__file__).with_name("fixture.json").read_bytes())
     engine = AuditEngine(args.out_dir / "isolated-audit.db")
     export_bundle(args.out_dir / "evidence.zip", data, engine)
     report = replay(args.out_dir / "evidence.zip")
@@ -61,4 +63,8 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except ContractError as error:
+        print(json.dumps({"error": error.as_dict()}), file=sys.stderr)
+        raise SystemExit(2) from None

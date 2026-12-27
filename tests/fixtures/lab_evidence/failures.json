@@ -1,0 +1,15 @@
+[
+  {"name":"unsupported-schema","path":["schema"],"value":"iaiops.lab-fixture/v99","code":"unsupported_schema","error_path":"$.schema"},
+  {"name":"real-data-marker","path":["synthetic"],"value":false,"code":"synthetic_only","error_path":"$.synthetic"},
+  {"name":"missing-run-list","path":["runs"],"remove":true,"code":"required_field","error_path":"$.runs"},
+  {"name":"null-run","path":["runs",0],"value":null,"code":"expected_object","error_path":"$.runs[0]"},
+  {"name":"unknown-field","path":["runs",0,"url"],"value":"https://example.invalid/not-followed","code":"unsupported_field","error_path":"$.runs[0]"},
+  {"name":"unhashable-outcome","path":["runs",0,"scientific_outcome"],"value":[],"code":"unsupported_value","error_path":"$.runs[0].scientific_outcome"},
+  {"name":"unhashable-kind","path":["runs",0,"attachments",0,"kind"],"value":{},"code":"unsupported_value","error_path":"$.runs[0].attachments[0].kind"},
+  {"name":"wrong-boolean","path":["runs",0,"clock_verified"],"value":1,"code":"expected_boolean","error_path":"$.runs[0].clock_verified"},
+  {"name":"unknown-qc","path":["runs",0,"method_qc"],"value":"ai_approved","code":"unsupported_value","error_path":"$.runs[0].method_qc"},
+  {"name":"no-timezone","path":["runs",0,"start"],"value":"2026-12-01T10:00:00","code":"invalid_timestamp","error_path":"$.runs[0].start"},
+  {"name":"retry-cycle","path":["runs",0,"retest_of"],"value":"retry","code":"invalid_retry_predecessor","error_path":"$.runs[0].retest_of"},
+  {"name":"empty-predecessor","path":["runs",0,"retest_of"],"value":"","code":"invalid_text","error_path":"$.runs[0].retest_of"},
+  {"name":"wrong-sha-type","path":["runs",0,"attachments",0,"sha256"],"value":42,"code":"invalid_sha256","error_path":"$.runs[0].attachments[0].sha256"}
+]
