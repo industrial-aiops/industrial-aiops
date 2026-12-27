@@ -6,6 +6,9 @@
 
 ## CI efficiency and maintenance
 
+[Execution plan and live backlog](EXECUTION-PLAN-2026-12-27.md): execute ready work
+sequentially now; calendar lab slots remain conditional on access.
+
 [Scope policy, retained timings and follow-up worklist](CI-MAINTENANCE.md).
 Conservative first increment: prose-only PR checks; all code/unknown changes and
 main pushes remain full. Daily/manual full runs and weekly dependency batches
@@ -16,7 +19,8 @@ are configured; schedules/bot activation require default-branch integration.
 - [x] Add JUnit/duration summaries, 14-day artifacts and daily/manual full CI.
 - [x] Configure bounded weekly tooling/utility/action updates; protocol/MCP/crypto
   SDKs and major versions stay separate, with no automatic merge.
-- [ ] Source review/integration and first actual scheduled/dependency cycle.
+- [x] Source review/integration: #312 (`2f04a0d`), followed by #310 (`e35087f`); combined 238-case review and replay pass.
+- [ ] Observe first actual nightly/dependency cycle; close [native TDengine loading](TDENGINE-NATIVE-CI.md) with real Linux evidence.
 - [ ] Collect ten runs and use measured slow cases before reducing module tests.
 
 ## Pharmaceutical / laboratory capability plan

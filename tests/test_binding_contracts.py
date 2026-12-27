@@ -15,6 +15,8 @@ carries their contract tests. See docs/CHINA.md / docs/ROADMAP.md.
 
 from __future__ import annotations
 
+import os
+
 import pytest
 
 pytestmark = pytest.mark.integration
@@ -62,11 +64,17 @@ def test_tdengine_taos_surface() -> None:
     ``taos`` imports the native libtaos client at import time; on a host without
     that C library it raises ``InterfaceError`` (not ImportError), so skip then —
     the symbol check only means anything where libtaos is actually present.
+    CI sets IAIOPS_REQUIRE_TDENGINE_NATIVE after installation; then import/load
+    errors fail instead of becoming optional skips.
     """
     try:
         import taos
     except ImportError:
+        if os.environ.get("IAIOPS_REQUIRE_TDENGINE_NATIVE") == "1":
+            raise
         pytest.skip("taospy not installed")
     except Exception as exc:  # noqa: BLE001 — InterfaceError: libtaos absent
+        if os.environ.get("IAIOPS_REQUIRE_TDENGINE_NATIVE") == "1":
+            raise
         pytest.skip(f"libtaos client library not loadable: {exc}")
     assert hasattr(taos, "connect"), "taos.connect missing — TDengine sink needs it"
