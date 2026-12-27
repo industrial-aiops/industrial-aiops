@@ -49,6 +49,14 @@ identity, multi-party review, permissions and retention belong in enterprise onl
 after HLD §8.3 classification and a target roadmap entry. Existing LIMS/QMS scope
 is unchanged; any real external interface needs an explicit architecture decision.
 
+## Packaging and next phases
+
+[Pharmaceutical/laboratory roadmap](PHARMA-LAB-ROADMAP.md) keeps the existing pharma
+manufacturing edition and the laboratory-evidence capability in the same monorepo.
+The current synthetic evaluator stays in demo/. Contract hardening precedes any
+product core/CLI promotion; real adapters need authorized versioned samples.
+No permanent product branch or independent package is created at this stage.
+
 ## Acceptance and limits
 
 Synthetic local verification is separate from CI, released wheel, real instrument,

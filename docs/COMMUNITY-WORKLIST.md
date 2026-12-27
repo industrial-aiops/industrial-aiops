@@ -9,6 +9,8 @@ registration, outreach or upstream submission is implied by this list.
 ## Laboratory result evidence — development and community candidate
 
 [Dedicated worklist](LAB-EVIDENCE-WORKLIST.md), [contract](LAB-EVIDENCE.md).
+[Packaging/phase plan](PHARMA-LAB-ROADMAP.md) retains the existing monorepo and
+separate manufacturing/lab capabilities; no new service or permanent fork.
 Synthetic evidence schemas, negative/invalid/missing distinctions and reproducible
 failure fixtures are candidate MIT contributions. Real customer validation stays
 NOT RUN. No SiLA/Allotrope/Margo upstream submission or standard adoption is implied.

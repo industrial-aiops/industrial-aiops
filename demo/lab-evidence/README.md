@@ -79,3 +79,9 @@ Real customer export parsing, authoritative sample identity, method/QC review,
 clock verification, actual instrument/ELN/LIMS/CDS access, scientific review,
 organizational approval and ROI are separately [NOT RUN](../../docs/LAB-EVIDENCE-WORKLIST.md).
 No upstream submission or standards conformance is claimed.
+
+
+Source review and integration: [PR #309](https://github.com/industrial-aiops/industrial-aiops/pull/309).
+The [pharmaceutical/laboratory roadmap](../../docs/PHARMA-LAB-ROADMAP.md) retains
+this demo in the main repository. Planned production modules/CLI/adapters are not
+part of this demo or the released pharma profile.

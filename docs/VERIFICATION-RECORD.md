@@ -2,6 +2,13 @@
 
 ## Synthetic laboratory evidence demo — 2026-12-27
 
+Source review for [PR #309](https://github.com/industrial-aiops/industrial-aiops/pull/309)
+reran 59 combined regressions, repository Ruff, changed-code format and Bandit
+Medium+ checks, then independently replayed all eight saved attempts. The original
+implementation commit e94c02ed passed [all six CI jobs](https://github.com/industrial-aiops/industrial-aiops/actions/runs/52068995417).
+Review documentation adds no runtime behavior; source integration and actual
+customer acceptance remain separate.
+
 Source-only operator demo, no new MCP/protocol or release. Eight synthetic attempts
 retain negative labels, gaps, context overlap and retries; review/training/release
 remain ungranted. Actual isolated audit chain and offline ZIP replay pass.

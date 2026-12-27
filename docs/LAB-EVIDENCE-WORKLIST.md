@@ -13,6 +13,18 @@ shift brief), Ruff lint/format and Bandit Medium+ passed. Eight synthetic attemp
 exported and replayed; isolated audit chain verified. Remote CI/release/real-device
 validation are independent. [Receipt](evidence/lab-evidence/synthetic-2026-12-27.json).
 
+## Source integration / product development
+
+- [x] Review [PR #309](https://github.com/industrial-aiops/industrial-aiops/pull/309): inspect scope, rerun 59 combined regressions and static checks, and independently replay the saved eight-attempt bundle. Original implementation has six passing CI jobs at e94c02ed.
+- [x] Record [manufacturing/lab boundaries and packaging decision](PHARMA-LAB-ROADMAP.md): same monorepo, separate capabilities, short-lived feature branches.
+- [ ] PH-1: harden the neutral contract, bounds and structured errors before promoting demo logic into product core.
+- [ ] PH-2: obtain one authorized, versioned export sample and define a read-only adapter before vendor implementation.
+- [ ] PH-3/PH-4: add a bounded audited CLI and one actual context pairing only after their documented gates.
+- [ ] PH-5/PH-E/PH-S: assess MCP, organization workflow and package extraction separately; none implemented here.
+
+Source integration does not publish a new wheel or validate a customer workflow.
+All real customer tasks below remain unchanged and unchecked.
+
 ## Real customer validation (NOT RUN)
 
 - [ ] Confirm an existing internal platform gap with workflow owner, IT/security and budget owner; buying is not assumed.
