@@ -90,8 +90,14 @@ install or Docker container is started for prose-only PRs.
 Historical baseline: [PR #310 run 52079157936](https://github.com/industrial-aiops/industrial-aiops/actions/runs/52079157936)
 ran 2026-12-27 08:07:04–08:14:04 UTC (7 minutes end-to-end). Base pytest steps took
 319 seconds on Python 3.11 and 324 on 3.12. Static checks took seconds, so removing
-lint duplication alone would not address the main delay. Do not extrapolate a
-measured speedup until the prose route has run on GitHub.
+lint duplication alone would not address the main delay. The [prose smoke run](https://github.com/industrial-aiops/industrial-aiops/actions/runs/52092548972)
+completed in **84 seconds** end-to-end, with 91 cases passed and four heavy lanes
+explicitly skipped. This is one sample, not an all-PR performance guarantee.
+An [intentional broken-link run](https://github.com/industrial-aiops/industrial-aiops/actions/runs/52092784161)
+failed documentation, both existing required gates and the aggregate result as
+expected. The temporary draft PR #311 is closed without merging. Full source
+CI remains a separate check. [Retained rollout receipt](evidence/ci/2026-12-27/rollout.json),
+[original prose timings](evidence/ci/2026-12-27/prose-timings.json).
 
 ## Full runs and dependency cadence
 
@@ -131,6 +137,7 @@ save a few seconds; first measure their maintenance cost.
 - [x] Add routing/result failure regressions and existing documentation contracts.
 - [x] Add slow-test output, JUnit summaries and 14-day evidence retention.
 - [x] Configure daily/manual full runs and bounded weekly dependency batches.
+- [x] Observe real GitHub prose success and intentional failure, retain receipts, and close the temporary probe without merging.
 - [ ] Merge source configuration after review; schedules/bot activation need default-branch integration.
 - [ ] Collect at least ten prose/full runs; compare wall time, runner minutes, skips and failures.
 - [ ] Inspect the slowest cases for avoidable sleeps, polling or redundant setup before changing selection.

@@ -124,6 +124,9 @@ jobs:
       - uses: actions/checkout@v4
       - name: Refuse failed or missing scope/documentation results
         run: python3 scripts/ci_policy.py gate
+      - name: Prepare runner-owned timing directory before sudo harnesses
+        if: needs.changes.outputs.mode == 'full'
+        run: mkdir -p test-results
 
       - name: Set up uv + Python ${{ matrix.python-version }}
         if: needs.changes.outputs.mode == 'full'

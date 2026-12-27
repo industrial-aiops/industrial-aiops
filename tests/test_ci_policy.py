@@ -257,6 +257,11 @@ def test_workflow_keeps_required_names_and_does_not_filter_the_entire_workflow()
     )
     for step in jobs["gate"]["steps"][guard + 1 :]:
         assert "needs.changes.outputs.mode == 'full'" in step["if"]
+    # Root harnesses must not create a root-owned parent before the runner writes base.xml.
+    steps = jobs["gate"]["steps"]
+    prepare = next(i for i, step in enumerate(steps) if step.get("run") == "mkdir -p test-results")
+    first_sudo = next(i for i, step in enumerate(steps) if "sudo -E env" in step.get("run", ""))
+    assert prepare < first_sudo
     # Existing live-skip enforcement must remain present in both protocol harnesses.
     scripts = "\n".join(step.get("run", "") for step in jobs["gate"]["steps"])
     harnesses = [

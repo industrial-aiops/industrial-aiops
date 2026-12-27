@@ -1,17 +1,5 @@
 # 验证记录 — what has actually been run, per protocol
 
-## CI efficiency first increment — 2026-12-27
-
-91 focused local regressions passed using base + development dependencies only:
-complete-PR routing, fallback/required-check failure handling, JUnit reporting and
-existing README/version/claim/brand contracts. Repository Ruff lint/format,
-actionlint (including shell checks) and Bandit Medium+ across product code and the
-new CI helpers passed. Newly added local documentation links were checked offline.
-[Scope and retained-evidence policy](CI-MAINTENANCE.md). Remote full/prose/negative
-smoke checks are tracked on the source PR separately; scheduled/bot activation
-requires default-branch integration. Product version remains 0.37.0, unreleased
-CI tooling only; no runtime or device validation is claimed.
-
 ## Synthetic laboratory evidence demo — 2026-12-27
 
 Source review for [PR #309](https://github.com/industrial-aiops/industrial-aiops/pull/309)
@@ -28,6 +16,21 @@ remain ungranted. Actual isolated audit chain and offline ZIP replay pass.
 Ruff/format/Bandit Medium+ pass. [Receipt](evidence/lab-evidence/synthetic-2026-12-27.json).
 Real instruments, vendor parsers, LIMS/CDS, method/QC reviewer and customer benefit
 are **NOT RUN**, tracked in [the dedicated worklist](LAB-EVIDENCE-WORKLIST.md).
+
+## CI efficiency first increment — 2026-12-27
+
+91 focused local regressions passed using base + development dependencies only:
+complete-PR routing, fallback/required-check failure handling, JUnit reporting and
+existing README/version/claim/brand contracts. Repository Ruff lint/format,
+actionlint (including shell checks) and Bandit Medium+ across product code and the
+new CI helpers passed. Newly added local documentation links were checked offline.
+[Scope and retained-evidence policy](CI-MAINTENANCE.md). Remote prose verification passed 91 cases in an 84-second workflow; an intentional
+broken-link probe failed both existing required gate names and the aggregate
+result. The temporary draft #311 was closed without merging.
+[Rollout receipt and measured boundaries](evidence/ci/2026-12-27/rollout.json).
+Full source CI is tracked separately on the implementation PR; scheduled/bot activation
+requires default-branch integration. Product version remains 0.37.0, unreleased
+CI tooling only; no runtime or device validation is claimed.
 
 ## Margo PR4 evaluation preparation — application supplier
 

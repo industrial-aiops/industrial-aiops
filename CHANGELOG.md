@@ -2,11 +2,6 @@
 
 ## Unreleased
 
-- Add conservative prose-only PR checks while preserving full CI for code,
-  dependency, unknown changes and main; retain required-check names and propagate
-  scope/documentation failures. Add nightly/manual full runs, slow-test/JUnit
-  summaries, 14-day artifacts and bounded weekly dependency-update batches.
-
 - Add a source-only synthetic laboratory-result evidence demo: retain all attempts,
   separate supplied scientific labels from technical evidence checks, preserve
   retries and emit audited HTML/JSON/ZIP with bounded offline replay. No laboratory
@@ -15,6 +10,11 @@
 - Prepare a separate Margo PR4 offline evaluation kit, pinned schema/Compose
   provenance, reproducible OCI layouts and English setup/demo instructions.
   Local package/container verification only; multi-vendor acceptance pending.
+
+- Add conservative prose-only PR checks while preserving full CI for code,
+  dependency, unknown changes and main; retain required-check names and propagate
+  scope/documentation failures. Add nightly/manual full runs, slow-test/JUnit
+  summaries, 14-day artifacts and bounded weekly dependency-update batches.
 
 ## 0.37.0 — 2026-12-13
 
