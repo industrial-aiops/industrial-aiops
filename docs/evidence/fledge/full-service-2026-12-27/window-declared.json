@@ -1,0 +1,62 @@
+{
+  "config": {
+    "name": "iaiops-window",
+    "description": "Synthetic declared average-window callback validation",
+    "rule": "Threshold",
+    "channel": "iaiops_capture",
+    "notification_type": "toggled",
+    "enabled": false,
+    "retrigger_time": "0",
+    "rule_config": {
+      "source": "Readings",
+      "asset": "iaiops_lab",
+      "datapoint": "value",
+      "condition": ">",
+      "trigger_value": "80",
+      "evaluation_data": "Window",
+      "window_data": "Average",
+      "time_window": "2"
+    },
+    "delivery_config": {
+      "enable": "true",
+      "path": "/var/tmp/iaiops-fledge-capture/window.jsonl",
+      "notification": "iaiops-window"
+    }
+  },
+  "stages": [
+    {
+      "pair": [
+        84,
+        96
+      ],
+      "closing": 93,
+      "mean": 91
+    },
+    {
+      "pair": [
+        40,
+        60
+      ],
+      "closing": 56,
+      "mean": 52
+    },
+    {
+      "pair": [
+        86,
+        98
+      ],
+      "closing": 95,
+      "mean": 93
+    },
+    {
+      "pair": [
+        42,
+        62
+      ],
+      "closing": 58,
+      "mean": 54
+    }
+  ],
+  "before_closing_seconds": 6,
+  "after_closing_seconds": 6
+}

@@ -3,9 +3,22 @@
 > 单一架构真相文档。此前 `CLAUDE.md` 指向的 `docs/HLD.md` / `docs/PLATFORM-ARCHITECTURE.md`
 > 均不存在；本文件补上并成为权威来源。身份、品牌隔离、铁律见 `CLAUDE.md`。
 
-Community integration examples and their data-quality boundaries are specified in
-[`COMMUNITY-INTEGRATION-HLD.md`](COMMUNITY-INTEGRATION-HLD.md); they reuse the
-existing core/connectors and do not add a new product layer.
+Lab-evidence development is a bounded operator-run MIT demo under §8.3 rules
+1/2/4, specified in [LAB-EVIDENCE.md](LAB-EVIDENCE.md). It does not expand the
+current pharma edition into a laboratory control system or add LIMS/QMS support.
+Customer-specific scientific semantics remain explicit, supplied and unverified.
+PH-1 isolates the pure, synthetic-only contract/evaluator in
+`iaiops/core/evaluation/lab_evidence/`; demo I/O stays outside core.
+[Versioned fields, bounds and refusal codes](LAB-EVIDENCE-CONTRACT.md).
+Packaging decision: retain the current monorepo, existing manufacturing `pharma`
+edition and a separate laboratory-evidence capability. New work uses short-lived
+feature branches; no permanent pharma fork, independent lab package or service
+is created. [Phases, ownership and extraction gates](PHARMA-LAB-ROADMAP.md).
+
+
+Repository CI tooling remains MIT under §8.3 rule 4. A conservative prose-only
+PR route does not change product/governance behavior; code/unknown changes, main
+and scheduled runs retain full lanes. [CI maintenance contract](CI-MAINTENANCE.md).
 
 ## 1. 定位
 

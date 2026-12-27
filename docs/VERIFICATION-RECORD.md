@@ -1,11 +1,67 @@
 # 验证记录 — what has actually been run, per protocol
 
-## PR #295 refresh — 2026-12-26
+## Community current-target and actual-service checks — 2026-12-27
 
-Independent Tahu source pinned to `5736e404`, fixture/source hashes recorded.
-Six new offline cases plus existing Sparkplug/tap tests: **82 passed** on current
-0.37.0 checkout. Expanded live MQTT/eKuiper runner is NOT RUN: Docker daemon is
-unavailable. Earlier November live evidence remains historical. [Review and gaps](community/PR295-REVIEW.md).
+[Margo results](community/2026-12-27-margo-rerun.md): #92 `e6e1d40`, #93 `f33fae7`,
+Sandbox #545 `59db798` now incorporate current targets. Original controls reproduce
+the intended failures; candidate local race/vet/offline checks and the three
+contributor-fork Linux jobs pass. No upstream merge or actual WFM/device pass.
+
+[Fledge runtime receipt](community/2026-12-27-fledge-live.md): real source-built core,
+storage, notification, HTTP south and loaded capture plugin processed synthetic
+loopback data. Four single-item and four declared average-window callbacks matched.
+Default suppression/reordering failures and a config-delete SIGABRT remain retained;
+lifecycle/version controls and physical/customer validation are not complete.
+The Python 3.10 feeder fix and real wire-receipt regression pass with 78 relevant
+local tests, repository Ruff/format and changed-helper Bandit Medium+. Full PR CI
+and source integration are tracked on the owning PR, separate from these receipts.
+
+## PH-1 synthetic laboratory contract — 2026-12-27
+
+147 combined local regressions passed across the new contract, existing lab demo,
+base evidence bundle and shift brief. Repository Ruff lint/format and Bandit
+Medium+ over iaiops, mcp_server and the lab demo passed. A newly exported bundle
+retained eight attempts (COMPLETE=3, GAPS=2, REVIEW_REQUIRED=2, INDETERMINATE=1),
+verified its isolated one-row audit chain and replayed successfully. The original
+PH-0 bundle and receipt remain historical and require the original evaluator.
+[PH-1 receipt and source hashes](evidence/lab-evidence/ph1-contract-2026-12-27.json).
+A local candidate wheel built and reproduced the golden result through an isolated
+import; it excludes demo files and was not published. Remote CI/integration are
+tracked separately on [PR #310](https://github.com/industrial-aiops/industrial-aiops/pull/310); package remains
+0.37.0, with no new publication. Vendor parsing, real records/instruments,
+scientific method/QC and customer benefit are **NOT RUN**.
+
+## Synthetic laboratory evidence demo — 2026-12-27
+
+Source review for [PR #309](https://github.com/industrial-aiops/industrial-aiops/pull/309)
+reran 59 combined regressions, repository Ruff, changed-code format and Bandit
+Medium+ checks, then independently replayed all eight saved attempts. The original
+implementation commit e94c02ed passed [all six CI jobs](https://github.com/industrial-aiops/industrial-aiops/actions/runs/52068995417).
+Review documentation adds no runtime behavior; source integration and actual
+customer acceptance remain separate.
+
+Source-only operator demo, no new MCP/protocol or release. Eight synthetic attempts
+retain negative labels, gaps, context overlap and retries; review/training/release
+remain ungranted. Actual isolated audit chain and offline ZIP replay pass.
+59 combined local regressions (lab demo/base evidence/shift) and changed-code
+Ruff/format/Bandit Medium+ pass. [Receipt](evidence/lab-evidence/synthetic-2026-12-27.json).
+Real instruments, vendor parsers, LIMS/CDS, method/QC reviewer and customer benefit
+are **NOT RUN**, tracked in [the dedicated worklist](LAB-EVIDENCE-WORKLIST.md).
+
+## CI efficiency first increment — 2026-12-27
+
+91 focused local regressions passed using base + development dependencies only:
+complete-PR routing, fallback/required-check failure handling, JUnit reporting and
+existing README/version/claim/brand contracts. Repository Ruff lint/format,
+actionlint (including shell checks) and Bandit Medium+ across product code and the
+new CI helpers passed. Newly added local documentation links were checked offline.
+[Scope and retained-evidence policy](CI-MAINTENANCE.md). Remote prose verification passed 91 cases in an 84-second workflow; an intentional
+broken-link probe failed both existing required gate names and the aggregate
+result. The temporary draft #311 was closed without merging.
+[Rollout receipt and measured boundaries](evidence/ci/2026-12-27/rollout.json).
+Full source CI is tracked separately on the implementation PR; scheduled/bot activation
+requires default-branch integration. Product version remains 0.37.0, unreleased
+CI tooling only; no runtime or device validation is claimed.
 
 ## Margo PR4 evaluation preparation — application supplier
 
@@ -557,17 +613,6 @@ returned, recorded from the live runs.
 | Official sandbox onboarding and deploy | `margo/sandbox` `64d7a743` ran with Symphony/MIS/Harbor on `test-llm` and the official Compose device agent on `Open-test`. WFM listed the device `ONBOARDED`. The released 0.34.0 Application Package was imported from lab Harbor without changing its OCI manifest digest. A corrected deployment description was accepted, the agent fetched the published Compose component from GHCR, WFM reached `INSTALLED`, and the container was `healthy`. Unauthenticated MCP returned 401; authenticated `initialize` returned 200. [Exact lifecycle evidence](evidence/margo/sandbox-wfm-compose-v0.34.0-2026-11-10.md). | This is the official **reference sandbox**, not a commercial WFM or immutable host. The sandbox's generated `servicePort` override was invalid and its CLI falsely printed success on WFM HTTP 500 ([sandbox #491](https://github.com/margo/sandbox/issues/491)); a corrected lab YAML was used. Random test-only secrets were injected through the device-agent environment, not through the package or WFM description. |
 | WFM-deployed OTLP and deletion | A second sandbox deployment with OTLP parameters reached `INSTALLED` and `healthy`. Standalone official OpenTelemetry Collector 0.164.0 received the four declared process/audit metrics. Deleting both deployments left WFM with zero deployments and the device with no iaiops container or named volume; the test secrets were removed. | The optional sandbox Jaeger/Prometheus/Grafana/Loki stack was not installed. The CTT runtime observability row remains `NOT RUN`; its 0.34.0 static check still fails as reported above. No real OT traffic was involved. |
 | In-place update and state retention | Reapplying a deployment with the same name returned a **new** ID rather than updating the original. A marker in the original named volume disappeared when that deployment was deleted. [sandbox #490](https://github.com/margo/sandbox/issues/490) separately tracks the Compose client's `down --volumes` update path. | No in-place update or state-preserving update was verified. Do not treat delete/recreate as an update pass; preserving the on-box audit/secret store remains `待核实`. |
-
-## Community interoperability — initial trials (2026-11-13)
-
-Exact software pins, raw results and limits are in
-[`evidence/community/2026-11-13.md`](evidence/community/2026-11-13.md).
-
-| Subject | Executed evidence | Not covered |
-|---|---|---|
-| Released iaiops 0.34.0 → eKuiper 2.4.2 | Governed `uns_publish` through a real loopback Mosquitto broker; good values 10/20/30 produced a count of three and mean 20, bad 999 was excluded, missing numeric input skipped, silence produced no extra numeric observation. | Simulated input only; processing-time windows; reconnect, late/out-of-order event-time, TLS and physical meters remain untested. |
-| Tahu encoder → released iaiops 0.34.0 tap | Tahu's own Python API/protobuf at `5736e404` produced bytes in a separate process. Real-broker tests passed named NBIRTH, millisecond timestamp, alias-only NDATA, NDEATH refusal, NBIRTH replacement/removal and stale refusal. | The publisher harness is ours; no full independent EoN implementation, commercial device, TCK or compatibility certification was tested. |
-| Margo supported-operation scope | Sandbox maintainer clarified on 2026-11-12 that only fresh deployments and removals are supported, and workload update is not currently specified. The earlier real WFM/device trial covered both supported operations. | In-place update is a future capability rather than a remaining supported-operation test. CTT #20 still awaits upstream merge. |
 
 ## Still testable — the follow-up register
 

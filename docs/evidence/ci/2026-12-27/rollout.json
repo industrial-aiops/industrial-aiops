@@ -1,0 +1,168 @@
+{
+  "recorded_at": "2026-12-27T10:11:22.398043+00:00",
+  "scope": "CI-only source increment; no runtime or device-validation claim",
+  "package_version": "0.37.0",
+  "baseline_full": {
+    "run_id": 52079157936,
+    "url": "https://github.com/industrial-aiops/industrial-aiops/actions/runs/52079157936",
+    "wall_seconds": 420,
+    "base_pytest_seconds": {
+      "3.11": 319,
+      "3.12": 324
+    }
+  },
+  "local": {
+    "focused_regressions": 91,
+    "ruff_lint": "passed",
+    "ruff_format": "passed",
+    "actionlint_shellcheck": "passed",
+    "bandit_medium_plus": "zero findings",
+    "lock_check_dry_run": "passed"
+  },
+  "temporary_probe_pr": "https://github.com/industrial-aiops/industrial-aiops/pull/311",
+  "probe_base": "71e8343",
+  "positive": {
+    "run_id": 52092548972,
+    "url": "https://github.com/industrial-aiops/industrial-aiops/actions/runs/52092548972",
+    "head_sha": "59de10f0397084434be4eb35194cb137117c49e3",
+    "conclusion": "success",
+    "created_at": "2026-12-27T10:07:27Z",
+    "updated_at": "2026-12-27T10:08:51Z",
+    "wall_seconds": 84,
+    "jobs": [
+      {
+        "name": "CI scope",
+        "conclusion": "success",
+        "startedAt": "2026-12-27T10:07:33Z",
+        "completedAt": "2026-12-27T10:07:39Z"
+      },
+      {
+        "name": "Documentation checks",
+        "conclusion": "success",
+        "startedAt": "2026-12-27T10:07:45Z",
+        "completedAt": "2026-12-27T10:08:00Z"
+      },
+      {
+        "name": "integration contracts (linux, py3.12)",
+        "conclusion": "skipped",
+        "startedAt": "2026-12-27T10:07:40Z",
+        "completedAt": "2026-12-27T10:07:39Z"
+      },
+      {
+        "name": "margo descriptor (schema-valid)",
+        "conclusion": "skipped",
+        "startedAt": "2026-12-27T10:07:40Z",
+        "completedAt": "2026-12-27T10:07:39Z"
+      },
+      {
+        "name": "dependency audit + SBOM",
+        "conclusion": "skipped",
+        "startedAt": "2026-12-27T10:07:40Z",
+        "completedAt": "2026-12-27T10:07:39Z"
+      },
+      {
+        "name": "immutable-host readiness (container)",
+        "conclusion": "skipped",
+        "startedAt": "2026-12-27T10:07:40Z",
+        "completedAt": "2026-12-27T10:07:39Z"
+      },
+      {
+        "name": "gate (py3.11)",
+        "conclusion": "success",
+        "startedAt": "2026-12-27T10:08:07Z",
+        "completedAt": "2026-12-27T10:08:13Z"
+      },
+      {
+        "name": "gate (py3.12)",
+        "conclusion": "success",
+        "startedAt": "2026-12-27T10:08:20Z",
+        "completedAt": "2026-12-27T10:08:40Z"
+      },
+      {
+        "name": "CI result",
+        "conclusion": "success",
+        "startedAt": "2026-12-27T10:08:46Z",
+        "completedAt": "2026-12-27T10:08:50Z"
+      }
+    ]
+  },
+  "negative": {
+    "run_id": 52092784161,
+    "url": "https://github.com/industrial-aiops/industrial-aiops/actions/runs/52092784161",
+    "head_sha": "8d75b31da665245a9b03bea424e0bc4f16f0f81a",
+    "conclusion": "failure",
+    "created_at": "2026-12-27T10:09:29Z",
+    "updated_at": "2026-12-27T10:10:30Z",
+    "wall_seconds": 61,
+    "jobs": [
+      {
+        "name": "CI scope",
+        "conclusion": "success",
+        "startedAt": "2026-12-27T10:09:36Z",
+        "completedAt": "2026-12-27T10:09:40Z"
+      },
+      {
+        "name": "Documentation checks",
+        "conclusion": "failure",
+        "startedAt": "2026-12-27T10:09:47Z",
+        "completedAt": "2026-12-27T10:09:53Z"
+      },
+      {
+        "name": "margo descriptor (schema-valid)",
+        "conclusion": "skipped",
+        "startedAt": "2026-12-27T10:09:41Z",
+        "completedAt": "2026-12-27T10:09:40Z"
+      },
+      {
+        "name": "integration contracts (linux, py3.12)",
+        "conclusion": "skipped",
+        "startedAt": "2026-12-27T10:09:41Z",
+        "completedAt": "2026-12-27T10:09:40Z"
+      },
+      {
+        "name": "dependency audit + SBOM",
+        "conclusion": "skipped",
+        "startedAt": "2026-12-27T10:09:41Z",
+        "completedAt": "2026-12-27T10:09:40Z"
+      },
+      {
+        "name": "immutable-host readiness (container)",
+        "conclusion": "skipped",
+        "startedAt": "2026-12-27T10:09:41Z",
+        "completedAt": "2026-12-27T10:09:40Z"
+      },
+      {
+        "name": "gate (py3.11)",
+        "conclusion": "failure",
+        "startedAt": "2026-12-27T10:10:11Z",
+        "completedAt": "2026-12-27T10:10:19Z"
+      },
+      {
+        "name": "gate (py3.12)",
+        "conclusion": "failure",
+        "startedAt": "2026-12-27T10:10:14Z",
+        "completedAt": "2026-12-27T10:10:19Z"
+      },
+      {
+        "name": "CI result",
+        "conclusion": "failure",
+        "startedAt": "2026-12-27T10:10:26Z",
+        "completedAt": "2026-12-27T10:10:30Z"
+      }
+    ],
+    "expected_failure": true,
+    "injected_condition": "new local prose link points to an absent file"
+  },
+  "source_hashes": {
+    ".github/workflows/ci.yml": "9f4a0c4a365b02b083789677434e477d1ee5d7ee10daa6daba1bc09ed4f44532",
+    ".github/dependabot.yml": "c10820a48e659d700b2abcd5bcb0d58486e3cb4f27aa936fb43e1ec5e61ac6fa",
+    "scripts/ci_policy.py": "231a0393ab0dc5740e806eb1f51def731b79ca3bd87b0113182cb8487c120d2b",
+    "scripts/ci_test_report.py": "bec817caea6cc2a14fb7996cfd3f4aadf1a18056eccecfaed34f52d56b7e776e"
+  },
+  "limits": [
+    "One prose sample compared with historical full CI; not an all-PR performance claim.",
+    "Prose probe ran against 71e8343; subsequent full-only directory preparation leaves routing and documentation behavior unchanged.",
+    "Final source PR full CI is tracked separately.",
+    "Scheduled runs, bot activation and production runtime validation are NOT RUN."
+  ]
+}

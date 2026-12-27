@@ -2,9 +2,29 @@
 
 ## Unreleased
 
+- Prepare a separate non-executable-stack copy of the exact pinned TDengine
+  client for CI; preserve original bytes and require native import failures to
+  fail once installation is promised. Product client/dependency settings are unchanged.
+
+- Harden the synthetic laboratory evidence contract: isolate pure evaluation,
+  return stable input error codes/paths, bound attachment bytes/trace rows/JSON,
+  preserve clock uncertainty across retries and pin imported evaluator sources
+  for replay. Add golden/failure fixtures and the gated real-export checklist.
+  No real adapter, laboratory CLI/MCP tool or scientific approval is added.
+
+- Add a source-only synthetic laboratory-result evidence demo: retain all attempts,
+  separate supplied scientific labels from technical evidence checks, preserve
+  retries and emit audited HTML/JSON/ZIP with bounded offline replay. No laboratory
+  protocol, MCP tool, scientific approval or real-customer validation is added.
+
 - Prepare a separate Margo PR4 offline evaluation kit, pinned schema/Compose
   provenance, reproducible OCI layouts and English setup/demo instructions.
   Local package/container verification only; multi-vendor acceptance pending.
+
+- Add conservative prose-only PR checks while preserving full CI for code,
+  dependency, unknown changes and main; retain required-check names and propagate
+  scope/documentation failures. Add nightly/manual full runs, slow-test/JUnit
+  summaries, 14-day artifacts and bounded weekly dependency-update batches.
 
 ## 0.37.0 — 2026-12-13
 

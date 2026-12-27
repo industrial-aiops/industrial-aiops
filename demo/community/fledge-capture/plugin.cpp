@@ -1,6 +1,6 @@
 // Copyright (c) 2026 wei <zhouwei008@gmail.com>
 // SPDX-License-Identifier: MIT
-// Lab-only capture plugin. Build/load/ABI acceptance is deferred to the weekend.
+// Lab-only capture plugin for a disposable notification-service experiment.
 #include <plugin_api.h>
 #include <config_category.h>
 #include <cerrno>

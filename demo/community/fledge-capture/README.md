@@ -1,7 +1,10 @@
 # Real Fledge delivery capture development kit
 
-**Written, not built, loaded or validated.** The earlier extracted C++ probes are
-not evidence that this real shared-library plugin works. Use a disposable Linux
+The [27 December actual-service run](../../../docs/community/2026-12-27-fledge-live.md)
+built/loaded this real shared-library plugin and matched four single-item plus
+four window callbacks on synthetic input. Cleanup/config-delete and version-pair
+controls remain open. Earlier extracted C++ probes remain function-level evidence.
+Use a disposable Linux
 Fledge instance, an existing supported development SDK and a synthetic data source.
 
 The implementation follows the notificationDelivery interface from upstream
@@ -26,6 +29,19 @@ cmake -S demo/community/fledge-capture -B /tmp/iaiops-capture-build \
 cmake --build /tmp/iaiops-capture-build
 ```
 
+When building the real core from a pinned source checkout instead of an installed
+SDK, build that core first, then use its real headers and `cmake_build/C/lib`:
+
+```bash
+cmake -S demo/community/fledge-capture -B /tmp/iaiops-capture-source-build \
+  -DFLEDGE_SRC=/absolute/path/to/the/built/fledge-checkout
+cmake --build /tmp/iaiops-capture-source-build
+```
+
+The source mode refuses missing plugin/config/RapidJSON headers or the actual
+built common library; it does not supply replacement ABI definitions. Record the
+core source commit and library/binary hashes alongside the callback receipts.
+
 The normal installed SDK must contain its transitive headers (including rapidjson).
 Use your actual dev-package paths when different. Review installation destination,
 then `cmake --install /tmp/iaiops-capture-build --prefix /path/to/lab/fledge`.
@@ -46,8 +62,17 @@ the development plugin does not implement live reconfiguration.
 
 ## Configure and feed a single-item case
 
-Create a notification named `iaiops-lab`, select built-in Threshold, and apply the
-values in `threshold-single.json`. Enable clear-transition delivery. Add HTTP south
+Create a notification named `iaiops-lab`, select built-in Threshold (the actual
+API catalog name is case-sensitive: `Threshold`), and apply the
+values in `threshold-single.json`. Create it disabled while configuring the rule
+and delivery, then enable it with notification type `toggled` for trigger/clear
+delivery, and explicitly set `retrigger_time=0` for the quick synthetic replay.
+The service defaults to two delivery threads; configure `deliveryThreads=1` and
+restart it through its normal lifecycle before asserting arrival order. Preserve
+the failed default-policy/concurrency examples in the linked run record.
+The authenticated core API uses the raw login token in `Authorization`
+(as documented by Fledge), without a `Bearer` prefix. Never put that token in
+a receipt or committed configuration. Add HTTP south
 as the synthetic source with no asset-name prefix. Bind it to loopback or expose
 its lab-container port on host loopback only. Its URL/path comes from your actual
 HTTP south configuration, not the core management API.
@@ -95,11 +120,13 @@ window plan; choose the complete series and pacing from that configuration rathe
 than reusing the default single-item sequence as window evidence. Record
 all inputs/boundaries. Never label an aggregate as the original triggering sample.
 
-Disable the lab notification, remove only this lab plugin/configuration and newly
-created synthetic asset data using the disposable instance's normal lifecycle.
+Freeze/copy the receipts, then stop the disposable instance before cleanup.
+Remove only this lab plugin/configuration and newly created synthetic asset data;
+live disable/delete behavior has an unresolved finding in the linked run record.
 Do not purge all assets in a shared installation. Preserve receipts before deleting
-the disposable container. Full service/plugin, version comparison and window
-acceptance remain pending; no upstream runtime fix is claimed.
+the disposable container. The pinned synthetic single/window service cases are recorded above. Live
+notification deletion/config-change cleanup and version comparison remain pending;
+no upstream runtime fix or physical/customer acceptance is claimed.
 
 Sources: https://github.com/fledge-iot/fledge-service-notification ;
 https://github.com/fledge-iot/fledge-notify-python35 ;

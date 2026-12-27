@@ -1,5 +1,13 @@
 # Community development handoff
 
+## Current validation — 27 December 2026
+
+[Margo current-target controls and fork CI](../../docs/community/2026-12-27-margo-rerun.md)
+and [Fledge actual-service synthetic captures](../../docs/community/2026-12-27-fledge-live.md)
+now supersede the earlier unexecuted status for those scoped cases. Real WFM/device,
+Fledge lifecycle/version controls and other directions retain their explicit gates.
+The dated development snapshots below remain historical.
+
 ## Merge review — 2026-12-07
 
 The operator requested review and merge to main. The local isolated review-gate

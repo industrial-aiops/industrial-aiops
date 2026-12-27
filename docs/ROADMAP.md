@@ -8,6 +8,74 @@ are already released. Current contribution states: [ledger](COMMUNITY-CONTRIBUTI
 > ideas land; pull items into a release when picked up. (The HLD these slot into is
 > an internal design doc, not shipped in this repo.)
 
+## Community verification maintenance
+
+[27 December Margo current-target results](community/2026-12-27-margo-rerun.md)
+and [Fledge actual-service synthetic results](community/2026-12-27-fledge-live.md)
+close scoped local/fork-CI and single/window callback gates. Keep actual WFM/device,
+Fledge config-delete/version controls and customer validation in the owning
+[community worklist](COMMUNITY-WORKLIST.md). No new product protocol or release.
+
+## CI efficiency and maintenance
+
+[Execution plan and live backlog](EXECUTION-PLAN-2026-12-27.md): execute ready work
+sequentially now; calendar lab slots remain conditional on access.
+
+[Scope policy, retained timings and follow-up worklist](CI-MAINTENANCE.md).
+Conservative first increment: prose-only PR checks; all code/unknown changes and
+main pushes remain full. Daily/manual full runs and weekly dependency batches
+are active on main; the first dependency cycle has opened #313–#317.
+
+- [x] Implement complete-PR routing with full fallback, required-check failure
+  propagation, existing documentation contracts and routing/timing regressions.
+- [x] Add JUnit/duration summaries, 14-day artifacts and daily/manual full CI.
+- [x] Configure bounded weekly tooling/utility/action updates; protocol/MCP/crypto
+  SDKs and major versions stay separate, with no automatic merge.
+- [x] Source review/integration: #312 (`2f04a0d`), followed by #310 (`e35087f`); combined 238-case review and replay pass.
+- [x] Close [native TDengine loading](TDENGINE-NATIVE-CI.md): #318 merged, full CI passed; 25 integration cases passed / zero skipped, including all four native checks.
+- [x] Observe the first dependency cycle (#313–#317); review major actions and protocol SDKs individually.
+- [ ] Observe the first actual scheduled nightly; configuration/manual PR runs do not count.
+- [ ] Collect ten runs and use measured slow cases before reducing module tests.
+
+## Pharmaceutical / laboratory capability plan
+
+[Detailed phases and packaging decision](PHARMA-LAB-ROADMAP.md): keep the existing
+monorepo/pharma edition; develop laboratory evidence as a separate capability
+inside the same repository, using short-lived feature branches. No new package,
+permanent fork, public CLI/MCP surface or lab-specific enterprise feature today.
+PH-1 contract hardening → PH-2 authorized export adapter → PH-3 audited CLI →
+PH-4 actual context pairing → optional PH-5 MCP. Customer validation and future
+package-extraction gates are separate, unchecked tasks.
+
+## Lab result evidence demo — scoped MIT candidate, not released
+
+Scope under HLD §8.3 rules 1/2/4: one local invocation checks declared synthetic
+experiment context and exports an unsigned reproduction bundle. No new MCP tool,
+protocol, device write, model dependency, real LIMS/CDS adapter or scientific approval.
+[Contract / capability map](LAB-EVIDENCE.md), [working queue](LAB-EVIDENCE-WORKLIST.md).
+
+- [x] L-E1: reuse audit, output-path validation and canonical evidence serialization;
+  add an operator-run synthetic result/context/attachment check with separate
+  technical evidence status and supplied scientific labels.
+- [x] L-E2: preserve negative results, missing/stale/ambiguous evidence, overlapping
+  context events and versioned retries; export HTML/JSON/ZIP and bounded replay.
+- [x] L-E3: local regression, audit failure refusal, tamper/duplicate/oversize archive
+  checks and reproducibility; 59 combined local regressions and static checks pass.
+  Source review reran these checks and reproduced all eight attempts. Original
+  implementation CI passed all six jobs at `e94c02ed`; later doc-only integration
+  is tracked by [PR #309](https://github.com/industrial-aiops/industrial-aiops/pull/309).
+  No real workflow benefit or certification claim.
+- [x] L-E4 / PH-1 local development: pure synthetic-only core contract/evaluator,
+  strict fields/types, stable refusal codes/paths, UTF-8/trace/JSON limits and
+  committed golden/failure fixtures. 147 combined local regressions pass; source
+  review/CI/integration remain separate. [Contract](LAB-EVIDENCE-CONTRACT.md).
+- [ ] L-C1: independently validate one authorized customer export and method/QC
+  mapping with an assay owner. No outreach, customer data or field test in this task.
+- [ ] L-C2: quantify evidence-preparation/investigation effort in a shadow pilot,
+  then test reuse and purchasing preference against existing internal tooling.
+- [ ] Organization workflows: enterprise reuse only after an actual requirement,
+  target-roadmap entry and real counterparty review; no implementation here.
+
 ## Margo PR4 evaluation candidate
 
 Separate application-supplier evaluation `0.37.0-pr4.1` reuses the unchanged

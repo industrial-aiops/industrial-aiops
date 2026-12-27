@@ -1,6 +1,11 @@
 # Quality gate for industrial-aiops (uv-managed; uv.lock is committed).
 #
-# Four lanes:
+# Scope policy: only prose-only PRs use the documentation lane. All other PRs,
+# main pushes, nightly and manual runs retain every existing full lane.
+# Six existing check names are preserved; gate jobs propagate planner/docs failure.
+# See docs/CI-MAINTENANCE.md.
+#
+# Full lanes:
 #   * gate                  — the release quality gate (pytest + ruff + bandit) on
 #                             Python 3.11 and 3.12, with only the cross-platform
 #                             connector libs (the `all` extra) installed. That set is
@@ -27,6 +32,9 @@ on:
   push:
     branches: [main]
   pull_request:
+  schedule:
+    - cron: "17 2 * * *"
+  workflow_dispatch:
 
 # Read-only token; this workflow never writes to the repo.
 permissions:
@@ -34,15 +42,79 @@ permissions:
 
 # One in-flight run per ref — a new push cancels the stale one.
 concurrency:
-  group: ci-${{ github.ref }}
+  group: ci-${{ github.event_name }}-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
+  changes:
+    name: CI scope
+    runs-on: ubuntu-latest
+    outputs:
+      mode: ${{ steps.scope.outputs.mode }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Classify the complete PR diff (unknown means full)
+        id: scope
+        env:
+          CI_EVENT: ${{ github.event_name }}
+          PR_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: python3 scripts/ci_policy.py plan
+
+  documentation:
+    name: Documentation checks
+    needs: changes
+    if: needs.changes.outputs.mode == 'docs'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Check changed prose and newly added local links (offline)
+        env:
+          CI_EVENT: ${{ github.event_name }}
+          PR_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: python3 scripts/ci_policy.py docs
+      - name: Set up uv + Python 3.12 (base dependencies only)
+        uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+          python-version: "3.12"
+      - name: Sync the locked base + dev environment
+        run: uv sync --locked
+      - name: Check documentation contracts and CI routing policy
+        run: >-
+          uv run --no-sync pytest -q -rs --durations=15 --junitxml=test-results/docs.xml
+          tests/test_ci_policy.py tests/test_ci_test_report.py
+          tests/test_verification_claims.py tests/test_readme_commands_exist.py
+          tests/test_version_parity.py tests/test_brand_isolation.py
+          tests/test_smoke.py::test_the_readmes_state_the_registrys_protocol_count
+      - name: Summarize test timings
+        if: always()
+        run: python3 scripts/ci_test_report.py test-results >> "$GITHUB_STEP_SUMMARY"
+      - name: Retain JUnit + timing summary
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pytest-docs
+          path: test-results/
+          retention-days: 14
+          if-no-files-found: warn
+
   # ── Release quality gate ────────────────────────────────────────────────────
   # `uv sync` installs the locked base deps + the `dev` group (pytest, ruff);
   # `--extra all` adds the cross-platform connector libs the base suite needs.
   gate:
     name: gate (py${{ matrix.python-version }})
+    needs: [changes, documentation]
+    if: always()
+    env:
+      CI_MODE: ${{ needs.changes.outputs.mode }}
+      CI_SELECTION_RESULT: ${{ needs.changes.result }}
+      CI_DOCUMENTATION_RESULT: ${{ needs.documentation.result }}
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
@@ -50,8 +122,14 @@ jobs:
         python-version: ["3.11", "3.12"]
     steps:
       - uses: actions/checkout@v4
+      - name: Refuse failed or missing scope/documentation results
+        run: python3 scripts/ci_policy.py gate
+      - name: Prepare runner-owned timing directory before sudo harnesses
+        if: needs.changes.outputs.mode == 'full'
+        run: mkdir -p test-results
 
       - name: Set up uv + Python ${{ matrix.python-version }}
+        if: needs.changes.outputs.mode == 'full'
         uses: astral-sh/setup-uv@v6
         with:
           enable-cache: true
@@ -64,7 +142,8 @@ jobs:
       # `tdengine` stays out — its taospy needs a vendor C client, which the
       # integration-contracts job installs deliberately rather than every gate run.
       - name: Sync env (base + dev tools + cross-platform connectors)
-        run: uv sync --extra all --extra iotdb --extra export
+        if: needs.changes.outputs.mode == 'full'
+        run: uv sync --locked --extra all --extra iotdb --extra export
 
       # socat is what lets tests/test_modbus_rtu_live.py stand up a PTY pair and
       # drive a REAL pymodbus RTU server over it — the only test that exercises the
@@ -75,7 +154,7 @@ jobs:
       # every few weeks (see #115, where four weeks of not running let an upstream
       # fix turn a workaround into a silent failure).
       - name: Install socat (real-serial test scaffolding)
-        if: runner.os == 'Linux'
+        if: needs.changes.outputs.mode == 'full' && runner.os == 'Linux'
         run: sudo apt-get update -qq && sudo apt-get install -y -qq socat
 
       # --no-sync: reuse the env synced above. A bare `uv run` re-syncs to the
@@ -91,7 +170,7 @@ jobs:
       # default, so the config is supplied explicitly rather than relying on the
       # image's defaults.
       - name: Start MQTT broker (UNS live bridge scaffolding)
-        if: runner.os == 'Linux'
+        if: needs.changes.outputs.mode == 'full' && runner.os == 'Linux'
         run: |
           printf 'listener 1883 0.0.0.0\nallow_anonymous true\n' > /tmp/mosquitto.conf
           docker run -d --rm --name iaiops-mosquitto -p 1883:1883 \
@@ -112,7 +191,7 @@ jobs:
       # MQTT step above was added to end. `docs/VERIFICATION-RECORD.md` called NATS
       # rung 2a on the strength of local runs; this makes that true continuously.
       - name: Start NATS broker (egress live scaffolding)
-        if: runner.os == 'Linux'
+        if: needs.changes.outputs.mode == 'full' && runner.os == 'Linux'
         run: |
           docker run -d --rm --name iaiops-nats -p 4222:4222 nats:2.11-alpine
           for i in $(seq 1 20); do
@@ -144,10 +223,10 @@ jobs:
       # substrate being incapable. Recorded because the wrong version of this had
       # already discouraged one retry.
       - name: BACnet two-IP harness (real broadcast round-trip)
-        if: runner.os == 'Linux'
+        if: needs.changes.outputs.mode == 'full' && runner.os == 'Linux'
         run: |
           sudo -E env "PATH=$PATH" IAIOPS_REQUIRE_LIVE=1 scripts/bacnet_live_harness.sh \
-            uv run --no-sync pytest tests/test_bacnet_live.py -q -rs
+            uv run --no-sync pytest tests/test_bacnet_live.py -q -rs --durations=10 --junitxml=test-results/bacnet.xml
 
       # PROFINET was the last mock-only protocol here that was not hardware-gated.
       # DCP is layer-2 request-response, so the missing half is a RESPONDER, not a
@@ -156,13 +235,13 @@ jobs:
       # CAP_NET_RAW (the sockets), which is why it runs under sudo like the BACnet
       # harness rather than in the ordinary pytest step.
       - name: PROFINET-DCP veth harness (real layer-2 round-trip)
-        if: runner.os == 'Linux'
+        if: needs.changes.outputs.mode == 'full' && runner.os == 'Linux'
         run: |
           # IAIOPS_REQUIRE_LIVE=1: this step exists only to run this file, so a
           # SKIP here is a regression, not an environment. Without it `pytest -q`
           # prints "6 skipped" and exits 0 — see tests/conftest.py.
           sudo -E env "PATH=$PATH" IAIOPS_REQUIRE_LIVE=1 scripts/profinet_dcp_harness.sh \
-            uv run --no-sync pytest tests/test_profinet_live.py -q -rs
+            uv run --no-sync pytest tests/test_profinet_live.py -q -rs --durations=10 --junitxml=test-results/profinet.xml
 
       # A SECOND MCP implementation. Every other MCP test here runs the Python
       # SDK's client against a server built on that same SDK, which cannot rule
@@ -170,28 +249,44 @@ jobs:
       # SDK is another language and another codebase; it is also what found the
       # handshake reporting the SDK's version as the server's.
       - name: Install the TypeScript MCP client (second implementation)
-        if: runner.os == 'Linux'
+        if: needs.changes.outputs.mode == 'full' && runner.os == 'Linux'
         run: npm install --prefix tests/mcp_ts_client --no-audit --no-fund
 
       - name: pytest (base suite)
+        if: needs.changes.outputs.mode == 'full'
         # -rs prints the reason for every skip. Without it the log says "10 skipped"
         # and nothing else, so a test that quietly stops running — a missing optional
         # dependency, a platform guard, a gate that silently changed — is invisible
         # for as long as the total stays plausible. That is how the DNP3 live test
         # went unexercised for four weeks (iaiops-energy#23).
-        run: uv run --no-sync pytest -q -rs
+        run: uv run --no-sync pytest -q -rs --durations=30 --junitxml=test-results/base.xml
 
       - name: ruff check
+        if: needs.changes.outputs.mode == 'full'
         run: uv run --no-sync ruff check .
 
       - name: ruff format (check)
+        if: needs.changes.outputs.mode == 'full'
         run: uv run --no-sync ruff format --check .
 
       # --severity-level medium: bandit exits non-zero on any finding at/above the
       # threshold. The project's gate is "0 Medium+" (the ~40 Low B110 try/except
       # are accepted), so without this it would fail on those Low findings.
       - name: bandit (static security scan, 0 Medium+)
+        if: needs.changes.outputs.mode == 'full'
         run: uvx bandit -q -r iaiops mcp_server --severity-level medium
+
+      - name: Summarize test timings
+        if: always() && needs.changes.outputs.mode == 'full'
+        run: python3 scripts/ci_test_report.py test-results >> "$GITHUB_STEP_SUMMARY"
+      - name: Retain JUnit + timing summary
+        if: always() && needs.changes.outputs.mode == 'full'
+        uses: actions/upload-artifact@v4
+        with:
+          name: pytest-base-py${{ matrix.python-version }}
+          path: test-results/
+          retention-days: 14
+          if-no-files-found: warn
 
   # ── Dependency vulnerabilities + SBOM ──────────────────────────────────────
   # bandit scans iaiops's own source; known exploitable vulnerabilities live
@@ -204,6 +299,8 @@ jobs:
   # The same export, in CycloneDX form, is the SBOM publish-pypi.yml attaches to
   # each release; generating it here means a broken SBOM fails a PR, not a release.
   dependency-audit:
+    needs: changes
+    if: needs.changes.outputs.mode == 'full'
     name: dependency audit + SBOM
     runs-on: ubuntu-latest
     steps:
@@ -252,6 +349,8 @@ jobs:
   # turn an upstream edit into a red build on an unrelated PR. Drift is reported
   # separately and advisory-only. See deploy/margo/schema/PROVENANCE.md.
   margo-descriptor:
+    needs: changes
+    if: needs.changes.outputs.mode == 'full'
     name: margo descriptor (schema-valid)
     runs-on: ubuntu-latest
     steps:
@@ -298,6 +397,8 @@ jobs:
   # own audit chain (reads unaudited, every high-risk write denied fail-closed).
   # A Dockerfile regression is invisible to every other job here.
   immutable-host:
+    needs: changes
+    if: needs.changes.outputs.mode == 'full'
     name: immutable-host readiness (container)
     runs-on: ubuntu-latest
     timeout-minutes: 20
@@ -379,6 +480,8 @@ jobs:
   #   * taospy's symbol test additionally needs the native libtaos client at
   #     runtime; absent here it skips (the binding test handles that path).
   integration-contracts:
+    needs: changes
+    if: needs.changes.outputs.mode == 'full'
     name: integration contracts (linux, py3.12)
     runs-on: ubuntu-latest
     steps:
@@ -436,7 +539,12 @@ jobs:
           fi
           set -e
           tar xzf /tmp/td.tar.gz -C /tmp "TDengine-client-${ver}/driver/libtaos.so.${ver}"
-          sudo install -m 0755 "/tmp/TDengine-client-${ver}/driver/libtaos.so.${ver}" /usr/lib/
+          mkdir -p test-results
+          original="/tmp/TDengine-client-${ver}/driver/libtaos.so.${ver}"
+          prepared="/tmp/iaiops-ci-libtaos.so.${ver}"
+          python3 scripts/prepare_tdengine_ci_client.py "$original" "$prepared" \
+            > test-results/tdengine-native-preparation.json
+          sudo install -m 0755 "$prepared" "/usr/lib/libtaos.so.${ver}"
           sudo ln -sf "/usr/lib/libtaos.so.${ver}" /usr/lib/libtaos.so.1
           sudo ln -sf /usr/lib/libtaos.so.1 /usr/lib/libtaos.so
           sudo ldconfig
@@ -448,6 +556,9 @@ jobs:
           # client as a non-root user before believing the error message.)
           sudo mkdir -p /var/log/taos
           sudo chmod 1777 /var/log/taos
+          uv run --no-sync python -c 'import taos; print("Native taos import passed")'
+          # Once the pinned client is installed, optional-live may not hide a load failure.
+          echo "IAIOPS_REQUIRE_TDENGINE_NATIVE=1" >> "$GITHUB_ENV"
 
       # The two historian TSDBs had never been checked against a server — only
       # against their client libraries' symbol surface (rung 1). That is blind to
@@ -520,6 +631,7 @@ jobs:
         run: >-
           scripts/opcua_cert_harness.sh
           uv run --no-sync pytest tests/test_opcua_cert_trust_live.py -q -rs
+          --durations=10 --junitxml=test-results/opcua-cert.xml
 
       # --no-sync: keep the ad-hoc `uv pip install` env above; don't re-sync from
       # the lockfile (which has no energy/TSDB/HART extras).
@@ -532,6 +644,30 @@ jobs:
         env:
           IAIOPS_REQUIRE_LIVE: "1"
         run: >-
-          uv run --no-sync pytest -q -rs -m integration
+          uv run --no-sync pytest -q -rs --durations=30 --junitxml=test-results/integration.xml -m integration
           tests/test_binding_contracts.py tests/test_opcua_discovery.py
           tests/test_tsdb_live.py tests/test_opcua_thirdparty_live.py
+
+      - name: Summarize test timings
+        if: always()
+        run: python3 scripts/ci_test_report.py test-results >> "$GITHUB_STEP_SUMMARY"
+      - name: Retain JUnit + timing summary
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pytest-integration
+          path: test-results/
+          retention-days: 14
+          if-no-files-found: warn
+
+  result:
+    name: CI result
+    needs: [changes, documentation, gate, integration-contracts, dependency-audit, margo-descriptor, immutable-host]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Require every selected lane to succeed
+        env:
+          CI_NEEDS: ${{ toJSON(needs) }}
+        run: python3 scripts/ci_policy.py result

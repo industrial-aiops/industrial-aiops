@@ -1,0 +1,5 @@
+{
+  "status": "ordered-review-failed",
+  "callbacks": 4,
+  "finding": "deliveryThreads=2; arrival order begins cleared then triggered. Raw records preserved; not sorted or relabeled."
+}

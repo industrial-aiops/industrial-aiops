@@ -1,0 +1,25 @@
+{
+  "image_id": "sha256:5a81c4b8502e4979e75bd8f91343b95b0d695ab67f241dbed0d1530a35bde1eb",
+  "base_image": "ubuntu@sha256:0bced47fffa3361afa981854fcabcd4577cd43cebbb808cea2b1f33a3dd7f508",
+  "ports": {},
+  "network_mode": "bridge",
+  "privileged": false,
+  "tool_versions": "Python 3.10.12\ncmake version 3.22.1\ng++ (Ubuntu 11.4.0-1ubuntu1~22.04.5) 11.4.0\n3.48.0 2025-01-14 11:05:00 d2fe6b05f38d9d7cd78c5d252e99ac59f1aea071d669830c1ffe4e8966e84010 (64-bit)\n",
+  "sources": {
+    "core": {
+      "commit": "b6c427bf02dcbfce749c0c2a6a9eb7bdf73fa17a",
+      "archive_sha256": "680575294630b13859a36a1a0ee60310230a935039685dab6198f90ccb112749"
+    },
+    "notification": {
+      "commit": "e0e84373c5bbd2fab26c9a033c84c45812c1d260",
+      "archive_sha256": "7d0fd3ac928e5d717f110a163bb5a608f4f578204f4f679bb809e32979b6b80f"
+    },
+    "http_south": {
+      "commit": "4986e1779a2b13f81d1dce0c9abb0edb4df11112",
+      "archive_sha256": "56c44457acd0d285386fc6acaed70acf690c2575ccf8e261a34e3349041b4007"
+    }
+  },
+  "initial_package_manifest_sha256": "6e6f0923880dc550872698c7ad56a509ae226522155ca43912b36ccced81458a",
+  "runtime_package_manifest_sha256": "0c9d9acd63ee6f7776c64867c89c63f962eb9998388a54af313436f8c7a9d98b",
+  "python_package_manifest_sha256": "37055b5285fb9e2cb4ed84f70164fc9861b022038a8ddab2fcedf43cf4a84b0d"
+}
