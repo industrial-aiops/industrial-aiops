@@ -6,6 +6,16 @@ create a scheduled automation. Actual participation and PR states are recorded i
 existing Tahu #472 and Margo submissions. Planned directions are not completed registrations. No paid membership,
 registration, outreach or upstream submission is implied by this list.
 
+## Current execution handoff — 2026-12-27
+
+- [x] Refresh own #92/#93/#545, Fledge #1748 and Tahu #472 heads and feedback; no new unanswered maintainer request in this sweep.
+- [x] Prepare [current pinned validation handoff](community/2026-12-27-validation-handoff.md); retire superseded #93 conversion/name-collision instructions.
+- [ ] Run #92 original/fixed concurrency/race/vet and fresh #93 WFM/device refusal on authorized lab instances.
+- [ ] Build/load the Fledge capture plugin through the actual service; capture single/window/clear callbacks with provenance.
+
+This is preparation, not a new runtime pass or upstream submission. Original dated
+records below remain historical; current source pins take precedence.
+
 ## Laboratory result evidence — development and community candidate
 
 [Dedicated worklist](LAB-EVIDENCE-WORKLIST.md), [contract](LAB-EVIDENCE.md).
