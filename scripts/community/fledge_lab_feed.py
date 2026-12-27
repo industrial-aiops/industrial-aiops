@@ -11,7 +11,7 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
-from datetime import UTC, datetime
+from datetime import datetime, timezone
 from pathlib import Path
 
 VALUES = [50.0, 87.3, 50.0, 91.7, 50.0]
@@ -77,6 +77,7 @@ def main():
         status="prepared",
         url=args.url,
         values=values,
+        interval_s=args.interval_s,
         receipts=[],
     )
     # Reserve evidence before any HTTP request. Never overwrite a previous run.
@@ -85,10 +86,14 @@ def main():
             if args.execute:
                 opener = urllib.request.build_opener(urllib.request.ProxyHandler({}), NoRedirect())
                 for index, value in enumerate(values):
+                    # Standalone helper also runs on Ubuntu 22.04's Python 3.10.
+                    timestamp = datetime.now(timezone.utc).strftime(  # noqa: UP017
+                        "%Y-%m-%dT%H:%M:%S.%fZ"
+                    )
                     body = json.dumps(
                         [
                             dict(
-                                timestamp=datetime.now(UTC).isoformat(),
+                                timestamp=timestamp,
                                 asset="iaiops_lab",
                                 readings=dict(value=value),
                             )
@@ -107,6 +112,8 @@ def main():
                         receipt = dict(
                             index=index,
                             value=value,
+                            source_timestamp=timestamp,
+                            request_sha256=hashlib.sha256(body).hexdigest(),
                             http_status=response.status,
                             response_sha256=hashlib.sha256(response_body).hexdigest(),
                         )

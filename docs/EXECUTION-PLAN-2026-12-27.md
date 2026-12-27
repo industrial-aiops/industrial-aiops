@@ -44,9 +44,14 @@ in their owning repository. Physical equipment, customer/sample and field gates
 remain open.
 
 COM-1 preparation: [fresh source pins and current acceptance handoff](community/2026-12-27-validation-handoff.md).
-The old #93 conversion/name-collision scenario is retired. Pinned #92 memory
-concurrency tests and #93 readiness refusal remain distinct from real WFM/device
-acceptance. No lab SSH connection or external review reply was attempted.
+The old #93 conversion/name-collision scenario is retired. The [subsequent actual
+rerun](community/2026-12-27-margo-rerun.md) closes #92 frozen/current source controls
+and #93 current-main refusal controls: both refreshed PR heads pass local race/vet
+and contributor-fork Linux CI. Their existing PR descriptions now carry results.
+The [subsequent Fledge actual-service synthetic run](community/2026-12-27-fledge-live.md)
+passed four single-item and four window-average callbacks. Its cleanup/config-delete
+finding and version controls remain open. Real WFM/device acceptance remains separate;
+no lab SSH connection or separate maintainer comment was attempted.
 
 The original target allocation below is retained for sequencing; completed work
 is not delayed until its calendar date. This source increment includes the plan
@@ -122,7 +127,10 @@ sample checklist supplied by #310.
 - [x] INT-1: review and merge #312 then #310; combined review passed 238 cases and demo replay; resulting main CI is tracked separately.
 - [x] CI-1: #318 merged; independent Linux loader control and all four native CI cases passed.
 - [x] COMP-1: published-base 0.37.0 compatibility receipts and owning-repository CI integrated; Energy #36 passed 103 Linux cases and all three protocol loopbacks.
-- [ ] LAB-M/LAB-F/LAB-S: close only the runtime gates actually executed.
+- [x] COM-1 local increment: #92/#93 current-target adaptation, original controls, candidate race/vet and focused Linux CI; existing PR branches/descriptions updated.
+- [x] LAB-F positive increment: real source-built service/plugin capture, four single-item and four window cases matched; synthetic input only.
+- [ ] LAB-M/LAB-S: actual WFM/device and expanded independent broker/runtime gates remain open.
+- [ ] LAB-F follow-up: localize cleanup/config-delete SIGABRT and parallel-install behavior; perform version/stock-plugin controls before new upstream claims.
 - [ ] PH-2: start only after sample/version/ownership/mapping authorization is recorded.
 - [ ] CI-2: collect ten organic runs; keep unknown changes on full CI.
 - [ ] Replan on 4 Jan after lab access/results, and on 10 Jan after the second window.

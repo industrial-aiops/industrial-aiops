@@ -1,5 +1,21 @@
 # 验证记录 — what has actually been run, per protocol
 
+## Community current-target and actual-service checks — 2026-12-27
+
+[Margo results](community/2026-12-27-margo-rerun.md): #92 `e6e1d40`, #93 `f33fae7`,
+Sandbox #545 `59db798` now incorporate current targets. Original controls reproduce
+the intended failures; candidate local race/vet/offline checks and the three
+contributor-fork Linux jobs pass. No upstream merge or actual WFM/device pass.
+
+[Fledge runtime receipt](community/2026-12-27-fledge-live.md): real source-built core,
+storage, notification, HTTP south and loaded capture plugin processed synthetic
+loopback data. Four single-item and four declared average-window callbacks matched.
+Default suppression/reordering failures and a config-delete SIGABRT remain retained;
+lifecycle/version controls and physical/customer validation are not complete.
+The Python 3.10 feeder fix and real wire-receipt regression pass with 78 relevant
+local tests, repository Ruff/format and changed-helper Bandit Medium+. Full PR CI
+and source integration are tracked on the owning PR, separate from these receipts.
+
 ## PH-1 synthetic laboratory contract — 2026-12-27
 
 147 combined local regressions passed across the new contract, existing lab demo,

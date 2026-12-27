@@ -1,0 +1,55 @@
+{
+  "scope": "Synthetic HTTP south readings, no PLC/control writes",
+  "status": "readings_sent_callbacks_not_yet_verified",
+  "url": "http://127.0.0.1:6683/sensor-reading",
+  "values": [
+    50.0,
+    87.3,
+    50.0,
+    91.7,
+    50.0
+  ],
+  "interval_s": 2.0,
+  "receipts": [
+    {
+      "index": 0,
+      "value": 50.0,
+      "source_timestamp": "2026-12-27T14:32:01.840664Z",
+      "request_sha256": "1e203960d2742ec8a570789f9f99a7e0c54277c8c0f7883c70167218ee59ee61",
+      "http_status": 200,
+      "response_sha256": "2db5c83947e9ea77e157e2cc0bc39aee8008dea9459684908f2742eec3a07d09"
+    },
+    {
+      "index": 1,
+      "value": 87.3,
+      "source_timestamp": "2026-12-27T14:32:03.885667Z",
+      "request_sha256": "273543ceeb788f21095d13eac714b89e8b2685b72106c4f4925fa20cf2d1bd16",
+      "http_status": 200,
+      "response_sha256": "2db5c83947e9ea77e157e2cc0bc39aee8008dea9459684908f2742eec3a07d09"
+    },
+    {
+      "index": 2,
+      "value": 50.0,
+      "source_timestamp": "2026-12-27T14:32:05.892291Z",
+      "request_sha256": "c864a8b7d9a2deda9d4887e0e34e46435074f1488b7acccb982c9f9b8a89a6bf",
+      "http_status": 200,
+      "response_sha256": "2db5c83947e9ea77e157e2cc0bc39aee8008dea9459684908f2742eec3a07d09"
+    },
+    {
+      "index": 3,
+      "value": 91.7,
+      "source_timestamp": "2026-12-27T14:32:07.902380Z",
+      "request_sha256": "51100c1a3f8c3672e8e994297cd90f1821ff259709579a57c43988dd6763fd66",
+      "http_status": 200,
+      "response_sha256": "2db5c83947e9ea77e157e2cc0bc39aee8008dea9459684908f2742eec3a07d09"
+    },
+    {
+      "index": 4,
+      "value": 50.0,
+      "source_timestamp": "2026-12-27T14:32:09.913530Z",
+      "request_sha256": "74e60a33983e617f438a18b9f6ccb2e14ae1d51db68ebcaa92f4bd5305f54502",
+      "http_status": 200,
+      "response_sha256": "2db5c83947e9ea77e157e2cc0bc39aee8008dea9459684908f2742eec3a07d09"
+    }
+  ]
+}

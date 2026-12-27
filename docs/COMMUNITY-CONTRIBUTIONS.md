@@ -9,7 +9,30 @@
 重要更正：zw008 已有 Tahu #472、Margo CTT #16/#20 等外部提交。
 此前本聊天中“尚未向外部提交”的概括不完整，应以本台账核对结果为准。
 
-## 定向核对与复现准备 — 2026-12-27
+## Margo 实际复测与现行分支适配 — 2026-12-27
+
+#92 已推送 `e6e1d40`：合入 development `dfc5693`、适配上游 WorkloadTargetID 命名，
+保留原子替换与进程内并发保护。Go 1.25.10 下载已解决；旧固定对照和当前 development
+都实际复现版本1/应为5，修复版本地 race25/vet及 [Linux CI](https://github.com/zw008/symphony/actions/runs/52119806013) 通过。
+#93 已推送 `f33fae7`：合入 main `383f44d`，CI Sandbox pin与api/go.mod同步为 `d87507f`。
+当前 main 的 PENDING/FAILED 原始对照确实留下部署行，修复版本地 manager/vendor
+race25/vet及 [Linux CI](https://github.com/zw008/symphony/actions/runs/52119806807) 通过。
+Sandbox #545已更新为 `59db798`，合入当前 main；原始对照仍有3项预期失败，修复版7项通过，
+[独立Linux CI](https://github.com/zw008/sandbox/actions/runs/52120714808)通过。
+三个现有PR说明均已更新；仍待上游审核，未合并、未另发评论。
+[完整结果及日志哈希](community/2026-12-27-margo-rerun.md)。这是内存状态/响应契约和fork CI，
+不算真实HTTP/WFM/device、Redis或跨副本验证；此前工具链阻塞/prepare-only状态已被本节覆盖。
+
+## Fledge 完整本地服务的合成数据实测 — 2026-12-27
+
+固定源码的core、storage、notification、HTTP south和真实capture插件已运行；单条值4项、
+Window Average 4项回调通过。窗口值91/52/93/54来自事先声明的三样本均值，不写成触发原值。
+[完整记录与失败样本](community/2026-12-27-fledge-live.md)。这是实际服务上的合成数据，
+不是真实设备/客户验证；#1748仍待上游审核，没有另发PR或评论。
+默认60秒抑制和双线程到达重排的失败样本保留；禁用后立即删除引发SIGABRT、并行安装jobserver
+错误另列待定位，不在未做标准插件/版本对照前宣称上游缺陷或已经修复。
+
+## 较早核对与复现准备 — 2026-12-27
 
 只读 API 核对：Symphony #92 (`ea0170a`)、#93 (`fc7ef8d`)、Sandbox #545 (`fa0e9cb`)、
 Fledge #1748 (`db24d6e`) 和 Tahu #472 (`f9e3253`) 均仍 open；没有新的未回复维护者意见。
