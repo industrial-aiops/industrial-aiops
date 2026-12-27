@@ -18,7 +18,7 @@ validation are independent. [Receipt](evidence/lab-evidence/synthetic-2026-12-27
 - [x] Review [PR #309](https://github.com/industrial-aiops/industrial-aiops/pull/309): inspect scope, rerun 59 combined regressions and static checks, and independently replay the saved eight-attempt bundle. Original implementation has six passing CI jobs at e94c02ed.
 - [x] Record [manufacturing/lab boundaries and packaging decision](PHARMA-LAB-ROADMAP.md): same monorepo, separate capabilities, short-lived feature branches.
 - [x] PH-1 local development: isolate a pure synthetic-only core contract/evaluator; reject unsupported declarations with stable code/path errors; bound UTF-8 content, traces and JSON; commit golden/failure fixtures.
-- [ ] PH-1 source review/CI/integration: review [PR #310](https://github.com/industrial-aiops/industrial-aiops/pull/310) independently; this is not a release or real-customer acceptance.
+- [x] PH-1 source review/CI/integration: [PR #310](https://github.com/industrial-aiops/industrial-aiops/pull/310) merged as `e35087f` after six passing PR CI jobs and a 238-case combined-source review with #312; demo replay passed. This is not a release or real-customer acceptance.
 - [ ] PH-2: obtain one authorized, versioned export sample and define a read-only adapter before vendor implementation. [Prepared sample/version/mapping checklist](LAB-EXPORT-ADAPTER-CHECKLIST.md); no parser yet.
 - [ ] PH-3/PH-4: add a bounded audited CLI and one actual context pairing only after their documented gates.
 - [ ] PH-5/PH-E/PH-S: assess MCP, organization workflow and package extraction separately; none implemented here.

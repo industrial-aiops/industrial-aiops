@@ -1,8 +1,8 @@
 # CI scope, timing and dependency maintenance
 
-This repository keeps one CI workflow and conservative routing. This is source
-configuration; scheduled runs and dependency-update configuration become active
-only after this change reaches the default branch. No runtime package, device
+This repository keeps one CI workflow and conservative routing. Source configuration merged through #312 as `2f04a0d`. Scheduled/full runs and
+dependency updates are now configured on the default branch; the first actual
+nightly and bot cycle still require observation. No runtime package, device
 policy, MCP registration or published version is changed.
 
 ## Scope policy
@@ -138,8 +138,9 @@ save a few seconds; first measure their maintenance cost.
 - [x] Add slow-test output, JUnit summaries and 14-day evidence retention.
 - [x] Configure daily/manual full runs and bounded weekly dependency batches.
 - [x] Observe real GitHub prose success and intentional failure, retain receipts, and close the temporary probe without merging.
-- [ ] Merge source configuration after review; schedules/bot activation need default-branch integration.
+- [x] Review and integrate source configuration through #312 (`2f04a0d`); combined review with #310 passed 238 cases and demo replay.
 - [ ] Collect at least ten prose/full runs; compare wall time, runner minutes, skips and failures.
+- [ ] Close the native TDengine loader coverage gap; [pinned CI preparation](TDENGINE-NATIVE-CI.md) is in progress, actual native acceptance remains separate.
 - [ ] Inspect the slowest cases for avoidable sleeps, polling or redundant setup before changing selection.
 - [ ] Propose module-specific selection only with an explicit impact map and unknown-change fallback.
 - [ ] Observe the first scheduled full run and dependency-update cycle; configuration is not an observed run.

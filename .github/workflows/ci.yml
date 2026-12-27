@@ -539,7 +539,12 @@ jobs:
           fi
           set -e
           tar xzf /tmp/td.tar.gz -C /tmp "TDengine-client-${ver}/driver/libtaos.so.${ver}"
-          sudo install -m 0755 "/tmp/TDengine-client-${ver}/driver/libtaos.so.${ver}" /usr/lib/
+          mkdir -p test-results
+          original="/tmp/TDengine-client-${ver}/driver/libtaos.so.${ver}"
+          prepared="/tmp/iaiops-ci-libtaos.so.${ver}"
+          python3 scripts/prepare_tdengine_ci_client.py "$original" "$prepared" \
+            > test-results/tdengine-native-preparation.json
+          sudo install -m 0755 "$prepared" "/usr/lib/libtaos.so.${ver}"
           sudo ln -sf "/usr/lib/libtaos.so.${ver}" /usr/lib/libtaos.so.1
           sudo ln -sf /usr/lib/libtaos.so.1 /usr/lib/libtaos.so
           sudo ldconfig
@@ -551,6 +556,9 @@ jobs:
           # client as a non-root user before believing the error message.)
           sudo mkdir -p /var/log/taos
           sudo chmod 1777 /var/log/taos
+          uv run --no-sync python -c 'import taos; print("Native taos import passed")'
+          # Once the pinned client is installed, optional-live may not hide a load failure.
+          echo "IAIOPS_REQUIRE_TDENGINE_NATIVE=1" >> "$GITHUB_ENV"
 
       # The two historian TSDBs had never been checked against a server — only
       # against their client libraries' symbol surface (rung 1). That is blind to

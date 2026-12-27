@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Prepare a separate non-executable-stack copy of the exact pinned TDengine
+  client for CI; preserve original bytes and require native import failures to
+  fail once installation is promised. Product client/dependency settings are unchanged.
+
 - Harden the synthetic laboratory evidence contract: isolate pure evaluation,
   return stable input error codes/paths, bound attachment bytes/trace rows/JSON,
   preserve clock uncertainty across retries and pin imported evaluator sources

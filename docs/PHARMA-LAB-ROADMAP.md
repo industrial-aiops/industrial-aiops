@@ -49,7 +49,7 @@ released wheel. [Exact lab contract](LAB-EVIDENCE.md).
 | ID | Work / proposed home | Acceptance before promotion | State |
 |---|---|---|---|
 | PH-0 | Freeze source-demo contract and review its baseline; `demo/lab-evidence/` | retain all eight attempts; preserve negatives; named gaps/unknowns; no automatic approval; audited export, bounded replay and static/regression checks | Local source review complete; integration via #309 |
-| PH-1 | Harden method-neutral contract before productization; `iaiops/core/evaluation/lab_evidence/` | strict versioned input/errors, bounded traces/files, stable reason codes, clock basis, unknown-QC handling, declared identity/method consistency, retry graph and explicit unsupported states; golden and failure fixtures | Implemented in source branch; local synthetic checks pass, review/CI separate |
+| PH-1 | Harden method-neutral contract before productization; `iaiops/core/evaluation/lab_evidence/` | strict versioned input/errors, bounded traces/files, stable reason codes, clock basis, unknown-QC handling, declared identity/method consistency, retry graph and explicit unsupported states; golden and failure fixtures | Integrated on main through #310 (`e35087f`); source/CI accepted, real workflow NOT RUN |
 | PH-2 | One authorized read-only export adapter; proposed connector-scoped laboratory-export module | choose actual vendor/CDS version and legal export interface; retain original bytes/hash and parser revision; map opaque project/run/sample/plate/well IDs only from authoritative records; malformed, partial and contradictory files cannot become complete | Planned; sample/access gate NOT RUN |
 | PH-3 | Turn evidence into an operator product entry point; proposed bounded `iaiops lab evidence` CLI | PH-1/PH-2 accepted; audit failure refusal, path/size limits, no-clobber export and same-engine replay; released-package install test with documented fixtures | Planned; command does not currently exist |
 | PH-4 | Connect one actual environment/IT observation source to one declared workflow | declared identities and timezone/clock uncertainty; known event coverage; temporal association separated from causation; missing data cannot mean equipment healthy or assay negative | Planned; no live connector pairing tested |
@@ -108,8 +108,8 @@ enterprise boundary, and cannot be used to infer customer or standards approval.
 
 ## Next implementation slice
 
-Review/integrate the PH-1 source increment: strict neutral declarations, stable
-code/path refusals, bounded traces/content and fixed golden/failure fixtures.
+PH-1 source integration is complete through #310: strict neutral declarations,
+stable code/path refusals, bounded traces/content and fixed golden/failure fixtures.
 The [PH-2 adapter checklist](LAB-EXPORT-ADAPTER-CHECKLIST.md) is prepared; implement
 a vendor format only after authorized samples and version information are available.
 No customer outreach or production rollout is performed by this roadmap update.
