@@ -12,7 +12,7 @@ sequentially now; calendar lab slots remain conditional on access.
 [Scope policy, retained timings and follow-up worklist](CI-MAINTENANCE.md).
 Conservative first increment: prose-only PR checks; all code/unknown changes and
 main pushes remain full. Daily/manual full runs and weekly dependency batches
-are configured; schedules/bot activation require default-branch integration.
+are active on main; the first dependency cycle has opened #313–#317.
 
 - [x] Implement complete-PR routing with full fallback, required-check failure
   propagation, existing documentation contracts and routing/timing regressions.
@@ -20,7 +20,9 @@ are configured; schedules/bot activation require default-branch integration.
 - [x] Configure bounded weekly tooling/utility/action updates; protocol/MCP/crypto
   SDKs and major versions stay separate, with no automatic merge.
 - [x] Source review/integration: #312 (`2f04a0d`), followed by #310 (`e35087f`); combined 238-case review and replay pass.
-- [ ] Observe first actual nightly/dependency cycle; close [native TDengine loading](TDENGINE-NATIVE-CI.md) with real Linux evidence.
+- [x] Close [native TDengine loading](TDENGINE-NATIVE-CI.md): #318 merged, full CI passed; 25 integration cases passed / zero skipped, including all four native checks.
+- [x] Observe the first dependency cycle (#313–#317); review major actions and protocol SDKs individually.
+- [ ] Observe the first actual scheduled nightly; configuration/manual PR runs do not count.
 - [ ] Collect ten runs and use measured slow cases before reducing module tests.
 
 ## Pharmaceutical / laboratory capability plan

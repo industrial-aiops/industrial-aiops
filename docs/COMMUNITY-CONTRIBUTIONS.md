@@ -9,6 +9,16 @@
 重要更正：zw008 已有 Tahu #472、Margo CTT #16/#20 等外部提交。
 此前本聊天中“尚未向外部提交”的概括不完整，应以本台账核对结果为准。
 
+## 定向核对与复现准备 — 2026-12-27
+
+只读 API 核对：Symphony #92 (`ea0170a`)、#93 (`fc7ef8d`)、Sandbox #545 (`fa0e9cb`)、
+Fledge #1748 (`db24d6e`) 和 Tahu #472 (`f9e3253`) 均仍 open；没有新的未回复维护者意见。
+#92 的目标为 development（PR base 快照 `dfc5693`）；本次另查 main 为 `383f44d`，
+不能把旧 runner 的 `932ef32` 原始对照称为最新 main。
+#93 原转换/名称冲突方案已被上游替代；当前只保留部署就绪与 HTTP 错误保护。
+[本轮 pin 与验收交接](community/2026-12-27-validation-handoff.md)。尚未新跑真实 WFM/device
+或完整 Fledge 插件服务，不新增外部 PR/回复；历史记录保留原采集日期。
+
 ## 定向更新：部署就绪与 CLI 剩余修复 — 2026-12-17
 
 [Symphony #93](https://github.com/margo/symphony/pull/93) 已更新为基于当前 main 的部署就绪保护，转换相关改动已被上游替代并移除，提交 `fc7ef8d`。本地 race25次/vet 和 fork Linux focused job 通过；尚未合并。

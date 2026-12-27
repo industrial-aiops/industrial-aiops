@@ -1,5 +1,10 @@
 # Community validation queue — 2026-12-02
 
+> Historical queue. Use the [27 December handoff](2026-12-27-validation-handoff.md)
+> for current source pins. The old #93 conversion/name-collision test below is
+> superseded; it is not a current fix or acceptance target. Remote lab access
+> remains unconfirmed; local/API and normal CI execution are now authorized.
+
 ## Merge review — 2026-12-07
 
 The operator requested review and merge to main. The local isolated review-gate

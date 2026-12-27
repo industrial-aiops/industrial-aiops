@@ -29,9 +29,24 @@ on main; the execution update below supersedes their original open snapshot.
 INT-1 is complete ahead of its target date: #312 merged as `2f04a0d`, then #310 as
 `e35087f`. A separate combined-source review passed 238 regressions, repository
 Ruff/format, actionlint/Bandit checks and replay of the saved eight-attempt demo.
-CI cadence is now configured on main; its first scheduled/dependency cycle still
-needs observation. CI-1 TDengine maintenance is in progress; Linux acceptance is
-tracked on the current source PR. Customer/sample and field gates remain open.
+CI-1 is also complete: #318 merged as `985c45c`; full run `52114523402`
+passed eight selected jobs, and integration reports 25 passed / zero skipped,
+including all four previously skipped TDengine native checks. The first real
+Dependabot cycle produced #313–#317, all individually green at their reviewed
+heads; they remain a separate review queue, not automatically merged. The first
+scheduled nightly still needs observation.
+
+COMP-1 is complete for the scoped source/API compatibility checks: Energy #36
+merged as `cfbc1d9`, with published-base 0.37.0 Linux CI reporting 103 passed plus
+all three protocol loopbacks passing the no-skip gate. Its local macOS receipt
+remains 100 passed / three native skips. Other private compatibility receipts stay
+in their owning repository. Physical equipment, customer/sample and field gates
+remain open.
+
+COM-1 preparation: [fresh source pins and current acceptance handoff](community/2026-12-27-validation-handoff.md).
+The old #93 conversion/name-collision scenario is retired. Pinned #92 memory
+concurrency tests and #93 readiness refusal remain distinct from real WFM/device
+acceptance. No lab SSH connection or external review reply was attempted.
 
 The original target allocation below is retained for sequencing; completed work
 is not delayed until its calendar date. This source increment includes the plan
@@ -105,8 +120,8 @@ sample checklist supplied by #310.
 ## Completion and replanning rules
 
 - [x] INT-1: review and merge #312 then #310; combined review passed 238 cases and demo replay; resulting main CI is tracked separately.
-- [ ] CI-1: close the native loader coverage gap or preserve a documented blocker.
-- [ ] COMP-1: update actual compatibility receipts in the owning repositories.
+- [x] CI-1: #318 merged; independent Linux loader control and all four native CI cases passed.
+- [x] COMP-1: published-base 0.37.0 compatibility receipts and owning-repository CI integrated; Energy #36 passed 103 Linux cases and all three protocol loopbacks.
 - [ ] LAB-M/LAB-F/LAB-S: close only the runtime gates actually executed.
 - [ ] PH-2: start only after sample/version/ownership/mapping authorization is recorded.
 - [ ] CI-2: collect ten organic runs; keep unknown changes on full CI.

@@ -68,9 +68,18 @@ The actual pinned archive hash was checked; original and derived library hashes,
 flags and one-byte change were recorded in the local preparation receipt.
 Ruff, format, actionlint and helper Bandit Medium+ checks passed.
 
-Actual Linux library loading, native server round trips and full CI are tracked
-separately on the source PR/run. A transformed hash alone does not prove an API
-works. The CI preparation does not establish physical equipment interoperability,
+[PR #318](https://github.com/industrial-aiops/industrial-aiops/pull/318) merged
+as `985c45c` after [full CI run 52114523402](https://github.com/industrial-aiops/industrial-aiops/actions/runs/52114523402)
+passed all eight selected jobs. Its integration JUnit reports **25 passed, zero
+skipped**, including the native binding, write/read, server-side time-bound and
+newest-first cases. The retained preparation artifact matches the hashes above.
+
+An independent isolated Linux x86-64/glibc 2.41 loader control reproduced the
+original load error; the prepared copy loaded and `/proc/self/maps` reported a
+non-executable `rw-p` stack. That disposable container was removed. This loader
+control and the actual CI database calls are separate evidence; the transformed
+hash alone was never counted as a working API. The CI preparation does not
+establish physical equipment interoperability,
 all vendor APIs or customer-platform qualification.
 
 ```sh
