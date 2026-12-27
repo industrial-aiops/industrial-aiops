@@ -144,3 +144,5 @@ Sources: [required/skipped checks](https://docs.github.com/en/pull-requests/how-
 [supported ecosystems](https://docs.github.com/en/code-security/reference/supply-chain-security/supported-ecosystems-and-repositories).
 
 Temporary prose-routing verification. No runtime change.
+
+[Intentional broken-link verification](ci-probe-missing-20261227.md)
