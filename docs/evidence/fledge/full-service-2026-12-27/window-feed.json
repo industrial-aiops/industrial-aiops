@@ -1,0 +1,196 @@
+{
+  "scope": "synthetic loopback HTTP south; no PLC/control writes",
+  "status": "readings_sent_callbacks_not_yet_verified",
+  "stages": [
+    {
+      "pair": [
+        84,
+        96
+      ],
+      "closing": 93,
+      "mean": 91
+    },
+    {
+      "pair": [
+        40,
+        60
+      ],
+      "closing": 56,
+      "mean": 52
+    },
+    {
+      "pair": [
+        86,
+        98
+      ],
+      "closing": 95,
+      "mean": 93
+    },
+    {
+      "pair": [
+        42,
+        62
+      ],
+      "closing": 58,
+      "mean": 54
+    }
+  ],
+  "receipts": [
+    {
+      "stage": 0,
+      "part": "initial-pair",
+      "rows": [
+        {
+          "timestamp": "2026-12-27T14:33:10.917239Z",
+          "asset": "iaiops_lab",
+          "readings": {
+            "value": 84
+          }
+        },
+        {
+          "timestamp": "2026-12-27T14:33:10.918332Z",
+          "asset": "iaiops_lab",
+          "readings": {
+            "value": 96
+          }
+        }
+      ],
+      "request_sha256": "c99068a15d16eaa0f0740470569e7f4da6e735baca832135970876fa06dabe53",
+      "status": 200,
+      "response_sha256": "2db5c83947e9ea77e157e2cc0bc39aee8008dea9459684908f2742eec3a07d09"
+    },
+    {
+      "stage": 0,
+      "part": "closing-sample",
+      "rows": [
+        {
+          "timestamp": "2026-12-27T14:33:16.945945Z",
+          "asset": "iaiops_lab",
+          "readings": {
+            "value": 93
+          }
+        }
+      ],
+      "request_sha256": "1f905e41f7d65e73fca1fbbaed9c889cc65f241a6634f0b73db578e1d2667624",
+      "status": 200,
+      "response_sha256": "2db5c83947e9ea77e157e2cc0bc39aee8008dea9459684908f2742eec3a07d09"
+    },
+    {
+      "stage": 1,
+      "part": "initial-pair",
+      "rows": [
+        {
+          "timestamp": "2026-12-27T14:33:22.967687Z",
+          "asset": "iaiops_lab",
+          "readings": {
+            "value": 40
+          }
+        },
+        {
+          "timestamp": "2026-12-27T14:33:22.968038Z",
+          "asset": "iaiops_lab",
+          "readings": {
+            "value": 60
+          }
+        }
+      ],
+      "request_sha256": "b28be776925d1b6ea951602d3fb418843b8b8ed66db6a2c61f13ae6357d17c23",
+      "status": 200,
+      "response_sha256": "2db5c83947e9ea77e157e2cc0bc39aee8008dea9459684908f2742eec3a07d09"
+    },
+    {
+      "stage": 1,
+      "part": "closing-sample",
+      "rows": [
+        {
+          "timestamp": "2026-12-27T14:33:28.987487Z",
+          "asset": "iaiops_lab",
+          "readings": {
+            "value": 56
+          }
+        }
+      ],
+      "request_sha256": "34ddb846d13fa0be8bebcb373a42fc34bb9b3d6150c2a63681073878d1ecf5af",
+      "status": 200,
+      "response_sha256": "2db5c83947e9ea77e157e2cc0bc39aee8008dea9459684908f2742eec3a07d09"
+    },
+    {
+      "stage": 2,
+      "part": "initial-pair",
+      "rows": [
+        {
+          "timestamp": "2026-12-27T14:33:35.001447Z",
+          "asset": "iaiops_lab",
+          "readings": {
+            "value": 86
+          }
+        },
+        {
+          "timestamp": "2026-12-27T14:33:35.003222Z",
+          "asset": "iaiops_lab",
+          "readings": {
+            "value": 98
+          }
+        }
+      ],
+      "request_sha256": "d7c39294770e5df6e39c573839526d9b7760c3d14775ee465d54e72fc0ae9329",
+      "status": 200,
+      "response_sha256": "2db5c83947e9ea77e157e2cc0bc39aee8008dea9459684908f2742eec3a07d09"
+    },
+    {
+      "stage": 2,
+      "part": "closing-sample",
+      "rows": [
+        {
+          "timestamp": "2026-12-27T14:33:41.023086Z",
+          "asset": "iaiops_lab",
+          "readings": {
+            "value": 95
+          }
+        }
+      ],
+      "request_sha256": "3c8841e467c248050e3c5210c11497c5d4ddeea6b27c4c4eabcf26e333208488",
+      "status": 200,
+      "response_sha256": "2db5c83947e9ea77e157e2cc0bc39aee8008dea9459684908f2742eec3a07d09"
+    },
+    {
+      "stage": 3,
+      "part": "initial-pair",
+      "rows": [
+        {
+          "timestamp": "2026-12-27T14:33:47.037924Z",
+          "asset": "iaiops_lab",
+          "readings": {
+            "value": 42
+          }
+        },
+        {
+          "timestamp": "2026-12-27T14:33:47.038374Z",
+          "asset": "iaiops_lab",
+          "readings": {
+            "value": 62
+          }
+        }
+      ],
+      "request_sha256": "98a0cf4a0abbe26b6f2dbee0856a71524a591bd72b470e570ad457f05683d8b8",
+      "status": 200,
+      "response_sha256": "2db5c83947e9ea77e157e2cc0bc39aee8008dea9459684908f2742eec3a07d09"
+    },
+    {
+      "stage": 3,
+      "part": "closing-sample",
+      "rows": [
+        {
+          "timestamp": "2026-12-27T14:33:53.061705Z",
+          "asset": "iaiops_lab",
+          "readings": {
+            "value": 58
+          }
+        }
+      ],
+      "request_sha256": "1a786742f0bc25a54e3cdcf064720ed66ed20e136fe2f8fe7a35d9f78e95ee55",
+      "status": 200,
+      "response_sha256": "2db5c83947e9ea77e157e2cc0bc39aee8008dea9459684908f2742eec3a07d09"
+    }
+  ]
+}

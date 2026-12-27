@@ -1,0 +1,36 @@
+{
+  "scope": "Captured plugin callbacks; service loading needs separate receipts",
+  "versions": {
+    "core": "source b6c427bf02dcbfce749c0c2a6a9eb7bdf73fa17a; reported 3.2.0",
+    "notification_service": "source e0e84373c5bbd2fab26c9a033c84c45812c1d260; actual loaded service",
+    "rule_plugin": "builtin Threshold at notification source e0e84373c5bbd2fab26c9a033c84c45812c1d260",
+    "capture_plugin_sha256": "ddad41d7ff4a9cdbe3a4a018384582f6ab97f84c21678f366f41a5e9f8f0517c",
+    "notification_binary_sha256": "8fe289a8af296a863514684642fa46f7dbcfad82bdc241455c1e1610af0fb369",
+    "http_south": "source 4986e1779a2b13f81d1dce0c9abb0edb4df11112; plugin reports 3.1.0"
+  },
+  "matches": [
+    {
+      "case": "window-trigger-1",
+      "record_index": 0,
+      "received_unix_ms": 1798381998824
+    },
+    {
+      "case": "window-clear-1",
+      "record_index": 1,
+      "received_unix_ms": 1798382010114
+    },
+    {
+      "case": "window-trigger-2",
+      "record_index": 2,
+      "received_unix_ms": 1798382021380
+    },
+    {
+      "case": "window-clear-2",
+      "record_index": 3,
+      "received_unix_ms": 1798382036409
+    }
+  ],
+  "capture_sha256": "f8c77613b68f894ea6c88b48af3df1850b5962f61d288bd5097effadd60ee459",
+  "expected_sha256": "04635206e6fa49ed641e7d4f7fcc95ebfed6f7b888a21692946aeeb71b7be0ce",
+  "limits": "Caller-supplied files do not prove who loaded the plugin or source clock accuracy"
+}

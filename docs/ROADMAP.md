@@ -4,6 +4,14 @@
 > ideas land; pull items into a release when picked up. (The HLD these slot into is
 > an internal design doc, not shipped in this repo.)
 
+## Community verification maintenance
+
+[27 December Margo current-target results](community/2026-12-27-margo-rerun.md)
+and [Fledge actual-service synthetic results](community/2026-12-27-fledge-live.md)
+close scoped local/fork-CI and single/window callback gates. Keep actual WFM/device,
+Fledge config-delete/version controls and customer validation in the owning
+[community worklist](COMMUNITY-WORKLIST.md). No new product protocol or release.
+
 ## CI efficiency and maintenance
 
 [Execution plan and live backlog](EXECUTION-PLAN-2026-12-27.md): execute ready work

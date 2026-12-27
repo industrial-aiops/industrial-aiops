@@ -1,5 +1,8 @@
 # Current community validation handoff — 27 December 2026
 
+> Earlier preparation snapshot. [Completed Margo rerun and refreshed PR heads](2026-12-27-margo-rerun.md)
+> supersede its toolchain-blocked/prepare-only status and old PR head pins below.
+
 This supersedes the source selection in the 2 December weekend queue. Review
 and local/CI work are authorized now; access to the external WFM/device lab is
 still unconfirmed. No remote connection, deployment, device reset, state-volume

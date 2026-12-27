@@ -1,6 +1,9 @@
 # Margo review development pack
 
-Written, not executed/validated. Use disposable laboratory WFM/device instances.
+[27 December actual rerun and refreshed PRs](../../../docs/community/2026-12-27-margo-rerun.md)
+now records the #92 frozen/current controls and #93 current-main local/fork CI.
+The frozen runner below intentionally retains its original source pins. Live
+WFM/device acceptance remains pending. Use disposable laboratory WFM/device instances.
 Do not reset device anti-rollback state, replace signed application content or
 apply these workflows to production. Existing Linux/Sandbox results in the PRs
 are historical and do not imply these new runners pass.
@@ -33,7 +36,19 @@ an actual concurrent `ShouldReplaceBundle` call. The original delete/reinsert ga
 allows NotFound and version-1 initialization; the fixed path should expose version
 5 until 6 commits. Reply draft: `docs/community/contributions/margo-92-reply.md`.
 
-## Symphony #93: make EasyCLI select different versions
+## Symphony #93: deployment readiness and response errors
+
+Current head `f33fae7` incorporates main `383f44d` and Sandbox `d87507fd`.
+The remaining fix refuses unavailable/incomplete packages before deployment writes
+and preserves Conflict/BadRequest through the NBI. Local original controls,
+manager/vendor race/vet and the focused Linux job pass as described in the dated
+record above; actual HTTP/WFM/device refusal still needs an authorized lab.
+Conversion/name-collision changes were removed because upstream superseded them.
+
+### Optional historical two-version onboarding setup
+
+This is compatibility setup material, not the remaining #93 fix or its current
+acceptance criterion. Use it only where the current platform supports the flow.
 
 The reviewed EasyCLI `generate_wfm_package_yaml` hardcodes `tag: latest` and its
 selection can use substring matching. Consequently do not assume passing a version

@@ -1,0 +1,5 @@
+7ffffc245000-7ffffc248000 r--p 00000000 00:4c 1263019                    /usr/local/fledge/plugins/notificationDelivery/iaiops_capture/libiaiops_capture.so.1
+7ffffc248000-7ffffc24a000 r-xp 00003000 00:4c 1263019                    /usr/local/fledge/plugins/notificationDelivery/iaiops_capture/libiaiops_capture.so.1
+7ffffc24a000-7ffffc24b000 r--p 00005000 00:4c 1263019                    /usr/local/fledge/plugins/notificationDelivery/iaiops_capture/libiaiops_capture.so.1
+7ffffc24b000-7ffffc24c000 r--p 00005000 00:4c 1263019                    /usr/local/fledge/plugins/notificationDelivery/iaiops_capture/libiaiops_capture.so.1
+7ffffc24c000-7ffffc24d000 rw-p 00006000 00:4c 1263019                    /usr/local/fledge/plugins/notificationDelivery/iaiops_capture/libiaiops_capture.so.1

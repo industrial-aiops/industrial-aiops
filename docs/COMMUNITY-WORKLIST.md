@@ -6,7 +6,25 @@ create a scheduled automation. Actual participation and PR states are recorded i
 existing Tahu #472 and Margo submissions. Planned directions are not completed registrations. No paid membership,
 registration, outreach or upstream submission is implied by this list.
 
-## Current execution handoff — 2026-12-27
+## Current Margo execution results — 2026-12-27
+
+[Exact pins, original/fixed controls and Linux evidence](community/2026-12-27-margo-rerun.md).
+
+- [x] Resolve Go 1.25.10 download; complete the frozen #92 original/fixed/race/vet runner.
+- [x] Refresh #92 to current development and its workload-target model (`e6e1d40`); current original still reproduces version 1, candidate race25/vet and focused Linux CI pass.
+- [x] Refresh #93 to current main/Sandbox pin (`f33fae7`); current PENDING/FAILED originals create rows, candidate manager/vendor race25/vet and focused Linux CI pass.
+- [x] Refresh Sandbox #545 to current main (`59db798`); original still fails three cases, candidate seven cases/shell checks and focused Linux CI pass.
+- [x] Push all three existing PR branches and update their descriptions with exact evidence; no duplicate PR or separate maintainer comment.
+- [ ] Await upstream review and run actual WFM/device HTTP/state/restart acceptance on an authorized lab.
+- [x] Complete Fledge actual loaded-plugin/service single/window positive cases on pinned source and synthetic loopback data: [four + four matched callbacks](community/2026-12-27-fledge-live.md).
+- [ ] Localize Fledge disable/delete SIGABRT with a stock delivery plugin and supported version pair; preserve failed cleanup evidence and keep #1748 review separate.
+- [ ] Reproduce parallel install jobserver failure independently; do not submit a speculative build fix.
+- [ ] Extend arrival/source-time interpretation only with declared ordering assumptions; the default two-worker failure remains retained.
+
+This closes local source/API and contributor-fork CI gates only. It supersedes the
+earlier prepare-only/toolchain-blocked status below.
+
+## Earlier execution handoff — 2026-12-27
 
 - [x] Refresh own #92/#93/#545, Fledge #1748 and Tahu #472 heads and feedback; no new unanswered maintainer request in this sweep.
 - [x] Prepare [current pinned validation handoff](community/2026-12-27-validation-handoff.md); retire superseded #93 conversion/name-collision instructions.

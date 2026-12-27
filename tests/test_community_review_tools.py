@@ -1,7 +1,11 @@
-"""Development coverage for review gates. Execution is deferred to the weekend."""
+"""Regression coverage for scoped community review and evidence tools."""
 
+import hashlib
 import importlib.util
 import json
+import threading
+from datetime import datetime
+from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
 
 import pytest
@@ -164,6 +168,60 @@ def test_lab_feed_rejects_ambiguous_or_nonfinite_values(text):
 
 def test_window_inputs_are_explicit_and_keep_their_order():
     assert feed.parse_values("[85, 90, 95, 50]") == [85, 90, 95, 50]
+
+
+def test_lab_feed_receipt_preserves_wire_timestamp_and_request_hash(tmp_path, monkeypatch):
+    bodies = []
+
+    class Receiver(BaseHTTPRequestHandler):
+        def do_POST(self):  # noqa: N802 - stdlib HTTP handler interface
+            bodies.append(self.rfile.read(int(self.headers["Content-Length"])))
+            self.send_response(200)
+            self.end_headers()
+            self.wfile.write(b"accepted synthetic reading")
+
+        def log_message(self, *args):
+            pass
+
+    with HTTPServer(("127.0.0.1", 0), Receiver) as server:
+        worker = threading.Thread(
+            target=server.serve_forever, kwargs={"poll_interval": 0.05}, daemon=True
+        )
+        worker.start()
+        output = tmp_path / "feed.json"
+        monkeypatch.setattr(
+            "sys.argv",
+            [
+                "fledge_lab_feed.py",
+                "--url",
+                f"http://127.0.0.1:{server.server_port}/sensor-reading",
+                "--out",
+                str(output),
+                "--execute",
+                "--lab-ack",
+                "--values",
+                "[87.3]",
+                "--interval-s",
+                "1",
+            ],
+        )
+        try:
+            feed.main()
+        finally:
+            server.shutdown()
+            worker.join(timeout=2)
+        assert not worker.is_alive()
+
+    assert len(bodies) == 1
+    reading = json.loads(bodies[0])[0]
+    assert reading["asset"] == "iaiops_lab"
+    assert reading["readings"] == {"value": 87.3}
+    datetime.strptime(reading["timestamp"], "%Y-%m-%dT%H:%M:%S.%fZ")
+    report = json.loads(output.read_text())
+    assert report["status"] == "readings_sent_callbacks_not_yet_verified"
+    assert report["interval_s"] == 1
+    assert report["receipts"][0]["source_timestamp"] == reading["timestamp"]
+    assert report["receipts"][0]["request_sha256"] == hashlib.sha256(bodies[0]).hexdigest()
 
 
 def test_oras_and_easycli_must_address_the_same_registry(tmp_path):
