@@ -58,7 +58,7 @@ does not establish scientific validity, calibration or customer acceptance.
 ## Reproduction and negative-path checks
 
 ```sh
-.venv/bin/python -m pip install -e '.[dev]'
+.venv/bin/python -m pip install -e . 'pytest>=8,<10'
 .venv/bin/python -m pytest -q tests/test_lab_evidence_contract.py tests/test_lab_evidence_demo.py
 ```
 
@@ -85,8 +85,10 @@ No upstream submission or standards conformance is claimed.
 
 Source review and integration: [PR #309](https://github.com/industrial-aiops/industrial-aiops/pull/309).
 The [pharmaceutical/laboratory roadmap](../../docs/PHARMA-LAB-ROADMAP.md) retains
-this demo in the main repository. Planned production modules/CLI/adapters are not
-part of this demo or the released pharma profile.
+this demo in the main repository. PH-1 contract hardening is tracked by
+[PR #310](https://github.com/industrial-aiops/industrial-aiops/pull/310).
+A supported laboratory CLI and real adapters remain planned; the released pharma
+profile has no laboratory tool registration.
 
 ## Hardened fixture contract (PH-1)
 

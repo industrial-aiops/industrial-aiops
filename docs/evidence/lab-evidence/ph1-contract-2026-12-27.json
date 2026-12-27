@@ -43,5 +43,7 @@
   "remote_ci": "not yet run at local receipt creation; follow the PR checks",
   "real_customer_validation": "NOT RUN",
   "vendor_parser_validation": "NOT RUN",
-  "scientific_method_validation": "NOT RUN"
+  "scientific_method_validation": "NOT RUN",
+  "source_pr": "https://github.com/industrial-aiops/industrial-aiops/pull/310",
+  "local_wheel_smoke": "uv build --wheel; isolated Python imported the pure evaluator from the candidate wheel and reproduced committed golden output; demo files excluded; NOT published"
 }
