@@ -4,6 +4,28 @@
 > ideas land; pull items into a release when picked up. (The HLD these slot into is
 > an internal design doc, not shipped in this repo.)
 
+## Lab result evidence demo — scoped MIT candidate, not released
+
+Scope under HLD §8.3 rules 1/2/4: one local invocation checks declared synthetic
+experiment context and exports an unsigned reproduction bundle. No new MCP tool,
+protocol, device write, model dependency, real LIMS/CDS adapter or scientific approval.
+[Contract / capability map](LAB-EVIDENCE.md), [working queue](LAB-EVIDENCE-WORKLIST.md).
+
+- [x] L-E1: reuse audit, output-path validation and canonical evidence serialization;
+  add an operator-run synthetic result/context/attachment check with separate
+  technical evidence status and supplied scientific labels.
+- [x] L-E2: preserve negative results, missing/stale/ambiguous evidence, overlapping
+  context events and versioned retries; export HTML/JSON/ZIP and bounded replay.
+- [x] L-E3: local regression, audit failure refusal, tamper/duplicate/oversize archive
+  checks and reproducibility; 59 combined local regressions and static checks pass.
+  CI is recorded separately; no real workflow benefit or certification claim.
+- [ ] L-C1: independently validate one authorized customer export and method/QC
+  mapping with an assay owner. No outreach, customer data or field test in this task.
+- [ ] L-C2: quantify evidence-preparation/investigation effort in a shadow pilot,
+  then test reuse and purchasing preference against existing internal tooling.
+- [ ] Organization workflows: enterprise reuse only after an actual requirement,
+  target-roadmap entry and real counterparty review; no implementation here.
+
 ## Margo PR4 evaluation candidate
 
 Separate application-supplier evaluation `0.37.0-pr4.1` reuses the unchanged

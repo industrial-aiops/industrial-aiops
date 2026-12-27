@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Add a source-only synthetic laboratory-result evidence demo: retain all attempts,
+  separate supplied scientific labels from technical evidence checks, preserve
+  retries and emit audited HTML/JSON/ZIP with bounded offline replay. No laboratory
+  protocol, MCP tool, scientific approval or real-customer validation is added.
+
 - Prepare a separate Margo PR4 offline evaluation kit, pinned schema/Compose
   provenance, reproducible OCI layouts and English setup/demo instructions.
   Local package/container verification only; multi-vendor acceptance pending.

@@ -6,6 +6,13 @@ create a scheduled automation. Actual participation and PR states are recorded i
 existing Tahu #472 and Margo submissions. Planned directions are not completed registrations. No paid membership,
 registration, outreach or upstream submission is implied by this list.
 
+## Laboratory result evidence — development and community candidate
+
+[Dedicated worklist](LAB-EVIDENCE-WORKLIST.md), [contract](LAB-EVIDENCE.md).
+Synthetic evidence schemas, negative/invalid/missing distinctions and reproducible
+failure fixtures are candidate MIT contributions. Real customer validation stays
+NOT RUN. No SiLA/Allotrope/Margo upstream submission or standard adoption is implied.
+
 ## PR4 evaluation / Plugfest preparation
 
 [Difference assessment](MARGO-PR4-EVALUATION.md) and [English demo/setup guide](../deploy/margo/pr4/README.md).
