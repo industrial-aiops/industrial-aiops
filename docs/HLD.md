@@ -13,6 +13,10 @@ feature branches; no permanent pharma fork, independent lab package or service
 is created. [Phases, ownership and extraction gates](PHARMA-LAB-ROADMAP.md).
 
 
+Repository CI tooling remains MIT under §8.3 rule 4. A conservative prose-only
+PR route does not change product/governance behavior; code/unknown changes, main
+and scheduled runs retain full lanes. [CI maintenance contract](CI-MAINTENANCE.md).
+
 ## 1. 定位
 
 厂商中立的**现场勘察 + 工业数据 tap + 跨协议智能排查**。唯一带**审计 + 预算 + 回滚 +

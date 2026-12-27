@@ -4,6 +4,21 @@
 > ideas land; pull items into a release when picked up. (The HLD these slot into is
 > an internal design doc, not shipped in this repo.)
 
+## CI efficiency and maintenance
+
+[Scope policy, retained timings and follow-up worklist](CI-MAINTENANCE.md).
+Conservative first increment: prose-only PR checks; all code/unknown changes and
+main pushes remain full. Daily/manual full runs and weekly dependency batches
+are configured; schedules/bot activation require default-branch integration.
+
+- [x] Implement complete-PR routing with full fallback, required-check failure
+  propagation, existing documentation contracts and routing/timing regressions.
+- [x] Add JUnit/duration summaries, 14-day artifacts and daily/manual full CI.
+- [x] Configure bounded weekly tooling/utility/action updates; protocol/MCP/crypto
+  SDKs and major versions stay separate, with no automatic merge.
+- [ ] Source review/integration and first actual scheduled/dependency cycle.
+- [ ] Collect ten runs and use measured slow cases before reducing module tests.
+
 ## Pharmaceutical / laboratory capability plan
 
 [Detailed phases and packaging decision](PHARMA-LAB-ROADMAP.md): keep the existing
