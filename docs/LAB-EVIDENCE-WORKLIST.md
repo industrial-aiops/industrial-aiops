@@ -11,7 +11,7 @@
 Local result: 59 combined regressions passed (lab demo, base evidence bundle and
 shift brief), Ruff lint/format and Bandit Medium+ passed. Eight synthetic attempts
 exported and replayed; isolated audit chain verified. Remote CI/release/real-device
-validation are independent. [Receipt](evidence/lab-evidence/synthetic-2026-12-26.json).
+validation are independent. [Receipt](evidence/lab-evidence/synthetic-2026-12-27.json).
 
 ## Real customer validation (NOT RUN)
 

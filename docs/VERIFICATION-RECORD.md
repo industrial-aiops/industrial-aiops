@@ -1,12 +1,12 @@
 # 验证记录 — what has actually been run, per protocol
 
-## Synthetic laboratory evidence demo — 2026-12-26
+## Synthetic laboratory evidence demo — 2026-12-27
 
 Source-only operator demo, no new MCP/protocol or release. Eight synthetic attempts
 retain negative labels, gaps, context overlap and retries; review/training/release
 remain ungranted. Actual isolated audit chain and offline ZIP replay pass.
 59 combined local regressions (lab demo/base evidence/shift) and changed-code
-Ruff/format/Bandit Medium+ pass. [Receipt](evidence/lab-evidence/synthetic-2026-12-26.json).
+Ruff/format/Bandit Medium+ pass. [Receipt](evidence/lab-evidence/synthetic-2026-12-27.json).
 Real instruments, vendor parsers, LIMS/CDS, method/QC reviewer and customer benefit
 are **NOT RUN**, tracked in [the dedicated worklist](LAB-EVIDENCE-WORKLIST.md).
 
