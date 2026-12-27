@@ -463,6 +463,11 @@ Edition tools (read-only, advisory): `cleanroom_pressure_cascade` (EU GMP Annex 
 
 **No compendial limit tables are shipped.** The particle limits, the stage-1 conductivity table and the TOC limit belong to the site's qualified specification at its compendial revision. A transcription nobody in this repository can verify would end up deciding whether a batch environment passed — and the error that hurts is the flattering one, since a limit set too loose reads as "in specification". Limits are passed in and cited back; anything not declared is reported `no_limit` / `not_graded` and named, never counted as passing. Known gaps are listed in the edition's skill: no PI historian connector, S7 without hardware verification, and LIMS / QMS deliberately out of scope — they run REST and databases, not field protocols.
 
+The source-only [laboratory evidence demo](demo/lab-evidence/README.md) is a separate
+development candidate; it does not add laboratory tools to the released pharma
+profile. [Capability phases and packaging decision](docs/PHARMA-LAB-ROADMAP.md)
+keep both lines in this repository with real customer validation tracked separately.
+
 ### Renewables edition (光伏 / 风电)
 `IAIOPS_MCP=renewables` (or `iaiops-mcp-renewables`, `pip install iaiops[renewables]`) exposes **modbus + opcua + sparkplug** + the brain — PV inverters (SUN2000 / Growatt templates) + wind-turbine controllers over Modbus, OPC-UA plant SCADA, and MQTT-Sparkplug telemetry. Edition tool (read-only, advisory): `pv_performance` (PV string performance vs expectation). Device-level monitoring + PdM via baseline / RCA.
 

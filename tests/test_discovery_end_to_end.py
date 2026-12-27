@@ -190,9 +190,12 @@ def test_scan_store_and_report_against_a_real_modbus_device(tmp_path: Path) -> N
         # iaiops's own base deps too: TargetConfig pulls in yaml + dotenv, and without
         # them the probe fails as "unavailable" and the scan reports port_only —
         # a result that looks like a silent device rather than a missing library.
-        "pip install -q 'pymodbus>=3.5,<4' pyyaml python-dotenv cryptography "
+        # Match uv.lock: the server fixture uses the 3.14 identity API. A floating
+        # 3.x install can remove that API independently of this checkout.
+        "pip install -q 'pymodbus==3.14.0' pyyaml python-dotenv cryptography "
         "typer rich 'mcp[cli]' >/dev/null 2>&1 "
         "|| { echo NO_PYMODBUS; exit 2; }\n"
+        "python3 -c 'import pymodbus; print(pymodbus.__version__)'\n"
         "python3 /probe/scenario.py\n"
     )
     proc = subprocess.run(

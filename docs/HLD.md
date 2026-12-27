@@ -3,6 +3,16 @@
 > 单一架构真相文档。此前 `CLAUDE.md` 指向的 `docs/HLD.md` / `docs/PLATFORM-ARCHITECTURE.md`
 > 均不存在；本文件补上并成为权威来源。身份、品牌隔离、铁律见 `CLAUDE.md`。
 
+Lab-evidence development is a bounded operator-run MIT demo under §8.3 rules
+1/2/4, specified in [LAB-EVIDENCE.md](LAB-EVIDENCE.md). It does not expand the
+current pharma edition into a laboratory control system or add LIMS/QMS support.
+Customer-specific scientific semantics remain explicit, supplied and unverified.
+Packaging decision: retain the current monorepo, existing manufacturing `pharma`
+edition and a separate laboratory-evidence capability. New work uses short-lived
+feature branches; no permanent pharma fork, independent lab package or service
+is created. [Phases, ownership and extraction gates](PHARMA-LAB-ROADMAP.md).
+
+
 ## 1. 定位
 
 厂商中立的**现场勘察 + 工业数据 tap + 跨协议智能排查**。唯一带**审计 + 预算 + 回滚 +
