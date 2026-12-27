@@ -6,6 +6,9 @@
 
 ## CI efficiency and maintenance
 
+[Two-week execution plan and gated backlog](EXECUTION-PLAN-2026-12-27.md)
+(28 December–10 January; lab slots provisional, external dependencies not promised).
+
 [Scope policy, retained timings and follow-up worklist](CI-MAINTENANCE.md).
 Conservative first increment: prose-only PR checks; all code/unknown changes and
 main pushes remain full. Daily/manual full runs and weekly dependency batches
