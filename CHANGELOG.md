@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- Harden the synthetic laboratory evidence contract: isolate pure evaluation,
+  return stable input error codes/paths, bound attachment bytes/trace rows/JSON,
+  preserve clock uncertainty across retries and pin imported evaluator sources
+  for replay. Add golden/failure fixtures and the gated real-export checklist.
+  No real adapter, laboratory CLI/MCP tool or scientific approval is added.
+
 - Add a source-only synthetic laboratory-result evidence demo: retain all attempts,
   separate supplied scientific labels from technical evidence checks, preserve
   retries and emit audited HTML/JSON/ZIP with bounded offline replay. No laboratory

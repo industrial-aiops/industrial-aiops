@@ -1,5 +1,20 @@
 # 验证记录 — what has actually been run, per protocol
 
+## PH-1 synthetic laboratory contract — 2026-12-27
+
+147 combined local regressions passed across the new contract, existing lab demo,
+base evidence bundle and shift brief. Repository Ruff lint/format and Bandit
+Medium+ over iaiops, mcp_server and the lab demo passed. A newly exported bundle
+retained eight attempts (COMPLETE=3, GAPS=2, REVIEW_REQUIRED=2, INDETERMINATE=1),
+verified its isolated one-row audit chain and replayed successfully. The original
+PH-0 bundle and receipt remain historical and require the original evaluator.
+[PH-1 receipt and source hashes](evidence/lab-evidence/ph1-contract-2026-12-27.json).
+A local candidate wheel built and reproduced the golden result through an isolated
+import; it excludes demo files and was not published. Remote CI/integration are
+tracked separately on [PR #310](https://github.com/industrial-aiops/industrial-aiops/pull/310); package remains
+0.37.0, with no new publication. Vendor parsing, real records/instruments,
+scientific method/QC and customer benefit are **NOT RUN**.
+
 ## Synthetic laboratory evidence demo — 2026-12-27
 
 Source review for [PR #309](https://github.com/industrial-aiops/industrial-aiops/pull/309)

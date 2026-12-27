@@ -17,10 +17,16 @@ validation are independent. [Receipt](evidence/lab-evidence/synthetic-2026-12-27
 
 - [x] Review [PR #309](https://github.com/industrial-aiops/industrial-aiops/pull/309): inspect scope, rerun 59 combined regressions and static checks, and independently replay the saved eight-attempt bundle. Original implementation has six passing CI jobs at e94c02ed.
 - [x] Record [manufacturing/lab boundaries and packaging decision](PHARMA-LAB-ROADMAP.md): same monorepo, separate capabilities, short-lived feature branches.
-- [ ] PH-1: harden the neutral contract, bounds and structured errors before promoting demo logic into product core.
-- [ ] PH-2: obtain one authorized, versioned export sample and define a read-only adapter before vendor implementation.
+- [x] PH-1 local development: isolate a pure synthetic-only core contract/evaluator; reject unsupported declarations with stable code/path errors; bound UTF-8 content, traces and JSON; commit golden/failure fixtures.
+- [ ] PH-1 source review/CI/integration: review [PR #310](https://github.com/industrial-aiops/industrial-aiops/pull/310) independently; this is not a release or real-customer acceptance.
+- [ ] PH-2: obtain one authorized, versioned export sample and define a read-only adapter before vendor implementation. [Prepared sample/version/mapping checklist](LAB-EXPORT-ADAPTER-CHECKLIST.md); no parser yet.
 - [ ] PH-3/PH-4: add a bounded audited CLI and one actual context pairing only after their documented gates.
 - [ ] PH-5/PH-E/PH-S: assess MCP, organization workflow and package extraction separately; none implemented here.
+
+PH-1 local result: 147 combined regressions (contract, demo, base bundle and shift
+brief) pass; the original 59-case record above remains historical.
+[Contract and boundaries](LAB-EVIDENCE-CONTRACT.md),
+[PH-1 local receipt](evidence/lab-evidence/ph1-contract-2026-12-27.json).
 
 Source integration does not publish a new wheel or validate a customer workflow.
 All real customer tasks below remain unchanged and unchecked.

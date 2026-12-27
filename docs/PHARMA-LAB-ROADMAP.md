@@ -15,7 +15,8 @@ Three boundaries:
    water and declared process/environment evidence. Reuse existing connectors.
 2. **Laboratory result evidence:** method-neutral run/attachment/retry contracts,
    offline checks and later bounded export adapters. Current implementation is
-   only `demo/lab-evidence`, not a production CLI/MCP service or LIMS/QMS product.
+   a synthetic-only core evaluator plus `demo/lab-evidence` I/O, not a
+   production CLI/MCP service or LIMS/QMS product.
    This work can serve labs beyond pharmaceutical manufacturing; do not hide all
    laboratory logic in `pharma_tools` or in the global brain tool menu.
 3. **Organization-level workflow:** actual identities, multi-person review,
@@ -48,7 +49,7 @@ released wheel. [Exact lab contract](LAB-EVIDENCE.md).
 | ID | Work / proposed home | Acceptance before promotion | State |
 |---|---|---|---|
 | PH-0 | Freeze source-demo contract and review its baseline; `demo/lab-evidence/` | retain all eight attempts; preserve negatives; named gaps/unknowns; no automatic approval; audited export, bounded replay and static/regression checks | Local source review complete; integration via #309 |
-| PH-1 | Harden method-neutral contract before productization; proposed `iaiops/core/evaluation/lab_evidence/` | strict versioned input/errors, bounded traces/files, stable reason codes, clock basis, unknown-QC handling, declared identity/method consistency, retry graph and explicit unsupported states; golden and failure fixtures | Planned; no new production module yet |
+| PH-1 | Harden method-neutral contract before productization; `iaiops/core/evaluation/lab_evidence/` | strict versioned input/errors, bounded traces/files, stable reason codes, clock basis, unknown-QC handling, declared identity/method consistency, retry graph and explicit unsupported states; golden and failure fixtures | Implemented in source branch; local synthetic checks pass, review/CI separate |
 | PH-2 | One authorized read-only export adapter; proposed connector-scoped laboratory-export module | choose actual vendor/CDS version and legal export interface; retain original bytes/hash and parser revision; map opaque project/run/sample/plate/well IDs only from authoritative records; malformed, partial and contradictory files cannot become complete | Planned; sample/access gate NOT RUN |
 | PH-3 | Turn evidence into an operator product entry point; proposed bounded `iaiops lab evidence` CLI | PH-1/PH-2 accepted; audit failure refusal, path/size limits, no-clobber export and same-engine replay; released-package install test with documented fixtures | Planned; command does not currently exist |
 | PH-4 | Connect one actual environment/IT observation source to one declared workflow | declared identities and timezone/clock uncertainty; known event coverage; temporal association separated from causation; missing data cannot mean equipment healthy or assay negative | Planned; no live connector pairing tested |
@@ -56,7 +57,9 @@ released wheel. [Exact lab contract](LAB-EVIDENCE.md).
 | PH-E | Customer-requested organization workflow; `iaiops-enterprise` after its roadmap entry | identify actual approvers/permissions/retention needs; classify each feature under §8.3; verify with a counterparty; do not move MIT checks/connectors into a license gate | Customer-gated; no enterprise change here |
 | PH-S | Evaluate independent package/service | meet extraction gates below and record a new architecture decision | Deferred |
 
-The proposed module paths are design targets, not existing code. PH-1 can improve
+PH-1 is a pure, synthetic-only core evaluation module with a
+[documented contract](LAB-EVIDENCE-CONTRACT.md). The
+remaining proposed paths are design targets, not existing code. PH-1 can improve
 synthetic contract coverage without hardware; PH-2 needs actual export evidence.
 A file-only adapter may be tested without a connected device, but cannot claim
 physical acquisition, instrument support or qualified scientific interpretation.
@@ -105,8 +108,8 @@ enterprise boundary, and cannot be used to infer customer or standards approval.
 
 ## Next implementation slice
 
-Start PH-1 in a short-lived feature branch: formalize only the demo's neutral
-contract, structured refusal reasons and trace/attachment bounds, with explicit
-fixture-only scope. Prepare the PH-2 adapter checklist in parallel; implement a
-vendor format only after authorized samples and version information are available.
+Review/integrate the PH-1 source increment: strict neutral declarations, stable
+code/path refusals, bounded traces/content and fixed golden/failure fixtures.
+The [PH-2 adapter checklist](LAB-EXPORT-ADAPTER-CHECKLIST.md) is prepared; implement
+a vendor format only after authorized samples and version information are available.
 No customer outreach or production rollout is performed by this roadmap update.

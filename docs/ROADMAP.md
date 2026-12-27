@@ -47,6 +47,10 @@ protocol, device write, model dependency, real LIMS/CDS adapter or scientific ap
   implementation CI passed all six jobs at `e94c02ed`; later doc-only integration
   is tracked by [PR #309](https://github.com/industrial-aiops/industrial-aiops/pull/309).
   No real workflow benefit or certification claim.
+- [x] L-E4 / PH-1 local development: pure synthetic-only core contract/evaluator,
+  strict fields/types, stable refusal codes/paths, UTF-8/trace/JSON limits and
+  committed golden/failure fixtures. 147 combined local regressions pass; source
+  review/CI/integration remain separate. [Contract](LAB-EVIDENCE-CONTRACT.md).
 - [ ] L-C1: independently validate one authorized customer export and method/QC
   mapping with an assay owner. No outreach, customer data or field test in this task.
 - [ ] L-C2: quantify evidence-preparation/investigation effort in a shadow pilot,

@@ -7,6 +7,9 @@ Lab-evidence development is a bounded operator-run MIT demo under §8.3 rules
 1/2/4, specified in [LAB-EVIDENCE.md](LAB-EVIDENCE.md). It does not expand the
 current pharma edition into a laboratory control system or add LIMS/QMS support.
 Customer-specific scientific semantics remain explicit, supplied and unverified.
+PH-1 isolates the pure, synthetic-only contract/evaluator in
+`iaiops/core/evaluation/lab_evidence/`; demo I/O stays outside core.
+[Versioned fields, bounds and refusal codes](LAB-EVIDENCE-CONTRACT.md).
 Packaging decision: retain the current monorepo, existing manufacturing `pharma`
 edition and a separate laboratory-evidence capability. New work uses short-lived
 feature branches; no permanent pharma fork, independent lab package or service
