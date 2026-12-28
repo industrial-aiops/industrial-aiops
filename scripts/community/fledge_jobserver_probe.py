@@ -79,11 +79,16 @@ def main():
                 )
             )
         original, fixed = receipt["controls"]
+        # Native make can fall back to -j1 instead of aborting. Preserve the
+        # distinction: a missing jobserver is reproduced even without exit 2.
+        receipt["original_observation"] = (
+            "install_failed" if original["returncode"] else "serial_fallback"
+        )
         receipt["status"] = (
             "PASS"
-            if original["returncode"] != 0
-            and "jobserver" in original["stderr"]
+            if "jobserver" in original["stderr"]
             and fixed["returncode"] == 0
+            and "jobserver" not in fixed["stderr"]
             else "NOT_REPRODUCED"
         )
     receipt["cleanup"] = not root.exists()
