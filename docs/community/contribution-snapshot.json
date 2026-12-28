@@ -221,21 +221,6 @@
     },
     {
       "repo": "industrial-aiops/industrial-aiops",
-      "number": 295,
-      "kind": "pr",
-      "role": "author",
-      "summary": "初始 eKuiper/Tahu 互操作试验",
-      "next_action": "已同步 main 0.37.0；独立编码器六项回归及现有 Sparkplug/tap 合计82项通过。保留 Draft，真实 broker/eKuiper、新增设备路径、重连/event-time/TLS 验证待完成；详见 community/PR295-REVIEW.md",
-      "status": "draft",
-      "url": "https://github.com/industrial-aiops/industrial-aiops/pull/295",
-      "actual_author": "zw008",
-      "updated_at": "2026-11-13T00:58:32Z",
-      "merged_at": null,
-      "comments": 0,
-      "head_sha": "3ac38daed71cc3afd5f0cbcbbfd0abae1e909149"
-    },
-    {
-      "repo": "industrial-aiops/industrial-aiops",
       "number": 299,
       "kind": "pr",
       "role": "author",
@@ -492,19 +477,52 @@
       "head_sha": "d2692d5fbb214d704d4e54145ae4e1a537a998dc"
     },
     {
+      "repo": "industrial-aiops/industrial-aiops",
+      "number": 295,
+      "kind": "pr",
+      "role": "author",
+      "summary": "独立eKuiper/Tahu示例与安装版0.37.0实测",
+      "next_action": "已合入main d8192a3；102项相关回归、11项Tahu实测和eKuiper链路通过；真实重连/Last Will/事件时间/TLS/设备矩阵仍待验证。",
+      "status": "merged",
+      "url": "https://github.com/industrial-aiops/industrial-aiops/pull/295",
+      "actual_author": "zw008",
+      "updated_at": "2026-12-28T08:56:26Z",
+      "merged_at": "2026-12-28T08:56:26Z",
+      "comments": 0,
+      "head_sha": "553874cfe964468c86503c8780b51e87df1b0489",
+      "checked_at_utc": "2026-12-28T08:57:59.627560+00:00"
+    },
+    {
+      "repo": "industrial-aiops/industrial-aiops",
+      "number": 321,
+      "kind": "pr",
+      "role": "author",
+      "summary": "Fledge最终源码清理验证与贡献台账/工作清单",
+      "next_action": "已合入main a38ac01；外部notification-service #111 DCO通过但仍待维护者review，不能混算为上游已合并。",
+      "status": "merged",
+      "url": "https://github.com/industrial-aiops/industrial-aiops/pull/321",
+      "actual_author": "zw008",
+      "updated_at": "2026-12-28T08:56:11Z",
+      "merged_at": "2026-12-28T08:56:11Z",
+      "comments": 0,
+      "head_sha": "9d18b6e463dc691c5027b2a3e92a28bb668cdd5f",
+      "checked_at_utc": "2026-12-28T08:57:59.627560+00:00"
+    },
+    {
       "repo": "fledge-iot/fledge-service-notification",
       "number": 111,
       "kind": "pr",
       "role": "author",
       "summary": "Serialize notification deletion and queued reconfiguration; exact-source synthetic cleanup regression",
-      "next_action": "Track maintainer review/DCO and released-version controls; final d0c29ee native/runtime receipts are recorded separately from #1748",
+      "next_action": "d0c29ee；DCO SUCCESS、REVIEW_REQUIRED，无新评论/review/行内请求；等待维护者审核，发布版本矩阵和真实设备仍单列。",
       "status": "open",
       "url": "https://github.com/fledge-iot/fledge-service-notification/pull/111",
       "actual_author": "zw008",
       "updated_at": "2026-12-28T00:09:39Z",
       "merged_at": null,
       "comments": 0,
-      "head_sha": "d0c29eef6037f55225fa40f7ca2c1440d05cf5a5"
+      "head_sha": "d0c29eef6037f55225fa40f7ca2c1440d05cf5a5",
+      "checked_at_utc": "2026-12-28T08:57:59.627560+00:00"
     }
   ],
   "drafts": [
@@ -529,6 +547,24 @@
       "number": 111,
       "checked_at_utc": "2026-12-28T00:10:04.046017+00:00",
       "note": "Only this new record refreshed; earlier global snapshot dates remain unchanged."
+    },
+    {
+      "records": [
+        {
+          "repo": "industrial-aiops/industrial-aiops",
+          "number": 295
+        },
+        {
+          "repo": "industrial-aiops/industrial-aiops",
+          "number": 321
+        },
+        {
+          "repo": "fledge-iot/fledge-service-notification",
+          "number": 111
+        }
+      ],
+      "checked_at_utc": "2026-12-28T08:57:59.627560+00:00",
+      "note": "Targeted post-merge review; other records and global snapshot timestamps are historical."
     }
   ]
 }

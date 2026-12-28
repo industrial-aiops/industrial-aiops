@@ -14,7 +14,7 @@ registration, outreach or upstream submission is implied by this list.
 - [x] Prove eKuiper source consumption using a filtered probe, successful result SUBACK, quality filtering, count three/sum 60, silence and empty API cleanup.
 - [x] Pass 102 related offline regressions and changed Python Ruff/format/Bandit Medium+.
 - [x] Reconcile final #321 ledger/evidence into this head and add upstream #111 to the structured contribution registry.
-- [ ] Refreshed-head CI/review; keep Draft pending these checks.
+- [x] Review exact final heads and pass current CI; merge #321 (`a38ac01`), then mark #295 ready and merge (`d8192a3`).
 - [ ] Separate follow-ups: broker restart/reconnect and actual Last Will, broader payloads/EoN, event-time policy, TLS and real equipment.
 
 [Receipt and limits](community/2026-12-28-pr295-live.md). Earlier NOT RUN snapshots
@@ -32,7 +32,7 @@ below are historical; their original receipts are unchanged.
 - [ ] Await upstream review and run actual WFM/device HTTP/state/restart acceptance on an authorized lab.
 - [x] Complete Fledge actual loaded-plugin/service single/window positive cases on pinned source and synthetic loopback data: [four + four matched callbacks](community/2026-12-27-fledge-live.md).
 - [x] Localize and fix Fledge disable/delete SIGABRT on pinned current-develop core/service with the official asset plugin; native 112 cases, focused 50 repeats, stock 40/capture 10 cleanup cycles, ten rule-update/direct-delete cycles and same-name callback recovery pass: [cleanup fix and receipts](community/2026-12-28-fledge-cleanup.md).
-- [ ] Track [notification-service #111](https://github.com/fledge-iot/fledge-service-notification/pull/111) upstream review/CI; released version matrix remains unverified. Keep #1748 separate.
+- [ ] Track [notification-service #111](https://github.com/fledge-iot/fledge-service-notification/pull/111): DCO SUCCESS, REVIEW_REQUIRED, no new comments/reviews/inline requests as checked 28 December; released version matrix remains unverified. Keep #1748 separate.
 - [ ] Reproduce the repeated native `Queue` harness stall against original source before attributing it to a product defect.
 - [ ] Reproduce parallel install jobserver failure independently; do not submit a speculative build fix.
 - [ ] Extend arrival/source-time interpretation only with declared ordering assumptions; the default two-worker failure remains retained.
@@ -277,8 +277,9 @@ do not turn lack of data into evidence that a device or project is healthy.
 - PR #281: retain release hold until IA-06 importer/authorized device samples and
   actual FAT/exFAT/SMB no-hard-link media acceptance are available. PR #284 is
   stacked on #281 and retains the same gate. Unit tests cannot close these gates.
-- PR #295: retain Draft pending the planned reconnect/event-time and broader
-  Sparkplug coverage, and comparison with already merged #300 and 0.35/0.36 fixes.
+- Historical #295 Draft hold: superseded by the 28 December scoped installed-wheel
+  acceptance and main merge. Reconnect/event-time/TLS/broader Sparkplug coverage
+  remain separate follow-ups; they are not claimed by the merged synthetic demo.
 - Weekend (after environment access returns): prioritize Symphony #92 concurrent
   manifest scenario and #93 distinct-version EasyCLI reproducer, then the Fledge
   real-service/plugin capture. Collector reception on a second platform remains

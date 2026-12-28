@@ -32,8 +32,9 @@ runner gates: 11 Tahu checks with nine broker-delivered/PUBACK-acknowledged fram
 plus the eKuiper quality/window pipeline. The latter now proves source consumption
 with a filtered probe and matching successful result SUBACK, replacing fixed sleep.
 102 related offline regressions and changed Python Ruff/format/Bandit Medium+ pass.
-The final #321 ledger/evidence branch is reconciled into this head. Keep Draft
-until refreshed-head CI/review completes.
+The final #321 ledger/evidence is reconciled. Final head `553874c` passed all
+eight selected CI jobs in run 52192896300, was reviewed and left Draft, then
+merged into main as `d8192a3` on 28 December. #321 merged first as `a38ac01`.
 
 ## Follow-up validation, separate from this synthetic demo
 

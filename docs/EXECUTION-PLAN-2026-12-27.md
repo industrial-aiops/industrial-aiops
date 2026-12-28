@@ -24,6 +24,17 @@ Integration order: **#312 CI maintenance → #310 lab contract → future work**
 The initial planning branch started from #312. Both source PRs are now integrated
 on main; the execution update below supersedes their original open snapshot.
 
+## Community integration update — 28 December
+
+#321 final head `9d18b6e` passed CI 52192782535 and merged as `a38ac01`.
+#295 final head `553874c` passed CI 52192896300, left Draft and merged as `d8192a3`.
+The scoped installed-wheel broker/Tahu/eKuiper and final-source Fledge cleanup gates
+are complete; source remains iaiops 0.37.0 with no new publication. Their original
+starting-position snapshots below are historical, not the current queue.
+Fledge #111 has DCO SUCCESS and REVIEW_REQUIRED, with no new feedback; continue
+upstream review, released-version, actual Last Will/reconnect/TLS/event-time and
+physical/customer work separately. [Review and remaining gates](community/2026-12-28-merge-review.md).
+
 ## Execution update — 27 December
 
 INT-1 is complete ahead of its target date: #312 merged as `2f04a0d`, then #310 as
