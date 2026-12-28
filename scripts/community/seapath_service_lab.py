@@ -4,19 +4,37 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import http.client
 import importlib.util
 import json
 import os
+import re
 import subprocess
 import sys
 import tempfile
 import time
-import urllib.request
 from pathlib import Path
 
 from seapath_freshness_review import classify
 
 SOURCE_SHA = "fbfb2226f11c7adaa93374c88870672b7bbc908d946bcf154fe54b34c24d8ee1"
+
+
+def samples(text):
+    """Compare numeric samples despite exporter float/label-order normalization."""
+    result = set()
+    for line in text.splitlines():
+        if not line or line.startswith("#"):
+            continue
+        match = re.fullmatch(r"([^\s{]+)(\{.*\})?\s+(\S+)", line)
+        if match is None:
+            raise ValueError("Unexpected metric sample")
+        name, labels, value = match.groups()
+        pairs = re.findall(r'(\w+)=("(?:[^"\\]|\\.)*")', labels or "")
+        result.add(
+            (name, tuple(sorted((key, json.loads(raw)) for key, raw in pairs)), float(value))
+        )
+    return result
 
 
 def run(*args, check=True):
@@ -110,11 +128,15 @@ def main():
             text = metrics.read_text()
             age = time.time() - metrics.stat().st_mtime
             state, _ = classify(text, age, 4)
-            with urllib.request.urlopen("http://127.0.0.1:19100/metrics", timeout=3) as response:
+            connection = http.client.HTTPConnection("127.0.0.1", 19100, timeout=3)
+            try:
+                connection.request("GET", "/metrics")
+                response = connection.getresponse()
+                assert response.status == 200
                 scraped = response.read().decode()
-            for line in text.splitlines():
-                if line and not line.startswith("#"):
-                    assert line in scraped, "Exporter did not serve collector sample"
+            finally:
+                connection.close()
+            assert samples(text) <= samples(scraped), "Exporter did not serve collector samples"
             assert state == expected, (label, state, age)
             numeric = "seapath_lvm_vg_size_bytes{" in text
             if expected == "collection_failed":
