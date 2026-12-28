@@ -49,3 +49,11 @@ python -m pytest -q tests/test_tahu_interop_fixture.py
 Run that from the source checkout with its development dependencies. This is six
 parameterized/offline cases, not live MQTT, reconnect, EoN or TCK acceptance.
 See [the current review](../../docs/community/PR295-REVIEW.md) for remaining gates.
+
+## Broker restart and actual Last Will
+
+`verify_lifecycle.py` owns a separate digest-pinned disposable loopback broker
+and publisher children. Its independent-install original/fixed controls and
+copyable commands are in the [lifecycle run record](../../docs/community/2026-12-28-sparkplug-lifecycle.md).
+The released 0.37.0 reconnect/cache regression is fixed only in the candidate
+source; the local candidate wheel has not been published to PyPI.

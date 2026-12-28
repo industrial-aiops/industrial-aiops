@@ -9,6 +9,7 @@ import importlib.metadata
 import json
 import os
 import select
+import socket
 import subprocess
 import sys
 import tempfile
@@ -18,6 +19,10 @@ from pathlib import Path
 
 import paho.mqtt.client as mqtt
 
+import iaiops
+from iaiops.connectors.sparkplug import tap as tap_module
+from iaiops.connectors.sparkplug import transport as transport_module
+from iaiops.core.runtime import connection as connection_module
 from iaiops.core.runtime.config import TargetConfig
 from iaiops.core.runtime.connection import mqtt_tap_session
 from iaiops.core.runtime.session_factory import OTNoReadingError
@@ -106,6 +111,20 @@ def main():
         "disconnect_reads": [],
         "reconnect_subacks": [],
     }
+    direct_url = importlib.metadata.distribution("iaiops").read_text("direct_url.json")
+    result["install"] = {
+        "module_path": iaiops.__file__,
+        "direct_url": json.loads(direct_url) if direct_url else None,
+        "paho_mqtt": importlib.metadata.version("paho-mqtt"),
+        "sources": {
+            key: hashlib.sha256(Path(module.__file__).read_bytes()).hexdigest()
+            for key, module in [
+                ("tap", tap_module),
+                ("transport", transport_module),
+                ("connection", connection_module),
+            ]
+        },
+    }
     name = f"iaiops-lifecycle-{os.getpid()}"
     children = []
     container = None
@@ -164,7 +183,16 @@ def main():
                 ],
                 text=True,
             ).strip()
-            time.sleep(0.3)
+
+            def broker_listening():
+                try:
+                    with socket.create_connection(("127.0.0.1", args.port), timeout=0.2):
+                        return True
+                except OSError:
+                    return False
+
+            if not until(broker_listening):
+                raise RuntimeError("disposable broker did not listen on its reserved port")
             target = TargetConfig(
                 name="lifecycle-lab",
                 protocol="mqtt",

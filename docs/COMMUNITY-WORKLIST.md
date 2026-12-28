@@ -15,7 +15,8 @@ registration, outreach or upstream submission is implied by this list.
 - [x] Pass 102 related offline regressions and changed Python Ruff/format/Bandit Medium+.
 - [x] Reconcile final #321 ledger/evidence into this head and add upstream #111 to the structured contribution registry.
 - [x] Review exact final heads and pass current CI; merge #321 (`a38ac01`), then mark #295 ready and merge (`d8192a3`).
-- [ ] Separate follow-ups: broker restart/reconnect and actual Last Will, broader payloads/EoN, event-time policy, TLS and real equipment.
+- [x] Reproduce broker-restart subscription/cache failure and verify actual Last Will; unpublished candidate passes 11 live checks and 121 relevant tests: [lifecycle receipt](community/2026-12-28-sparkplug-lifecycle.md).
+- [ ] Review/integrate the lifecycle source PR; retain broader payloads/EoN, event-time policy, TLS and real equipment as separate gates.
 
 [Receipt and limits](community/2026-12-28-pr295-live.md). Earlier NOT RUN snapshots
 below are historical; their original receipts are unchanged.

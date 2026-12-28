@@ -165,7 +165,9 @@ def _subscribe_tap_ready(client: Any, target: TargetConfig, tap: Any) -> None:
             previous_connect(*args)
 
     client.on_disconnect = disconnected
-    tap.suspend_subscription("waiting for initial subscription acknowledgement")
+    # The session does not expose this new tap until initial SUBACK succeeds.
+    # Preserve messages delivered immediately after SUBACK, before the waiting
+    # caller wakes up (notably retained plain-MQTT observations).
     _subscribe_ready(client, target)
     with lock:
         if state["epoch"] != 0 or not client.is_connected():

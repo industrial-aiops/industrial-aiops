@@ -1,5 +1,13 @@
 # 验证记录 — what has actually been run, per protocol
 
+## Sparkplug lifecycle candidate — 2026-12-28
+
+[Original/fixed receipts](community/2026-12-28-sparkplug-lifecycle.md): released
+0.37.0 fails five broker-restart checks; the unpublished candidate wheel passes
+all 11 lifecycle checks and 121 relevant offline cases. Actual broker Last Will,
+reconnect SUBACK and alias invalidation are covered; no equipment, TCK or new
+package publication is implied.
+
 ## PR #295 installed-wheel live acceptance — 2026-12-28
 
 [Receipts](community/2026-12-28-pr295-live.md): independently installed iaiops

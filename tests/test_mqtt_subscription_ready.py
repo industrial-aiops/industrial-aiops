@@ -157,6 +157,19 @@ def test_initial_disconnect_race_does_not_claim_readiness():
         _subscribe_tap(client, target())
 
 
+def test_initial_retained_message_immediately_after_suback_is_preserved():
+    client = Client()
+
+    def subscribe(topic):
+        client.on_subscribe(client, None, 17, (0,), None)
+        client.on_message(None, None, SimpleNamespace(topic="line/run", payload=b"42"))
+        return 0, 17
+
+    client.subscribe = subscribe
+    _subscribe_tap(client, target())
+    assert client.iaiops_uns_tap.read("line/run")[0] == 42
+
+
 def test_existing_callbacks_are_preserved_during_reconnect():
     client = Client()
     called = []
@@ -169,3 +182,39 @@ def test_existing_callbacks_are_preserved_during_reconnect():
     client.on_connect(client, None, None, 0, None)
     client.timer.join()
     assert called == ["disconnect", "connect", "subscribe"]
+
+
+def test_disconnect_cannot_be_undone_by_an_inflight_message():
+    from iaiops.connectors.sparkplug.tap import UnsTap
+
+    tap = UnsTap(object(), target())
+    entered, release, invalidated = (threading.Event() for _ in range(3))
+    original_record = tap._record
+
+    def blocked_record(topic, payload):
+        entered.set()
+        assert release.wait(2)
+        original_record(topic, payload)
+
+    tap._record = blocked_record
+    writer = threading.Thread(target=tap.on_message, args=("line/run", b"42"))
+
+    def invalidate():
+        tap.suspend_subscription("fixture disconnect")
+        invalidated.set()
+
+    invalidator = threading.Thread(target=invalidate)
+    writer.start()
+    try:
+        assert entered.wait(1)
+        invalidator.start()
+        invalidated.wait(0.05)
+    finally:
+        release.set()
+        writer.join(2)
+        if invalidator.ident is not None:
+            invalidator.join(2)
+    assert not writer.is_alive() and not invalidator.is_alive()
+    tap.resume_subscription()
+    with pytest.raises(OTNoReadingError, match="Nothing has been published"):
+        tap.read("line/run")
