@@ -103,6 +103,78 @@ def _subscribe_ready(client: Any, target: TargetConfig) -> None:
         client.on_subscribe = previous
 
 
+def _subscribe_tap_ready(client: Any, target: TargetConfig, tap: Any) -> None:
+    """Keep tap readiness valid across clean-session broker reconnects.
+
+    Initial SUBACK may be waited for by the caller. Reconnect callbacks execute
+    on paho's network thread and must handle SUBACK asynchronously instead.
+    """
+    import threading
+
+    lock = threading.RLock()
+    state: dict[str, Any] = {"epoch": 0, "mid": None, "acks": {}}
+    previous_disconnect = getattr(client, "on_disconnect", None)
+    previous_connect = getattr(client, "on_connect", None)
+    previous_subscribe = client.on_subscribe
+
+    def finish():
+        mid = state["mid"]
+        if mid is None or mid not in state["acks"]:
+            return
+        codes = state["acks"][mid]
+        if codes and all(getattr(code, "value", code) < 128 for code in codes):
+            tap.resume_subscription()
+        else:
+            tap.suspend_subscription("broker denied the reconnect subscription")
+
+    def disconnected(*args):
+        with lock:
+            state["epoch"] += 1
+            state["mid"] = None
+            state["acks"].clear()
+            tap.suspend_subscription("broker disconnected")
+        if previous_disconnect:
+            previous_disconnect(*args)
+
+    def subscribed(_client, _userdata, mid, codes, properties=None):
+        with lock:
+            # Retain a bounded early ACK: some clients deliver it before the
+            # subscribe call has returned its MID.
+            if len(state["acks"]) < 8 or mid == state["mid"]:
+                state["acks"][mid] = codes
+            finish()
+        if previous_subscribe:
+            previous_subscribe(_client, _userdata, mid, codes, properties)
+
+    def connected(*args):
+        with lock:
+            epoch = state["epoch"]
+            state["mid"] = None
+            state["acks"].clear()
+            tap.suspend_subscription("waiting for reconnect subscription acknowledgement")
+        try:
+            rc, mid = client.subscribe(str(target.topic or "#"))
+        except Exception:  # callback failure must leave reads unavailable
+            tap.suspend_subscription("reconnect subscribe request failed")
+        else:
+            with lock:
+                if epoch == state["epoch"] and rc == 0 and mid is not None:
+                    state["mid"] = mid
+                    finish()
+        if previous_connect:
+            previous_connect(*args)
+
+    client.on_disconnect = disconnected
+    tap.suspend_subscription("waiting for initial subscription acknowledgement")
+    _subscribe_ready(client, target)
+    with lock:
+        if state["epoch"] != 0 or not client.is_connected():
+            raise OTConnectionError("MQTT connection changed during initial subscription")
+        client.on_connect = connected
+        client.on_subscribe = subscribed
+        tap.resume_subscription()
+
+
 def _close_mqtt(client: Any) -> None:
     """Stop the network loop and disconnect (best-effort teardown)."""
     client.loop_stop()
