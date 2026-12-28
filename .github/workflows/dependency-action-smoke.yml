@@ -1,0 +1,66 @@
+name: Dependency action smoke (no publish)
+on:
+  push:
+    branches: [chore/dependency-review-20261228]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  cache-and-buildx:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Create isolated cache fixture
+        run: |
+          mkdir -p /tmp/iaiops-action-cache
+          echo synthetic-marker > /tmp/iaiops-action-cache/marker
+      - uses: actions/cache/save@v6
+        with:
+          path: /tmp/iaiops-action-cache
+          key: iaiops-action-smoke-${{ github.run_id }}
+      - run: rm /tmp/iaiops-action-cache/marker
+      - uses: actions/cache/restore@v6
+        id: restore
+        with:
+          path: /tmp/iaiops-action-cache
+          key: iaiops-action-smoke-${{ github.run_id }}
+          fail-on-cache-miss: true
+      - name: Verify real cache restore
+        env:
+          CACHE_HIT: ${{ steps.restore.outputs.cache-hit }}
+        run: |
+          test "$CACHE_HIT" = true
+          test "$(cat /tmp/iaiops-action-cache/marker)" = synthetic-marker
+      - uses: docker/setup-qemu-action@v3
+      - uses: docker/setup-buildx-action@v4
+      - name: Prepare synthetic multiarch image
+        run: |
+          mkdir -p /tmp/iaiops-action-build
+          echo synthetic-marker > /tmp/iaiops-action-build/marker
+          printf 'FROM scratch\nCOPY marker /marker\n' > /tmp/iaiops-action-build/Dockerfile
+          docker buildx version
+          docker buildx inspect --bootstrap
+      - uses: docker/build-push-action@v6
+        with:
+          context: /tmp/iaiops-action-build
+          platforms: linux/amd64,linux/arm64
+          push: false
+          outputs: type=oci,dest=/tmp/iaiops-action-smoke.tar
+      - name: Verify OCI platforms without publishing
+        shell: python
+        run: |
+          import json, tarfile
+          with tarfile.open('/tmp/iaiops-action-smoke.tar') as archive:
+              platforms = set()
+              def walk(document):
+                  for item in document.get('manifests', []):
+                      platform = item.get('platform', {})
+                      if platform.get('os') == 'linux':
+                          platforms.add(platform.get('architecture'))
+                      digest = item['digest'].split(':', 1)[1]
+                      if 'index' in item.get('mediaType', ''):
+                          walk(json.load(archive.extractfile('blobs/sha256/' + digest)))
+              walk(json.load(archive.extractfile('index.json')))
+          assert {'amd64', 'arm64'} <= platforms, platforms
+          print(json.dumps({'status': 'PASS', 'platforms': sorted(platforms), 'push': False}))
