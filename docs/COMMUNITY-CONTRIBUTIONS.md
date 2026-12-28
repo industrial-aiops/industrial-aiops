@@ -9,6 +9,21 @@
 重要更正：zw008 已有 Tahu #472、Margo CTT #16/#20 等外部提交。
 此前本聊天中“尚未向外部提交”的概括不完整，应以本台账核对结果为准。
 
+## 定向审核与合并 — 2026-12-28
+
+[#321](https://github.com/industrial-aiops/industrial-aiops/pull/321) 的最终头 `9d18b6e`
+通过 [CI 52192782535](https://github.com/industrial-aiops/industrial-aiops/actions/runs/52192782535)，
+已合入 main `a38ac01`；随后 [#295](https://github.com/industrial-aiops/industrial-aiops/pull/295)
+的最终头 `553874c`通过 [CI 52192896300](https://github.com/industrial-aiops/industrial-aiops/actions/runs/52192896300)，
+退出 Draft 并合入 main `d8192a3`。两者各有8项选中的CI任务成功，文档专用任务按路由跳过。
+审核重新核对原始回执、源码/产物哈希、112项原生测试XML及实际MQTT帧/窗口结果，没有阻塞项。
+本次是源码集成，iaiops包版本仍为0.37.0，未发布新版本。
+
+Fledge [#111](https://github.com/fledge-iot/fledge-service-notification/pull/111) 当前头`d0c29ee`，
+DCO通过、可合并但要求维护者审核（`REVIEW_REQUIRED`），没有新评论、review或行内修改要求。
+仍为外部 open PR，不算上游已接受。详细边界和后续任务见
+[本轮审核记录](community/2026-12-28-merge-review.md)。以下较早记录保留原采集日期。
+
 ## Fledge 通知清理修复 — 2026-12-28
 
 已提交 [notification-service #111](https://github.com/fledge-iot/fledge-service-notification/pull/111)，
@@ -94,6 +109,7 @@ macOS/arm64、Go 1.26.4：76 个 tests/subtests 通过，race 重复 5 次和 go
 | [margo/conformance_test_toolkit #21](https://github.com/margo/conformance_test_toolkit/pull/21) | Compose OCI 格式及归档校验；PAX 元数据、逐 requirement 结果、超时 NOT RUN、REG-037 | open（2026-12-12 核对） | author; GitHub 作者 zw008 | 2026-12-12：1423179 已推送，四项审核意见已修改；76 tests/subtests、race 重复5次、go vet 通过；结果已贴 PR，等待 nitparihar 复审。合并后核对 dev 承接及 #18 关闭；不等于完整 CTT 或设备验收 |
 | [eclipse-tahu/tahu #472](https://github.com/eclipse-tahu/tahu/pull/472) | Python addMetric 默认时间戳按调用时计算 | open | author; GitHub 作者 zw008 | 2026-11-22 用户确认已注册并签署 ECA；GitHub 仍为 11-13 的旧 FAILURE，无 review/评论。官方重验返回 400：hCaptcha challenge response failed；需本人打开官方校验页完成验证码并重新验证，再核对状态；不改提交身份，与 #398 去重 |
 | [fledge-iot/fledge #1748](https://github.com/fledge-iot/fledge/pull/1748) | 补充通知 reason.data 文档、取值方法与单条/窗口边界 | open | author; GitHub 作者 zw008 | 2026-11-18：DCO 通过，无 review/评论；#304 补充原生回调边界验证，实际服务/插件仍待验证 |
+| [fledge-iot/fledge-service-notification #111](https://github.com/fledge-iot/fledge-service-notification/pull/111) | 通知删除与异步重配置竞态修复 | open | author; GitHub 作者 zw008 | d0c29ee；DCO通过，等待维护者review；不与自身台账合并混算 |
 
 ## 相关承接 PR（不是本人提交）
 
@@ -118,7 +134,8 @@ macOS/arm64、Go 1.26.4：76 个 tests/subtests 通过，race 重复 5 次和 go
 
 | 项目与记录 | 内容 | 当前状态 | 参与身份 | 下一步 |
 |---|---|---|---|---|
-| [industrial-aiops/industrial-aiops #295](https://github.com/industrial-aiops/industrial-aiops/pull/295) | 初始 eKuiper/Tahu 互操作试验 | draft | author; GitHub 作者 zw008 | 审查与后续试验重叠；Draft 不等于交付 |
+| [industrial-aiops/industrial-aiops #295](https://github.com/industrial-aiops/industrial-aiops/pull/295) | 独立 eKuiper/Tahu 示例与实测回执 | merged | author; GitHub 作者 zw008 | main d8192a3；安装版0.37.0的本地合成实测完成，重连/Last Will/TLS/事件时间/真机仍单列 |
+| [industrial-aiops/industrial-aiops #321](https://github.com/industrial-aiops/industrial-aiops/pull/321) | Fledge最终源码验证、贡献台账和工作清单 | merged | author; GitHub 作者 zw008 | main a38ac01；外部#111仍待维护者审核 |
 | [industrial-aiops/industrial-aiops #299](https://github.com/industrial-aiops/industrial-aiops/pull/299) | IGEL 基线、依赖下限、PKI 与社区清单 | merged | author; GitHub 作者 zw008 | IGEL/AGNES 与独立厂商 PKI 验证仍单列 |
 | [industrial-aiops/industrial-aiops #300](https://github.com/industrial-aiops/industrial-aiops/pull/300) | 父节点 NDEATH 拒绝设备缓存、外部 Tahu 报文回归 | merged | author; GitHub 作者 zw008 | main 已有，尚未发布；扩展 broker 生命周期矩阵 |
 | [industrial-aiops/industrial-aiops #301](https://github.com/industrial-aiops/industrial-aiops/pull/301) | Fledge 通知函数复现及 #300 状态同步 | merged | author; GitHub 作者 zw008 | 实际 delivery-plugin 入参与完整服务仍待验证 |
