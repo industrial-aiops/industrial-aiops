@@ -5,6 +5,25 @@ on:
 permissions:
   contents: read
 jobs:
+  fledge-jobserver:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch pinned Makefile
+        run: >-
+          curl --fail --location --retry 2 -o /tmp/iaiops-fledge-Makefile
+          https://raw.githubusercontent.com/fledge-iot/fledge/b6c427bf02dcbfce749c0c2a6a9eb7bdf73fa17a/Makefile
+      - name: Compare original and recursive-recipe controls on native Linux
+        run: >-
+          python3 scripts/community/fledge_jobserver_probe.py
+          --makefile /tmp/iaiops-fledge-Makefile --out fledge-jobserver-result.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fledge-jobserver-result
+          path: fledge-jobserver-result.json
+          retention-days: 14
   seapath-service:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
