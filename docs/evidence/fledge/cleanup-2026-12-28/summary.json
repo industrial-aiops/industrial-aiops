@@ -1,0 +1,54 @@
+{
+  "date_utc": "2026-12-28 (final rerun; original controls 2026-12-27)",
+  "date_asia_shanghai": "2026-12-28",
+  "core": "b6c427bf02dcbfce749c0c2a6a9eb7bdf73fa17a",
+  "notification_base": "e0e84373c5bbd2fab26c9a033c84c45812c1d260",
+  "candidate": "d0c29eef6037f55225fa40f7ca2c1440d05cf5a5",
+  "official_asset": "dabccdce6f571724cd78a5c88b33fc72292ece6f",
+  "cache_image_id": "sha256:00579bbfc1b43d534c8ffb64d178f3d581842315d260cc0f7b0e14d94c012919",
+  "candidate_installed_binary_sha256": "4e7942d0306db37bac8134bc4fb12d576b0f10e8e25e6c8af9f3a3eb9f303bc4",
+  "original_live": "SIGABRT after ninth stock-plugin disable/delete cycle",
+  "native_original_manager_control": {
+    "failed": 2,
+    "passed": 0,
+    "scope": "original manager methods; candidate-compatible header and test runner"
+  },
+  "native_candidate": {
+    "all_tests_once_passed": 112,
+    "focused_tests": 2,
+    "focused_repetitions": 50
+  },
+  "runtime_candidate": {
+    "stock_cleanup_cycles": 40,
+    "capture_cleanup_cycles": 10,
+    "same_name_callbacks": [
+      "triggered:87.3",
+      "cleared:50"
+    ],
+    "initial_and_final_worker_pid": 552,
+    "final_notifications": [],
+    "additional_rule_update_then_direct_delete_cycles": 10
+  },
+  "limitations": [
+    "synthetic loopback only; no physical/customer validation",
+    "current develop source pair, not a released compatibility matrix",
+    "exception-only intermediate candidate failed and retained",
+    "early unisolated regression diagnostic contaminated singleton state; corrected with child isolation",
+    "repeated full-suite diagnostic stalled in Queue; not counted as a passing stress test",
+    "Intermediate public f77a356 header omitted two members; final d0c29ee restores them and has exact-source rebuild/native/runtime receipts. Earlier working-patch receipts remain in git ff4d0cf and local archive."
+  ],
+  "artifacts": {
+    "candidate-runtime.log": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "cleanup-callback-summary.json": "5d8ff754ba64e61188e767125be85494d3aaaa428e985de79ad8bb7e7c375044",
+    "cleanup-child-final.json": "3a87d328c7028cd23d0fe36a4139c155d6213dc185f1860fa6b1e4049a5e921a",
+    "cleanup-stock-fixed.json": "fae11fccebb2dabde920d6693136147ccd47d4bb7ea3a9b85c3807477f728bbf",
+    "cleanup-unit-final.log": "e59420b19a93b0ad80c7bde5c04a829842078705ff08c894bb2e341efd2518fe",
+    "cleanup-unit-final.xml": "c24c16187d5feeae74d5799b3bc0ed80b7f7e28825bee010067b2aed96ca4997",
+    "cleanup-unit-original.log": "257bcfebedc5982cc53f86b29faa021dcdfebccacb34e9a8b9f6d37fd98e3d4a",
+    "exception-only-failure.log": "fdda21e0554fd5a5fd2953889e40d95e433a56fa436d89cf0ac77f1f896e4cc9",
+    "final-source-hashes.json": "642490e007cb401fde42b396c9691d38ebe61c8cc538e17e0700e9c5982f9ed5",
+    "focused-repeats.json": "e1c19c1efb0921b52f967c129f0a7545fbce9def6eb0212c474d1f730a8a66d6",
+    "original-stock-failure.log": "6525f61e68886b15199f1dc9550ce8e927519308d2df726cc4ffb3b494f7cc42",
+    "post-cleanup-callbacks.jsonl": "b86c52ea8fdb8cd8bcdfe34cc30c9e774c701d7e036cf2fbcba4dcaece157180"
+  }
+}

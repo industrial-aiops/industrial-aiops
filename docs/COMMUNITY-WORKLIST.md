@@ -17,7 +17,9 @@ registration, outreach or upstream submission is implied by this list.
 - [x] Push all three existing PR branches and update their descriptions with exact evidence; no duplicate PR or separate maintainer comment.
 - [ ] Await upstream review and run actual WFM/device HTTP/state/restart acceptance on an authorized lab.
 - [x] Complete Fledge actual loaded-plugin/service single/window positive cases on pinned source and synthetic loopback data: [four + four matched callbacks](community/2026-12-27-fledge-live.md).
-- [ ] Localize Fledge disable/delete SIGABRT with a stock delivery plugin and supported version pair; preserve failed cleanup evidence and keep #1748 review separate.
+- [x] Localize and fix Fledge disable/delete SIGABRT on pinned current-develop core/service with the official asset plugin; native 112 cases, focused 50 repeats, stock 40/capture 10 cleanup cycles, ten rule-update/direct-delete cycles and same-name callback recovery pass: [cleanup fix and receipts](community/2026-12-28-fledge-cleanup.md).
+- [ ] Track [notification-service #111](https://github.com/fledge-iot/fledge-service-notification/pull/111) upstream review/CI; released version matrix remains unverified. Keep #1748 separate.
+- [ ] Reproduce the repeated native `Queue` harness stall against original source before attributing it to a product defect.
 - [ ] Reproduce parallel install jobserver failure independently; do not submit a speculative build fix.
 - [ ] Extend arrival/source-time interpretation only with declared ordering assumptions; the default two-worker failure remains retained.
 

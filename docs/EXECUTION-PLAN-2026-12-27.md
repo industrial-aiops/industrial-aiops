@@ -130,7 +130,8 @@ sample checklist supplied by #310.
 - [x] COM-1 local increment: #92/#93 current-target adaptation, original controls, candidate race/vet and focused Linux CI; existing PR branches/descriptions updated.
 - [x] LAB-F positive increment: real source-built service/plugin capture, four single-item and four window cases matched; synthetic input only.
 - [ ] LAB-M/LAB-S: actual WFM/device and expanded independent broker/runtime gates remain open.
-- [ ] LAB-F follow-up: localize cleanup/config-delete SIGABRT and parallel-install behavior; perform version/stock-plugin controls before new upstream claims.
+- [x] LAB-F cleanup/config-delete SIGABRT localized and fixed on pinned current-develop pair with official-plugin control; [cleanup fix and receipts](community/2026-12-28-fledge-cleanup.md).
+- [ ] LAB-F: track upstream #111, released version-pair verification and independent parallel-install diagnosis.
 - [ ] PH-2: start only after sample/version/ownership/mapping authorization is recorded.
 - [ ] CI-2: collect ten organic runs; keep unknown changes on full CI.
 - [ ] Replan on 4 Jan after lab access/results, and on 10 Jan after the second window.

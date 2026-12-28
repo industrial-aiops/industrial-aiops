@@ -1,0 +1,250 @@
+[==========] Running 112 tests from 7 test suites.
+[----------] Global test environment set-up.
+[----------] 6 tests from NotificationService
+[ RUN      ] NotificationService.CallbackUrl
+[       OK ] NotificationService.CallbackUrl (55 ms)
+[ RUN      ] NotificationService.AddInstance
+[       OK ] NotificationService.AddInstance (55 ms)
+[ RUN      ] NotificationService.Instances
+[       OK ] NotificationService.Instances (44 ms)
+[ RUN      ] NotificationService.GetPlugins
+[       OK ] NotificationService.GetPlugins (49 ms)
+[ RUN      ] NotificationService.Queue
+[       OK ] NotificationService.Queue (5067 ms)
+[ RUN      ] NotificationService.RemoveInstance
+[       OK ] NotificationService.RemoveInstance (43 ms)
+[----------] 6 tests from NotificationService (5316 ms total)
+
+[----------] 6 tests from FilterPipelineTest
+[ RUN      ] FilterPipelineTest.PipelineLifecycle
+[       OK ] FilterPipelineTest.PipelineLifecycle (0 ms)
+[ RUN      ] FilterPipelineTest.ErrorHandling
+[       OK ] FilterPipelineTest.ErrorHandling (0 ms)
+[ RUN      ] FilterPipelineTest.FilteredDataManagement
+[       OK ] FilterPipelineTest.FilteredDataManagement (0 ms)
+[ RUN      ] FilterPipelineTest.DataProcessing
+[       OK ] FilterPipelineTest.DataProcessing (0 ms)
+[ RUN      ] FilterPipelineTest.CallbackFunctions
+[       OK ] FilterPipelineTest.CallbackFunctions (0 ms)
+[ RUN      ] FilterPipelineTest.MultipleInstances
+[       OK ] FilterPipelineTest.MultipleInstances (0 ms)
+[----------] 6 tests from FilterPipelineTest (2 ms total)
+
+[----------] 8 tests from AsyncConfigChangeTest
+[ RUN      ] AsyncConfigChangeTest.BasicConfigChangeQueuing
+[       OK ] AsyncConfigChangeTest.BasicConfigChangeQueuing (16 ms)
+[ RUN      ] AsyncConfigChangeTest.MultipleRapidConfigChanges
+[       OK ] AsyncConfigChangeTest.MultipleRapidConfigChanges (11 ms)
+[ RUN      ] AsyncConfigChangeTest.ConfigChildCreateAsync
+[       OK ] AsyncConfigChangeTest.ConfigChildCreateAsync (12 ms)
+[ RUN      ] AsyncConfigChangeTest.ConfigChildDeleteAsync
+[       OK ] AsyncConfigChangeTest.ConfigChildDeleteAsync (13 ms)
+[ RUN      ] AsyncConfigChangeTest.ThreadSafety
+[       OK ] AsyncConfigChangeTest.ThreadSafety (17 ms)
+[ RUN      ] AsyncConfigChangeTest.DifferentOperationTypes
+[       OK ] AsyncConfigChangeTest.DifferentOperationTypes (12 ms)
+[ RUN      ] AsyncConfigChangeTest.ConcurrentDifferentOperations
+[       OK ] AsyncConfigChangeTest.ConcurrentDifferentOperations (12 ms)
+[ RUN      ] AsyncConfigChangeTest.EdgeCases
+[       OK ] AsyncConfigChangeTest.EdgeCases (11 ms)
+[----------] 8 tests from AsyncConfigChangeTest (107 ms total)
+
+[----------] 33 tests from DataAvailabilityRuleTest
+[ RUN      ] DataAvailabilityRuleTest.Constructor
+[       OK ] DataAvailabilityRuleTest.Constructor (1 ms)
+[ RUN      ] DataAvailabilityRuleTest.GetInfo
+[       OK ] DataAvailabilityRuleTest.GetInfo (0 ms)
+[ RUN      ] DataAvailabilityRuleTest.InitWithEmptyConfig
+[       OK ] DataAvailabilityRuleTest.InitWithEmptyConfig (2 ms)
+[ RUN      ] DataAvailabilityRuleTest.InitWithAuditCode
+[       OK ] DataAvailabilityRuleTest.InitWithAuditCode (1 ms)
+[ RUN      ] DataAvailabilityRuleTest.InitWithAssetCode
+[       OK ] DataAvailabilityRuleTest.InitWithAssetCode (0 ms)
+[ RUN      ] DataAvailabilityRuleTest.InitWithAlertsEnabled
+[       OK ] DataAvailabilityRuleTest.InitWithAlertsEnabled (0 ms)
+[ RUN      ] DataAvailabilityRuleTest.InitWithMultipleAuditCodes
+[       OK ] DataAvailabilityRuleTest.InitWithMultipleAuditCodes (0 ms)
+[ RUN      ] DataAvailabilityRuleTest.InitWithMultipleAssetCodes
+[       OK ] DataAvailabilityRuleTest.InitWithMultipleAssetCodes (0 ms)
+[ RUN      ] DataAvailabilityRuleTest.TriggersWithNoConfig
+[       OK ] DataAvailabilityRuleTest.TriggersWithNoConfig (0 ms)
+[ RUN      ] DataAvailabilityRuleTest.TriggersWithAuditCode
+[       OK ] DataAvailabilityRuleTest.TriggersWithAuditCode (0 ms)
+[ RUN      ] DataAvailabilityRuleTest.TriggersWithAssetCode
+[       OK ] DataAvailabilityRuleTest.TriggersWithAssetCode (0 ms)
+[ RUN      ] DataAvailabilityRuleTest.TriggersWithAlertsEnabled
+[       OK ] DataAvailabilityRuleTest.TriggersWithAlertsEnabled (0 ms)
+[ RUN      ] DataAvailabilityRuleTest.TriggersWithMultipleConfigurations
+[       OK ] DataAvailabilityRuleTest.TriggersWithMultipleConfigurations (0 ms)
+[ RUN      ] DataAvailabilityRuleTest.EvalWithInvalidJSON
+[       OK ] DataAvailabilityRuleTest.EvalWithInvalidJSON (0 ms)
+[ RUN      ] DataAvailabilityRuleTest.EvalWithEmptyJSON
+[       OK ] DataAvailabilityRuleTest.EvalWithEmptyJSON (0 ms)
+[ RUN      ] DataAvailabilityRuleTest.EvalWithMatchingAuditCode
+[       OK ] DataAvailabilityRuleTest.EvalWithMatchingAuditCode (1 ms)
+[ RUN      ] DataAvailabilityRuleTest.EvalWithNonMatchingAuditCode
+[       OK ] DataAvailabilityRuleTest.EvalWithNonMatchingAuditCode (0 ms)
+[ RUN      ] DataAvailabilityRuleTest.EvalWithTimestamp
+[       OK ] DataAvailabilityRuleTest.EvalWithTimestamp (1 ms)
+[ RUN      ] DataAvailabilityRuleTest.EvalWithMultipleAuditCodes
+[       OK ] DataAvailabilityRuleTest.EvalWithMultipleAuditCodes (0 ms)
+[ RUN      ] DataAvailabilityRuleTest.ReasonWhenTriggered
+[       OK ] DataAvailabilityRuleTest.ReasonWhenTriggered (1 ms)
+[ RUN      ] DataAvailabilityRuleTest.ReasonWhenCleared
+[       OK ] DataAvailabilityRuleTest.ReasonWhenCleared (0 ms)
+[ RUN      ] DataAvailabilityRuleTest.ReasonWithTimestamp
+[       OK ] DataAvailabilityRuleTest.ReasonWithTimestamp (0 ms)
+[ RUN      ] DataAvailabilityRuleTest.Reconfigure
+[       OK ] DataAvailabilityRuleTest.Reconfigure (0 ms)
+[ RUN      ] DataAvailabilityRuleTest.EvalAuditCode
+[       OK ] DataAvailabilityRuleTest.EvalAuditCode (0 ms)
+[ RUN      ] DataAvailabilityRuleTest.EmptyAuditCodeWithSpaces
+[       OK ] DataAvailabilityRuleTest.EmptyAuditCodeWithSpaces (0 ms)
+[ RUN      ] DataAvailabilityRuleTest.EmptyAssetCodeWithSpaces
+[       OK ] DataAvailabilityRuleTest.EmptyAssetCodeWithSpaces (0 ms)
+[ RUN      ] DataAvailabilityRuleTest.MalformedAlertsConfig
+[       OK ] DataAvailabilityRuleTest.MalformedAlertsConfig (0 ms)
+[ RUN      ] DataAvailabilityRuleTest.LongAuditCodeNames
+[       OK ] DataAvailabilityRuleTest.LongAuditCodeNames (0 ms)
+[ RUN      ] DataAvailabilityRuleTest.SpecialCharactersInAuditCodes
+[       OK ] DataAvailabilityRuleTest.SpecialCharactersInAuditCodes (0 ms)
+[ RUN      ] DataAvailabilityRuleTest.Shutdown
+[       OK ] DataAvailabilityRuleTest.Shutdown (0 ms)
+[ RUN      ] DataAvailabilityRuleTest.PersistData
+[       OK ] DataAvailabilityRuleTest.PersistData (0 ms)
+[ RUN      ] DataAvailabilityRuleTest.MultipleRapidEvaluations
+[       OK ] DataAvailabilityRuleTest.MultipleRapidEvaluations (0 ms)
+[ RUN      ] DataAvailabilityRuleTest.ThreadSafetyTriggers
+[       OK ] DataAvailabilityRuleTest.ThreadSafetyTriggers (2 ms)
+[----------] 33 tests from DataAvailabilityRuleTest (18 ms total)
+
+[----------] 2 tests from NotificationManager
+[ RUN      ] NotificationManager.DeletedDeliveryCategoryDoesNotEscape
+[       OK ] NotificationManager.DeletedDeliveryCategoryDoesNotEscape (100 ms)
+[ RUN      ] NotificationManager.DeleteWaitsForConfigurationAndRecordsDeletion
+[       OK ] NotificationManager.DeleteWaitsForConfigurationAndRecordsDeletion (80 ms)
+[----------] 2 tests from NotificationManager (181 ms total)
+
+[----------] 11 tests from DeliveryPluginExpandMacrosTest
+[ RUN      ] DeliveryPluginExpandMacrosTest.BasicStringMacroSubstitution
+[       OK ] DeliveryPluginExpandMacrosTest.BasicStringMacroSubstitution (2 ms)
+[ RUN      ] DeliveryPluginExpandMacrosTest.NumericMacroSubstitution
+[       OK ] DeliveryPluginExpandMacrosTest.NumericMacroSubstitution (0 ms)
+[ RUN      ] DeliveryPluginExpandMacrosTest.MacroWithDefaultValue
+[       OK ] DeliveryPluginExpandMacrosTest.MacroWithDefaultValue (0 ms)
+[ RUN      ] DeliveryPluginExpandMacrosTest.MultipleMacros
+[       OK ] DeliveryPluginExpandMacrosTest.MultipleMacros (0 ms)
+[ RUN      ] DeliveryPluginExpandMacrosTest.InvalidJSON
+[       OK ] DeliveryPluginExpandMacrosTest.InvalidJSON (0 ms)
+[ RUN      ] DeliveryPluginExpandMacrosTest.MissingDataElement
+[       OK ] DeliveryPluginExpandMacrosTest.MissingDataElement (0 ms)
+[ RUN      ] DeliveryPluginExpandMacrosTest.NoMacros
+[       OK ] DeliveryPluginExpandMacrosTest.NoMacros (0 ms)
+[ RUN      ] DeliveryPluginExpandMacrosTest.MacroWithoutDefault
+[       OK ] DeliveryPluginExpandMacrosTest.MacroWithoutDefault (0 ms)
+[ RUN      ] DeliveryPluginExpandMacrosTest.DifferentNumericTypes
+[       OK ] DeliveryPluginExpandMacrosTest.DifferentNumericTypes (0 ms)
+[ RUN      ] DeliveryPluginExpandMacrosTest.EmptyMessage
+[       OK ] DeliveryPluginExpandMacrosTest.EmptyMessage (0 ms)
+[ RUN      ] DeliveryPluginExpandMacrosTest.EmptyDataObjectBug
+[       OK ] DeliveryPluginExpandMacrosTest.EmptyDataObjectBug (0 ms)
+[----------] 11 tests from DeliveryPluginExpandMacrosTest (4 ms total)
+
+[----------] 46 tests from NotificationSubscriptionTest
+[ RUN      ] NotificationSubscriptionTest.SubscriptionElementConstructor
+[       OK ] NotificationSubscriptionTest.SubscriptionElementConstructor (1 ms)
+[ RUN      ] NotificationSubscriptionTest.SubscriptionElementWithInstance
+[       OK ] NotificationSubscriptionTest.SubscriptionElementWithInstance (0 ms)
+[ RUN      ] NotificationSubscriptionTest.AssetSubscriptionElementConstructor
+[       OK ] NotificationSubscriptionTest.AssetSubscriptionElementConstructor (0 ms)
+[ RUN      ] NotificationSubscriptionTest.AssetSubscriptionElementRegister
+[       OK ] NotificationSubscriptionTest.AssetSubscriptionElementRegister (0 ms)
+[ RUN      ] NotificationSubscriptionTest.AuditSubscriptionElementRegister
+[       OK ] NotificationSubscriptionTest.AuditSubscriptionElementRegister (0 ms)
+[ RUN      ] NotificationSubscriptionTest.StatsSubscriptionElementRegister
+[       OK ] NotificationSubscriptionTest.StatsSubscriptionElementRegister (0 ms)
+[ RUN      ] NotificationSubscriptionTest.AlertSubscriptionElementRegister
+[       OK ] NotificationSubscriptionTest.AlertSubscriptionElementRegister (0 ms)
+[ RUN      ] NotificationSubscriptionTest.AssetSubscriptionElementUnregister
+[       OK ] NotificationSubscriptionTest.AssetSubscriptionElementUnregister (0 ms)
+[ RUN      ] NotificationSubscriptionTest.AuditSubscriptionElementUnregister
+[       OK ] NotificationSubscriptionTest.AuditSubscriptionElementUnregister (0 ms)
+[ RUN      ] NotificationSubscriptionTest.StatsSubscriptionElementUnregister
+[       OK ] NotificationSubscriptionTest.StatsSubscriptionElementUnregister (0 ms)
+[ RUN      ] NotificationSubscriptionTest.AlertSubscriptionElementUnregister
+[       OK ] NotificationSubscriptionTest.AlertSubscriptionElementUnregister (0 ms)
+[ RUN      ] NotificationSubscriptionTest.AuditSubscriptionElementConstructor
+[       OK ] NotificationSubscriptionTest.AuditSubscriptionElementConstructor (0 ms)
+[ RUN      ] NotificationSubscriptionTest.AuditSubscriptionElementGetKey
+[       OK ] NotificationSubscriptionTest.AuditSubscriptionElementGetKey (0 ms)
+[ RUN      ] NotificationSubscriptionTest.StatsSubscriptionElementConstructor
+[       OK ] NotificationSubscriptionTest.StatsSubscriptionElementConstructor (0 ms)
+[ RUN      ] NotificationSubscriptionTest.StatsSubscriptionElementGetKey
+[       OK ] NotificationSubscriptionTest.StatsSubscriptionElementGetKey (0 ms)
+[ RUN      ] NotificationSubscriptionTest.StatsRateSubscriptionElementConstructor
+[       OK ] NotificationSubscriptionTest.StatsRateSubscriptionElementConstructor (0 ms)
+[ RUN      ] NotificationSubscriptionTest.StatsRateSubscriptionElementRegister
+[       OK ] NotificationSubscriptionTest.StatsRateSubscriptionElementRegister (0 ms)
+[ RUN      ] NotificationSubscriptionTest.StatsRateSubscriptionElementUnregister
+[       OK ] NotificationSubscriptionTest.StatsRateSubscriptionElementUnregister (0 ms)
+[ RUN      ] NotificationSubscriptionTest.StatsRateSubscriptionElementGetKey
+[       OK ] NotificationSubscriptionTest.StatsRateSubscriptionElementGetKey (0 ms)
+[ RUN      ] NotificationSubscriptionTest.AlertSubscriptionElementConstructor
+[       OK ] NotificationSubscriptionTest.AlertSubscriptionElementConstructor (0 ms)
+[ RUN      ] NotificationSubscriptionTest.AlertSubscriptionElementGetKey
+[       OK ] NotificationSubscriptionTest.AlertSubscriptionElementGetKey (0 ms)
+[ RUN      ] NotificationSubscriptionTest.NotificationSubscriptionConstructor
+[       OK ] NotificationSubscriptionTest.NotificationSubscriptionConstructor (0 ms)
+[ RUN      ] NotificationSubscriptionTest.NotificationSubscriptionAddAssetSubscription
+[       OK ] NotificationSubscriptionTest.NotificationSubscriptionAddAssetSubscription (26 ms)
+[ RUN      ] NotificationSubscriptionTest.NotificationSubscriptionAddAuditSubscription
+[       OK ] NotificationSubscriptionTest.NotificationSubscriptionAddAuditSubscription (1 ms)
+[ RUN      ] NotificationSubscriptionTest.NotificationSubscriptionAddStatsSubscription
+[       OK ] NotificationSubscriptionTest.NotificationSubscriptionAddStatsSubscription (0 ms)
+[ RUN      ] NotificationSubscriptionTest.NotificationSubscriptionAddAlertSubscription
+[       OK ] NotificationSubscriptionTest.NotificationSubscriptionAddAlertSubscription (0 ms)
+[ RUN      ] NotificationSubscriptionTest.NotificationSubscriptionGetAllSubscriptions
+[       OK ] NotificationSubscriptionTest.NotificationSubscriptionGetAllSubscriptions (0 ms)
+[ RUN      ] NotificationSubscriptionTest.NotificationSubscriptionGetSubscription
+[       OK ] NotificationSubscriptionTest.NotificationSubscriptionGetSubscription (0 ms)
+[ RUN      ] NotificationSubscriptionTest.NotificationSubscriptionLockUnlock
+[       OK ] NotificationSubscriptionTest.NotificationSubscriptionLockUnlock (0 ms)
+[ RUN      ] NotificationSubscriptionTest.NotificationSubscriptionRemoveSubscription
+[       OK ] NotificationSubscriptionTest.NotificationSubscriptionRemoveSubscription (0 ms)
+[ RUN      ] NotificationSubscriptionTest.SubscriptionElementWithNullInstance
+[       OK ] NotificationSubscriptionTest.SubscriptionElementWithNullInstance (0 ms)
+[ RUN      ] NotificationSubscriptionTest.MultipleSubscriptionsForSameAsset
+[       OK ] NotificationSubscriptionTest.MultipleSubscriptionsForSameAsset (0 ms)
+[ RUN      ] NotificationSubscriptionTest.SubscriptionElementDestructor
+[       OK ] NotificationSubscriptionTest.SubscriptionElementDestructor (0 ms)
+[ RUN      ] NotificationSubscriptionTest.NotificationSubscriptionDestructor
+[       OK ] NotificationSubscriptionTest.NotificationSubscriptionDestructor (0 ms)
+[ RUN      ] NotificationSubscriptionTest.UrlEncoding
+[       OK ] NotificationSubscriptionTest.UrlEncoding (0 ms)
+[ RUN      ] NotificationSubscriptionTest.SpecialCharactersInAssetName
+[       OK ] NotificationSubscriptionTest.SpecialCharactersInAssetName (0 ms)
+[ RUN      ] NotificationSubscriptionTest.EmptyAssetName
+[       OK ] NotificationSubscriptionTest.EmptyAssetName (0 ms)
+[ RUN      ] NotificationSubscriptionTest.LongAssetName
+[       OK ] NotificationSubscriptionTest.LongAssetName (0 ms)
+[ RUN      ] NotificationSubscriptionTest.EmptyAuditCode
+[       OK ] NotificationSubscriptionTest.EmptyAuditCode (0 ms)
+[ RUN      ] NotificationSubscriptionTest.ThreadSafety
+[       OK ] NotificationSubscriptionTest.ThreadSafety (1 ms)
+[ RUN      ] NotificationSubscriptionTest.BasicConstructorTest
+[       OK ] NotificationSubscriptionTest.BasicConstructorTest (0 ms)
+[ RUN      ] NotificationSubscriptionTest.ConstructorWithInstanceTest
+[       OK ] NotificationSubscriptionTest.ConstructorWithInstanceTest (0 ms)
+[ RUN      ] NotificationSubscriptionTest.AuditConstructorTest
+[       OK ] NotificationSubscriptionTest.AuditConstructorTest (0 ms)
+[ RUN      ] NotificationSubscriptionTest.StatsConstructorTest
+[       OK ] NotificationSubscriptionTest.StatsConstructorTest (0 ms)
+[ RUN      ] NotificationSubscriptionTest.AlertConstructorTest
+[       OK ] NotificationSubscriptionTest.AlertConstructorTest (0 ms)
+[ RUN      ] NotificationSubscriptionTest.NotificationSubscriptionConstructorTest
+[       OK ] NotificationSubscriptionTest.NotificationSubscriptionConstructorTest (0 ms)
+[----------] 46 tests from NotificationSubscriptionTest (38 ms total)
+
+[----------] Global test environment tear-down
+[==========] 112 tests from 7 test suites ran. (5670 ms total)
+[  PASSED  ] 112 tests.
