@@ -518,7 +518,7 @@ jobs:
       # binding test then skips with its own honest reason. An announced degradation,
       # not a silent one.
       - name: Cache the TDengine client tarball
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: /tmp/td.tar.gz
           key: tdengine-client-3.3.5.0-b4f8fe35
