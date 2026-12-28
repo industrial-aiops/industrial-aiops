@@ -1,0 +1,62 @@
+[
+  {
+    "cycle": 0,
+    "rule_threshold_updated": "81",
+    "direct_delete": true,
+    "notifications": []
+  },
+  {
+    "cycle": 1,
+    "rule_threshold_updated": "81",
+    "direct_delete": true,
+    "notifications": []
+  },
+  {
+    "cycle": 2,
+    "rule_threshold_updated": "81",
+    "direct_delete": true,
+    "notifications": []
+  },
+  {
+    "cycle": 3,
+    "rule_threshold_updated": "81",
+    "direct_delete": true,
+    "notifications": []
+  },
+  {
+    "cycle": 4,
+    "rule_threshold_updated": "81",
+    "direct_delete": true,
+    "notifications": []
+  },
+  {
+    "cycle": 5,
+    "rule_threshold_updated": "81",
+    "direct_delete": true,
+    "notifications": []
+  },
+  {
+    "cycle": 6,
+    "rule_threshold_updated": "81",
+    "direct_delete": true,
+    "notifications": []
+  },
+  {
+    "cycle": 7,
+    "rule_threshold_updated": "81",
+    "direct_delete": true,
+    "notifications": []
+  },
+  {
+    "cycle": 8,
+    "rule_threshold_updated": "81",
+    "direct_delete": true,
+    "notifications": []
+  },
+  {
+    "cycle": 9,
+    "rule_threshold_updated": "81",
+    "direct_delete": true,
+    "notifications": []
+  }
+]

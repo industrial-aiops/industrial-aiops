@@ -12,11 +12,11 @@
 ## Fledge 通知清理修复 — 2026-12-28
 
 已提交 [notification-service #111](https://github.com/fledge-iot/fledge-service-notification/pull/111)，
-候选 `f77a356`。官方 asset 插件同样复现原始 SIGABRT；最终修复串行化配置与删除、
+最终候选 `d0c29ee`。官方 asset 插件同样复现原始 SIGABRT；最终修复串行化配置与删除、
 阻止删除前的队列事件复活实例，并处理异常与不完整实例。
 112 项原生单测通过，2 项新增回归各重复 50 次通过；原始 manager 方法对照两项均失败。
 完整服务通过官方插件40轮、capture插件10轮清理，同名重建后87.3触发/50恢复回调通过，
-worker PID保持690。[过程、失败样本和边界](community/2026-12-28-fledge-cleanup.md)。
+另有10轮规则更新后直接删除通过；最终worker PID保持552。[过程、失败样本和边界](community/2026-12-28-fledge-cleanup.md)。
 仍待上游审核；不写成已合并、版本矩阵认证或真机验证，#1748文档PR保持独立。
 
 ## Margo 实际复测与现行分支适配 — 2026-12-27

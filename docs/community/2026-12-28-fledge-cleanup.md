@@ -1,7 +1,7 @@
 # Fledge notification cleanup fix — 28 December 2026
 
 [Upstream notification-service PR #111](https://github.com/fledge-iot/fledge-service-notification/pull/111)
-contains candidate `f77a356ad700ce2ed795409f6028e9cc707a6aa0`, based on current
+contains final candidate `d0c29eef6037f55225fa40f7ca2c1440d05cf5a5`, based on current
 `develop` `e0e8437`. Core remains `b6c427b` (reports 3.2.0); the official asset
 plugin is `dabccdc` (reports 3.1.0). No product package/release changes.
 
@@ -32,22 +32,34 @@ or restart. Delivery threads continue independently.
 | Full-service official asset plugin | 40 create/enable/disable/delete cycles pass; every list is empty |
 | Full-service actual capture plugin | 10 additional cleanup cycles pass |
 | Same deleted name recreated | Actual callback `triggered:87.3`, then `cleared:50`; deleted cleanly |
-| Service continuity | Same worker PID 690 throughout the accepted service run |
+| Queued rule update then direct delete | 10 additional cycles pass with empty state and responsive catalog |
+| Service continuity | Same worker PID 552 throughout the final accepted service run |
 
 [Public receipts and hashes](../evidence/fledge/cleanup-2026-12-28/summary.json)
 retain original/intermediate failures, passing native output and original callback
 bytes. Full scripts/logs remain in local
-`testdata/community-validation-2026-12-28/fledge-cleanup-001`. HTTP south initially
-rejected a follow-up sample missing its timestamp; the corrected, timestamped
-request produced the recorded callbacks. That failed request is not counted as
-accepted input.
+`testdata/community-validation-2026-12-28/fledge-cleanup-001`, with the final rerun
+under `final/`. An initial callback request omitted the HTTP south timestamp and
+was rejected. In the final rerun a callback attempt reached HTTP south before it
+listened; that connection-refused log is retained separately. The accepted
+registered-service run produced the original timestamped callback bytes. Failed
+requests are not counted as accepted input.
 
 Early native diagnostics exposed singleton contamination in the initial regression
 fixture (corrected by child isolation) and a separate repeated-whole-suite stall in
 `Queue`. Neither is counted as a passing stress result. The complete 112-case single
-run and isolated focused 50-repeat run passed. Runtime sources were finalized with
-formatting/access-control comments after compilation; no bit-reproducible binary
-claim is made. The candidate binary SHA-256 is retained separately.
+run and isolated focused 50-repeat run passed on final source.
+
+The first public commit `f77a356` accidentally omitted two member declarations
+during header cleanup, after the earlier working-patch tests. The exact-source
+build check caught it. Final `d0c29ee` restores the private declarations and also
+suppresses stale rule/delivery-category updates. It was rebuilt, passed native
+112/50-repeat tests and reran all 40 stock / 10 capture / 10 rule-update/direct-delete
+cycles plus same-name callback recovery. Five compiled source hashes match the
+final checkout. Its installed binary SHA-256 is
+`4e7942d0306db37bac8134bc4fb12d576b0f10e8e25e6c8af9f3a3eb9f303bc4`.
+The earlier working-patch receipts remain historical in Git `ff4d0cf` and the
+local archive; they are not substituted for this final-source acceptance.
 
 Upstream review/CI and other released version pairs remain pending. Fledge core
 [#1748](https://github.com/fledge-iot/fledge/pull/1748) remains a separate optional

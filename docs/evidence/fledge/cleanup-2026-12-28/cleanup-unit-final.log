@@ -2,18 +2,18 @@
 [----------] Global test environment set-up.
 [----------] 6 tests from NotificationService
 [ RUN      ] NotificationService.CallbackUrl
-[       OK ] NotificationService.CallbackUrl (47 ms)
+[       OK ] NotificationService.CallbackUrl (55 ms)
 [ RUN      ] NotificationService.AddInstance
-[       OK ] NotificationService.AddInstance (37 ms)
+[       OK ] NotificationService.AddInstance (55 ms)
 [ RUN      ] NotificationService.Instances
-[       OK ] NotificationService.Instances (37 ms)
+[       OK ] NotificationService.Instances (44 ms)
 [ RUN      ] NotificationService.GetPlugins
-[       OK ] NotificationService.GetPlugins (39 ms)
+[       OK ] NotificationService.GetPlugins (49 ms)
 [ RUN      ] NotificationService.Queue
-[       OK ] NotificationService.Queue (5061 ms)
+[       OK ] NotificationService.Queue (5067 ms)
 [ RUN      ] NotificationService.RemoveInstance
-[       OK ] NotificationService.RemoveInstance (41 ms)
-[----------] 6 tests from NotificationService (5265 ms total)
+[       OK ] NotificationService.RemoveInstance (43 ms)
+[----------] 6 tests from NotificationService (5316 ms total)
 
 [----------] 6 tests from FilterPipelineTest
 [ RUN      ] FilterPipelineTest.PipelineLifecycle
@@ -34,30 +34,30 @@
 [ RUN      ] AsyncConfigChangeTest.BasicConfigChangeQueuing
 [       OK ] AsyncConfigChangeTest.BasicConfigChangeQueuing (16 ms)
 [ RUN      ] AsyncConfigChangeTest.MultipleRapidConfigChanges
-[       OK ] AsyncConfigChangeTest.MultipleRapidConfigChanges (16 ms)
+[       OK ] AsyncConfigChangeTest.MultipleRapidConfigChanges (11 ms)
 [ RUN      ] AsyncConfigChangeTest.ConfigChildCreateAsync
-[       OK ] AsyncConfigChangeTest.ConfigChildCreateAsync (16 ms)
+[       OK ] AsyncConfigChangeTest.ConfigChildCreateAsync (12 ms)
 [ RUN      ] AsyncConfigChangeTest.ConfigChildDeleteAsync
-[       OK ] AsyncConfigChangeTest.ConfigChildDeleteAsync (15 ms)
+[       OK ] AsyncConfigChangeTest.ConfigChildDeleteAsync (13 ms)
 [ RUN      ] AsyncConfigChangeTest.ThreadSafety
-[       OK ] AsyncConfigChangeTest.ThreadSafety (19 ms)
+[       OK ] AsyncConfigChangeTest.ThreadSafety (17 ms)
 [ RUN      ] AsyncConfigChangeTest.DifferentOperationTypes
-[       OK ] AsyncConfigChangeTest.DifferentOperationTypes (13 ms)
+[       OK ] AsyncConfigChangeTest.DifferentOperationTypes (12 ms)
 [ RUN      ] AsyncConfigChangeTest.ConcurrentDifferentOperations
-[       OK ] AsyncConfigChangeTest.ConcurrentDifferentOperations (16 ms)
+[       OK ] AsyncConfigChangeTest.ConcurrentDifferentOperations (12 ms)
 [ RUN      ] AsyncConfigChangeTest.EdgeCases
-[       OK ] AsyncConfigChangeTest.EdgeCases (13 ms)
-[----------] 8 tests from AsyncConfigChangeTest (128 ms total)
+[       OK ] AsyncConfigChangeTest.EdgeCases (11 ms)
+[----------] 8 tests from AsyncConfigChangeTest (107 ms total)
 
 [----------] 33 tests from DataAvailabilityRuleTest
 [ RUN      ] DataAvailabilityRuleTest.Constructor
-[       OK ] DataAvailabilityRuleTest.Constructor (0 ms)
+[       OK ] DataAvailabilityRuleTest.Constructor (1 ms)
 [ RUN      ] DataAvailabilityRuleTest.GetInfo
 [       OK ] DataAvailabilityRuleTest.GetInfo (0 ms)
 [ RUN      ] DataAvailabilityRuleTest.InitWithEmptyConfig
-[       OK ] DataAvailabilityRuleTest.InitWithEmptyConfig (1 ms)
+[       OK ] DataAvailabilityRuleTest.InitWithEmptyConfig (2 ms)
 [ RUN      ] DataAvailabilityRuleTest.InitWithAuditCode
-[       OK ] DataAvailabilityRuleTest.InitWithAuditCode (0 ms)
+[       OK ] DataAvailabilityRuleTest.InitWithAuditCode (1 ms)
 [ RUN      ] DataAvailabilityRuleTest.InitWithAssetCode
 [       OK ] DataAvailabilityRuleTest.InitWithAssetCode (0 ms)
 [ RUN      ] DataAvailabilityRuleTest.InitWithAlertsEnabled
@@ -81,7 +81,7 @@
 [ RUN      ] DataAvailabilityRuleTest.EvalWithEmptyJSON
 [       OK ] DataAvailabilityRuleTest.EvalWithEmptyJSON (0 ms)
 [ RUN      ] DataAvailabilityRuleTest.EvalWithMatchingAuditCode
-[       OK ] DataAvailabilityRuleTest.EvalWithMatchingAuditCode (0 ms)
+[       OK ] DataAvailabilityRuleTest.EvalWithMatchingAuditCode (1 ms)
 [ RUN      ] DataAvailabilityRuleTest.EvalWithNonMatchingAuditCode
 [       OK ] DataAvailabilityRuleTest.EvalWithNonMatchingAuditCode (0 ms)
 [ RUN      ] DataAvailabilityRuleTest.EvalWithTimestamp
@@ -115,15 +115,15 @@
 [ RUN      ] DataAvailabilityRuleTest.MultipleRapidEvaluations
 [       OK ] DataAvailabilityRuleTest.MultipleRapidEvaluations (0 ms)
 [ RUN      ] DataAvailabilityRuleTest.ThreadSafetyTriggers
-[       OK ] DataAvailabilityRuleTest.ThreadSafetyTriggers (1 ms)
-[----------] 33 tests from DataAvailabilityRuleTest (15 ms total)
+[       OK ] DataAvailabilityRuleTest.ThreadSafetyTriggers (2 ms)
+[----------] 33 tests from DataAvailabilityRuleTest (18 ms total)
 
 [----------] 2 tests from NotificationManager
 [ RUN      ] NotificationManager.DeletedDeliveryCategoryDoesNotEscape
-[       OK ] NotificationManager.DeletedDeliveryCategoryDoesNotEscape (94 ms)
+[       OK ] NotificationManager.DeletedDeliveryCategoryDoesNotEscape (100 ms)
 [ RUN      ] NotificationManager.DeleteWaitsForConfigurationAndRecordsDeletion
-[       OK ] NotificationManager.DeleteWaitsForConfigurationAndRecordsDeletion (86 ms)
-[----------] 2 tests from NotificationManager (180 ms total)
+[       OK ] NotificationManager.DeleteWaitsForConfigurationAndRecordsDeletion (80 ms)
+[----------] 2 tests from NotificationManager (181 ms total)
 
 [----------] 11 tests from DeliveryPluginExpandMacrosTest
 [ RUN      ] DeliveryPluginExpandMacrosTest.BasicStringMacroSubstitution
@@ -243,8 +243,8 @@
 [       OK ] NotificationSubscriptionTest.AlertConstructorTest (0 ms)
 [ RUN      ] NotificationSubscriptionTest.NotificationSubscriptionConstructorTest
 [       OK ] NotificationSubscriptionTest.NotificationSubscriptionConstructorTest (0 ms)
-[----------] 46 tests from NotificationSubscriptionTest (37 ms total)
+[----------] 46 tests from NotificationSubscriptionTest (38 ms total)
 
 [----------] Global test environment tear-down
-[==========] 112 tests from 7 test suites ran. (5635 ms total)
+[==========] 112 tests from 7 test suites ran. (5670 ms total)
 [  PASSED  ] 112 tests.
