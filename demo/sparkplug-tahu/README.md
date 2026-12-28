@@ -19,7 +19,8 @@ python verify_live.py --tahu-core /path/to/tahu/python/core --port 18883
 The encoder uses `PROTOCOL_BUFFERS_PYTHON_IMPLEMENTATION=python` because the pinned
 Tahu Python source contains older generated protobuf descriptors. This setting
 is confined to the encoder subprocess; the installed iaiops decoder is unchanged.
-The script publishes only test NBIRTH/NDATA/NDEATH payloads and never sends NCMD/DCMD.
+The script publishes synthetic node/device birth, data and death payloads and
+never sends NCMD/DCMD.
 
 The pinned broker command/configuration is also provided in
 [`../ekuiper/README.md`](../ekuiper/README.md). This decoder test does not depend on
@@ -30,8 +31,14 @@ the eKuiper process.
 The live runner verifies SHA-256 of all three upstream Python source files against
 `source-lock.json` before importing them, checks PUBACK completion and relies on
 the installed tap's SUBACK readiness rather than a fixed pre-publish sleep.
-Expanded device Int32/Boolean/String/Double, DDATA, DDEATH and parent NDEATH paths
-are implemented. They have **not** been rerun against a real broker in this review.
+The [28 December live run](../../docs/community/2026-12-28-pr295-live.md) passed
+11 checks on an independently installed 0.37.0 wheel and a real isolated broker,
+including device Int32/Boolean/String/Double, DDATA, DDEATH, parent NDEATH, gaps,
+history preserving the original freshness deadline, rebirth and silence.
+Each QoS 1 PUBACK and post-decoder observation is retained with a payload hash;
+the output includes the original upstream-encoded input bytes. A small observer
+wraps the installed tap only to signal completion after real broker delivery.
+This does not inject frames directly or replace the decoder.
 
 The separately recorded upstream-encoded device/history bytes are replayed by:
 

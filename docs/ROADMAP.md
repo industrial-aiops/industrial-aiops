@@ -1,7 +1,8 @@
 # Industrial-AIOps — Roadmap (pending features)
 
 Current #295 overlap and live acceptance gaps: [review](community/PR295-REVIEW.md).
-Independent eKuiper/Tahu demos stay Draft; parent-death/history/readiness core fixes
+Independent eKuiper/Tahu demos passed the scoped installed-wheel live gate;
+refreshed-head CI/review remains pending. Parent-death/history/readiness core fixes
 are already released. Current contribution states: [ledger](COMMUNITY-CONTRIBUTIONS.md).
 
 > Backlog of features to add over time. Grouped by priority. Add to this list as

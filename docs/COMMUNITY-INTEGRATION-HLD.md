@@ -3,7 +3,8 @@
 Owner: wei <zhouwei008@gmail.com>. The original November execution plan is
 historical. Current gaps and completed overlap are in [PR #295 review](community/PR295-REVIEW.md)
 and the [worklist](COMMUNITY-WORKLIST.md). Historical 0.34.0 live receipts remain
-unchanged; setup commands target 0.37.0 without claiming a fresh live pass.
+unchanged. The [28 December installed-wheel live run](community/2026-12-28-pr295-live.md)
+now supplies fresh 0.37.0 software-only evidence; broader external gates remain open.
 
 ## Architecture and ownership
 

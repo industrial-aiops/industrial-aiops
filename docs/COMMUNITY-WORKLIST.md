@@ -6,6 +6,19 @@ create a scheduled automation. Actual participation and PR states are recorded i
 existing Tahu #472 and Margo submissions. Planned directions are not completed registrations. No paid membership,
 registration, outreach or upstream submission is implied by this list.
 
+## PR #295 live progress — 2026-12-28
+
+- [x] Merge current main without restoring old contribution/HLD states.
+- [x] Run independently installed iaiops 0.37.0 with checksum-verified eKuiper 2.4.2 and a digest-pinned loopback broker.
+- [x] Pass 11 Tahu live checks, including gaps/history/original freshness/death/rebirth; retain nine PUBACK and post-decoder frame hashes.
+- [x] Prove eKuiper source consumption using a filtered probe, successful result SUBACK, quality filtering, count three/sum 60, silence and empty API cleanup.
+- [x] Pass 102 related offline regressions and changed Python Ruff/format/Bandit Medium+.
+- [ ] Refresh-head CI/review and reconcile #321; keep Draft pending these checks.
+- [ ] Separate follow-ups: broker restart/reconnect and actual Last Will, broader payloads/EoN, event-time policy, TLS and real equipment.
+
+[Receipt and limits](community/2026-12-28-pr295-live.md). Earlier NOT RUN snapshots
+below are historical; their original receipts are unchanged.
+
 ## Current Margo execution results — 2026-12-27
 
 [Exact pins, original/fixed controls and Linux evidence](community/2026-12-27-margo-rerun.md).

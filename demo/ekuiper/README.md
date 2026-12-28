@@ -51,6 +51,16 @@ The script creates and deletes only stream `iaiops_community` and rule
 `iaiops_community_quality`. Use a dedicated eKuiper instance: those names are
 reserved for the demo. The real tool governance runs with temporary audit state.
 
+## Verified source readiness
+
+The runner checks a matching successful result SUBACK. It then publishes a
+filtered readiness probe at QoS 1, checks PUBACK, and polls rule status until
+the eKuiper source reports an active connection and a consumed record. It sends
+the actual sample set only after that evidence; no fixed source startup sleep.
+The probe's quality is `readiness`, so it contributes no good-quality window.
+The [28 December receipt](../../docs/community/2026-12-28-pr295-live.md) records
+installed 0.37.0, source metrics, PUBACKs, count three/sum 60 and empty API cleanup.
+
 ## Acceptance and remaining work
 
 - Good numeric samples 10, 20 and 30 contribute a total count of three and sum 60.

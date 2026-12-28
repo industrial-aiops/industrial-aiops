@@ -12,6 +12,7 @@ import json
 import os
 import subprocess
 import sys
+import threading
 import time
 from datetime import datetime
 from pathlib import Path
@@ -71,18 +72,51 @@ def main():
         timeout_s=3.0,
     )
     results = []
+    pubacks = []
+    observed = []
+    processed = threading.Condition()
     prefix = "spBv1.0/iaiops-community"
     power = "iaiops-community/node:Power"
     energy = "iaiops-community/node:Energy"
 
-    def publish(kind, key):
-        info = client.publish(f"{prefix}/{kind}/node", base64.b64decode(fixture[key]), qos=1)
+    def publish_frame(topic, key):
+        payload = base64.b64decode(fixture[key])
+        digest = hashlib.sha256(payload).hexdigest()
+        with processed:
+            start = len(observed)
+        info = client.publish(topic, payload, qos=1)
         info.wait_for_publish(timeout=3)
-        assert info.is_published(), "node publish not acknowledged"
+        assert info.is_published(), "QoS 1 publish not acknowledged"
+        with processed:
+            assert processed.wait_for(
+                lambda: any(
+                    row["topic"] == topic and row["sha256"] == digest for row in observed[start:]
+                ),
+                timeout=3,
+            ), "installed tap did not process the broker-delivered frame"
+        pubacks.append({"mid": info.mid, "topic": topic, "sha256": digest})
+
+    def publish(kind, key):
+        publish_frame(f"{prefix}/{kind}/node", key)
 
     try:
         with mqtt_tap_session(target) as reader:
             tap = reader.iaiops_uns_tap
+            original_on_message = tap.on_message
+
+            def observe_message(topic, payload):
+                original_on_message(topic, payload)
+                with processed:
+                    observed.append({"topic": topic, "sha256": hashlib.sha256(payload).hexdigest()})
+                    processed.notify_all()
+
+            # Observe completion after the installed decoder consumes real broker bytes.
+            tap.on_message = observe_message
+            eventually(
+                lambda: tap.read("iaiops-community/node:Unpublished"),
+                error="Nothing has been published",
+            )
+            results.append("never-published point is a gap")
             publish("NBIRTH", "birth")
             value, timestamp = eventually(lambda: tap.read(power), 42.0)
             results.append("Tahu NBIRTH named metric")
@@ -96,11 +130,7 @@ def main():
 
             # Device frames use their own topic suffix and alias namespace.
             def device_publish(kind, key):
-                info = client.publish(
-                    f"{prefix}/{kind}/node/device", base64.b64decode(fixture[key]), qos=1
-                )
-                info.wait_for_publish(timeout=3)
-                assert info.is_published(), "device publish not acknowledged"
+                publish_frame(f"{prefix}/{kind}/node/device", key)
 
             device_publish("DBIRTH", "device_birth")
             for metric, expected in [
@@ -117,6 +147,22 @@ def main():
             device_publish("DDATA", "device_data")
             eventually(lambda: tap.read("iaiops-community/node/device:Power"), 13.5)
             results.append("device alias-only DDATA")
+            device_ref = "iaiops-community/node/device:Power"
+            before_history = tap.read(device_ref)
+            received_before = time.monotonic()
+            time.sleep(2.2)
+            device_publish("DDATA", "device_history")
+            assert tap.read(device_ref) == before_history, (
+                "history replaced the live value/timestamp"
+            )
+            time.sleep(max(0, received_before + 3.1 - time.monotonic()))
+            try:
+                tap.read(device_ref)
+            except OTNoReadingError as exc:
+                assert "stale_after_s" in str(exc)
+            else:
+                raise AssertionError("historical data renewed live freshness")
+            results.append("broker-delivered history preserves live value and original expiry")
             device_publish("DDEATH", "device_death")
             eventually(lambda: tap.read("iaiops-community/node/device:Power"), error="DEAD")
             results.append("DDEATH refuses device cache")
@@ -141,6 +187,9 @@ def main():
             {
                 "status": "PASS",
                 "checks": results,
+                "input_fixture": fixture,
+                "qos1_pubacks": pubacks,
+                "tap_received_frames": observed,
                 "tahu_commit": "5736e404889d4b95910613040a99ba79589ffb13",
             },
             indent=2,

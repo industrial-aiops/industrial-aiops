@@ -49,13 +49,21 @@ def main():
         stream, rule = "iaiops_community", "iaiops_community_quality"
         rows = []
         ready = threading.Event()
+        subscription = {}
         client = mqtt.Client(mqtt.CallbackAPIVersion.VERSION2)
 
         def on_connect(client, userdata, flags, reason_code, properties):
-            client.subscribe("community/result", qos=1)
+            result, mid = client.subscribe("community/result", qos=1)
+            if result == mqtt.MQTT_ERR_SUCCESS:
+                subscription["mid"] = mid
 
         def on_subscribe(client, userdata, mid, reason_codes, properties):
-            ready.set()
+            if (
+                mid == subscription.get("mid")
+                and reason_codes
+                and not any(code.is_failure for code in reason_codes)
+            ):
+                ready.set()
 
         def on_message(client, userdata, message):
             payload = json.loads(message.payload)
@@ -102,7 +110,36 @@ def main():
                     ],
                 },
             )
-            time.sleep(1)  # Allow the source's independent broker subscription to start.
+            # Prove independent source readiness with a filtered synthetic probe.
+            # A running REST status alone does not establish MQTT subscription readiness.
+            probes = []
+            deadline = time.monotonic() + 5
+            while time.monotonic() < deadline:
+                info = client.publish(
+                    "community/iaiops/readiness",
+                    json.dumps(
+                        {
+                            "metric": "readiness",
+                            "value": -1,
+                            "timestamp": datetime.now(UTC).isoformat(),
+                            "tags": {"quality": "readiness"},
+                        }
+                    ),
+                    qos=1,
+                )
+                info.wait_for_publish(timeout=3)
+                assert info.is_published(), "readiness probe PUBACK missing"
+                probes.append(info.mid)
+                status = json.loads(api("GET", f"/rules/{rule}/status"))
+                if (
+                    status.get("status") == "running"
+                    and status.get("source_iaiops_community_0_connection_status") == 1
+                    and status.get("source_iaiops_community_0_records_in_total", 0) > 0
+                ):
+                    break
+                time.sleep(0.1)
+            else:
+                raise AssertionError("eKuiper source did not consume its readiness probe")
             now = datetime.now(UTC).isoformat()
             points = [
                 {"ref": "meter.power", "value": value, "timestamp": now, "quality": quality}
@@ -141,8 +178,13 @@ def main():
                     {
                         "status": "PASS",
                         "published": published,
+                        "result_suback_mid": subscription["mid"],
+                        "readiness_probe_puback_mids": probes,
+                        "source_ready_status": status,
                         "windows": rows,
                         "checks": [
+                            "matching successful result SUBACK",
+                            "source consumed filtered QoS1 readiness probe",
                             "governed MQTT egress",
                             "bad quality excluded",
                             "missing numeric value skipped",

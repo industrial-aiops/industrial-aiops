@@ -23,18 +23,25 @@ main into the same feature branch without changing main or other worktrees.
 - Live harness checks upstream source hashes, bounds encoder runtime, removes the
   obsolete tap subscription sleep, and checks publish acknowledgement completion.
 
-## Remaining validation / release gates
+## Current live validation — 2026-12-28
 
-- Expanded live runner and unchanged eKuiper smoke on installed 0.37.0: **NOT RUN**.
-  Docker daemon is unavailable in this session; old live receipts cannot establish
-  this expanded runner's success. Use dedicated loopback lab only.
-- Broker restart/reconnect and real Last Will delivery; wider scalar/DataSet/Bytes/
-  Template boundary coverage; commercial EoN/broker comparison remain open.
-- eKuiper source subscription readiness and reconnect, explicit late/out-of-order
-  event-time/watermark policy, TLS/auth and physical meter acceptance remain open.
-  Existing windows are processing-time windows. A source ISO timestamp is not
-  proof of event-time handling; silence produces no fabricated zero.
-- Keep #295 Draft. No release, upstream submission or Sparkplug Compatible claim.
+Merged current main `53c2061`, resolving the older contribution/worklist/HLD/
+verification snapshots in favor of current main. No later main feature is removed.
+[Expanded live receipts](2026-12-28-pr295-live.md) close the scoped installed-wheel
+runner gates: 11 Tahu checks with nine broker-delivered/PUBACK-acknowledged frames,
+plus the eKuiper quality/window pipeline. The latter now proves source consumption
+with a filtered probe and matching successful result SUBACK, replacing fixed sleep.
+102 related offline regressions and changed Python Ruff/format/Bandit Medium+ pass.
+Keep Draft until refreshed-head CI/review and the #321 ledger reconciliation finish.
+
+## Follow-up validation, separate from this synthetic demo
+
+- Broker restart/reconnect and actual Last Will delivery, broader scalar/DataSet/
+  Bytes/Template boundaries, independent commercial EoN and broker comparisons.
+- Explicit late/out-of-order event-time/watermark policy, TLS/auth and real meters.
+  Current windows are processing-time windows. A carried source ISO timestamp is
+  not event-time handling; silence produces no fabricated zero.
+- No TCK, compatibility certification, physical-device or customer acceptance claim.
 
 Current contribution states are generated from read-only GitHub API into the
 [ledger](../COMMUNITY-CONTRIBUTIONS.md), with next actions in the registry/worklist.
