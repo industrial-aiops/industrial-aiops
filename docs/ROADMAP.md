@@ -14,8 +14,11 @@ are already released. Current contribution states: [ledger](COMMUNITY-CONTRIBUTI
 [27 December Margo current-target results](community/2026-12-27-margo-rerun.md)
 and [Fledge actual-service synthetic results](community/2026-12-27-fledge-live.md)
 close scoped local/fork-CI and single/window callback gates. Keep actual WFM/device,
-Fledge config-delete/version controls and customer validation in the owning
+Fledge released-version controls and customer validation in the owning
 [community worklist](COMMUNITY-WORKLIST.md). No new product protocol or release.
+
+The [Fledge cleanup follow-up](community/2026-12-28-fledge-cleanup.md) closes the
+scoped current-develop synthetic cleanup gate; upstream #111 review remains open.
 
 ## CI efficiency and maintenance
 

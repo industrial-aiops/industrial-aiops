@@ -8,6 +8,13 @@ tap-processed frames. Checksum-verified eKuiper 2.4.2 passes readiness-probe,
 quality/window count three/sum 60, silence and API cleanup checks. 102 related
 local regressions plus changed Python Ruff/format/Bandit pass. CI/review remain
 separate. No reconnect/actual Last Will, event-time, TLS, TCK or physical claim.
+## Fledge cleanup regression — 2026-12-28
+
+[cleanup fix and receipts](community/2026-12-28-fledge-cleanup.md): original stock-plugin service abort reproduced; two original manager-method regressions fail, candidate 112 native cases and 50 focused repeats pass.
+Actual service passes 40 official-plugin and 10 capture-plugin cleanup cycles, plus ten rule-update/direct-delete cycles and
+a recreated-name trigger/clear callback pair with unchanged worker PID. Upstream
+notification-service #111 is submitted, not merged. Repeated whole-suite diagnostic,
+physical equipment and release compatibility matrix are not passing claims.
 
 ## Community current-target and actual-service checks — 2026-12-27
 

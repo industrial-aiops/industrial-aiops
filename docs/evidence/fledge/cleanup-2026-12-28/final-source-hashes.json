@@ -1,0 +1,7 @@
+{
+  "C/services/notification/include/notification_manager.h": "dfdfd87efb7e35652e52fa66beab6afd3866b6831881038204b4e0234e126535",
+  "C/services/notification/notification_manager.cpp": "b8beb5dc1349b1f7b0d55fed3a11a8904b270c0adc30e230e62ecd0f00bfc048",
+  "C/services/notification/notification_service.cpp": "a8f1ef0cae7314ecfc06234881036ba505c454933e4962d4e4dc2aa168b84867",
+  "tests/unit/C/services/notification/main.cpp": "f6c5d85e0626fbddeda01c2e2b776f671b47cfb766eec57d2b6488d8d128e5bf",
+  "tests/unit/C/services/notification/test_deleted_delivery_config.cpp": "69f29feb28a664f71f0388668eccbd9b74e63f16e864aac5cb7a36d6d0fd748e"
+}
