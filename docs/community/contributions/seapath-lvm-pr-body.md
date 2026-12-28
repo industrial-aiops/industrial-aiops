@@ -1,3 +1,5 @@
+> Retired 2026-12-28: current upstream already covers this draft. Do not submit. See ../2026-12-28-four-directions.md for unit/service evidence. Historical proposed body follows.
+
 # Upstream draft — not submitted; tests not run
 
 Add focused failure-path tests for the LVM textfile collector: after a successful

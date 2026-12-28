@@ -13,6 +13,8 @@ never wait synchronously for a network-thread ACK. Denied, empty, mismatched and
 failed subscriptions remain gaps. Initial immediately delivered retained messages
 are preserved, while a failed initial subscription never exposes the new tap.
 
+Final full CI [52319586733](https://github.com/industrial-aiops/industrial-aiops/actions/runs/52319586733) passed; source [#323](https://github.com/industrial-aiops/industrial-aiops/pull/323) merged main `3120ca5`. PyPI remains unchanged.
+
 ## Independent install controls
 
 Both runs use real Paho 2.2.0 clients, pinned upstream Tahu-encoded payloads and

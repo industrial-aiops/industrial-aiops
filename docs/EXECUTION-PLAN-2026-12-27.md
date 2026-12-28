@@ -1,5 +1,21 @@
 # Execution plan: 28 December 2026 – 10 January 2027
 
+## Four-direction execution update — 28 December
+
+User authorized independent tasks to run concurrently in isolated worktrees.
+Dependency #313–#316 are merged; hold #317 for actual EtherCAT acceptance.
+Sparkplug #323 has 121 local passes and 11 candidate-wheel lifecycle passes;
+full CI 52319586733 passes and main integration is `3120ca5`. Queue 50 passes; Fledge jobserver #1758 is submitted.
+OPC #329 is submitted after private actual HTTP/storage original/fixed controls.
+SEAPATH 835 unit cases and six real timer/exporter synthetic cases pass; retire the
+old duplicate draft. Galaxy/Molecule/target and real-customer gates remain open.
+Scheduled CI 52269929517 and the first dependency cycle are observed successes.
+[Four-direction results](community/2026-12-28-four-directions.md) supersedes the older starting-position snapshots below.
+Next queue: own runtime-evidence PR review → upstream review follow-ups → authorized
+EtherCAT and field/released-version validation. Do not create a parallel product
+fork or schedule a customer test without access.
+
+
 Prepared 2026-12-27, Asia/Shanghai. This is a working allocation and dependency
 plan, not a promise of completed tests, merged PRs, customer access or upstream
 acceptance. Snapshot sources are the live GitHub PR/issue APIs and the current

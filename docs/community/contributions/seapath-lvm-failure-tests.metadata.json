@@ -1,6 +1,7 @@
 {
   "upstream": "https://github.com/seapath/ansible",
   "commit": "b7bc4567647105e99354eab5543ff43fb3cf30fa",
-  "status": "new failure-path test draft; no runtime fix; not applied/run/submitted",
-  "run_on_weekend": "python3 -m unittest discover -s roles/deploy_prometheus_exporters/tests -p test_lvm_textfile.py"
+  "status": "retired: equivalent failure/atomic-write tests already upstream at d66f410; do not submit duplicate",
+  "checked_commit": "d66f4108a2deced18a4ed482bac5c900206134b9",
+  "verification": "835 tests / coverage99.84%; six actual synthetic timer/exporter cases pass; Galaxy503 prevents full prepare/deployment"
 }

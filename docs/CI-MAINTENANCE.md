@@ -2,7 +2,7 @@
 
 This repository keeps one CI workflow and conservative routing. Source configuration merged through #312 as `2f04a0d`. Scheduled/full runs and
 dependency updates are now configured on the default branch; the first actual
-nightly and bot cycle still require observation. No runtime package, device
+nightly and bot cycle have been observed: [execution receipt](community/2026-12-28-four-directions.md). No runtime package, device
 policy, MCP registration or published version is changed.
 
 ## Scope policy
@@ -140,10 +140,10 @@ save a few seconds; first measure their maintenance cost.
 - [x] Observe real GitHub prose success and intentional failure, retain receipts, and close the temporary probe without merging.
 - [x] Review and integrate source configuration through #312 (`2f04a0d`); combined review with #310 passed 238 cases and demo replay.
 - [ ] Collect at least ten prose/full runs; compare wall time, runner minutes, skips and failures.
-- [ ] Close the native TDengine loader coverage gap; [pinned CI preparation](TDENGINE-NATIVE-CI.md) is in progress, actual native acceptance remains separate.
+- [x] Close the scoped native TDengine CI loader gap through #318; 25 integration cases pass with zero skips. Field/version acceptance remains separate: [record](TDENGINE-NATIVE-CI.md).
 - [ ] Inspect the slowest cases for avoidable sleeps, polling or redundant setup before changing selection.
 - [ ] Propose module-specific selection only with an explicit impact map and unknown-change fallback.
-- [ ] Observe the first scheduled full run and dependency-update cycle; configuration is not an observed run.
+- [x] Observe schedule-event full run 52269929517 and Dependabot #313–#317; see [receipt](community/2026-12-28-four-directions.md).
 - [ ] Consider requiring the aggregate `CI result` check in a separate branch-protection review; current names remain intact.
 
 Sources: [required/skipped checks](https://docs.github.com/en/pull-requests/how-tos/merge-and-close-pull-requests/troubleshooting-required-status-checks),

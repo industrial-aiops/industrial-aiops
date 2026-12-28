@@ -1,5 +1,17 @@
 # 社区贡献与 PR 跟踪台账
 
+## 四方向执行与外部提交 — 2026-12-28
+
+四项低耦合依赖 #313–#316 已合并；#317 pysoem 留待真实 EtherCAT 验证。
+自身 [#323](https://github.com/industrial-aiops/industrial-aiops/pull/323) 修复 MQTT 重连订阅及缓存失效，
+121 项相关回归和11项实际生命周期检查通过；完整CI 52319586733通过，已合入main 3120ca5，尚未发布。
+新增上游 [OPC #329](https://github.com/OPCFoundation/UA-CloudLibrary/pull/329)：真实授权multipart及私有PostgreSQL，原版99通过/1失败，修复100通过。
+新增上游 [Fledge #1758](https://github.com/fledge-iot/fledge/pull/1758)：递归make安装jobserver，DCO SUCCESS；原生为串行降级，模拟环境为安装失败。
+两者均等待维护者审核；不等同于已合并。SEAPATH旧草稿已被上游测试覆盖，不重复外投；
+本次835项单测/99.84%覆盖及6项真实timer/exporter合成检查通过。
+[Four-direction results](community/2026-12-28-four-directions.md)。只定向刷新相关结构化记录，不改变其他记录的历史核对日期。
+
+
 全量 API 快照核对：2026-11-22 09:49:16（Asia/Shanghai）；后续定向更新按下方日期记录。
 
 只读 GitHub API 快照；不是实时状态，也不是账号全部活动清单。
@@ -147,8 +159,8 @@ macOS/arm64、Go 1.26.4：76 个 tests/subtests 通过，race 重复 5 次和 go
 
 | 项目 | 内容 | 状态 | 下一步 |
 |---|---|---|---|
-| OPC Foundation / UA Cloud Library | #326 大值上传候选，未自建服务复现 | research_only | 在本地服务复现，不向公共实例上传实验 |
-| SEAPATH | 只读监控工作负载候选，无部署实测或提交 | research_only | 有实验环境后再限定小场景 |
+| OPC Foundation / UA Cloud Library | multipart真实服务复现及修复[#329](https://github.com/OPCFoundation/UA-CloudLibrary/pull/329) | submitted | 原版99/1，修复100/0；等待审核，未合并 |
+| SEAPATH | 旧失败路径草稿已被上游覆盖；835单测及6项timer/exporter合成检查通过 | retired_duplicate | 无重复PR；Galaxy/Molecule、真机及客户验收单列 |
 
 ## 每次日常维护的跟踪顺序
 

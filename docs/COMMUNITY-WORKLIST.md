@@ -1,5 +1,24 @@
 # Community worklist
 
+## Four-direction execution — 2026-12-28
+
+- [x] Review and merge dependency #313–#316 after exact-head CI, combined regressions and nonpublishing cache/Buildx smoke.
+- [ ] Keep #317 open for authorized EtherCAT acceptance; both-version Darwin/Linux native import/API checks passed, no wire/device test.
+- [x] Reproduce Sparkplug broker-restart cache/subscription failure; own #323 candidate passes 11 actual lifecycle checks and 121 regressions.
+- [x] Complete own #323 final source review/full CI 52319586733; merge main 3120ca5. Retain TLS, broader EoN/TCK, event-time and real-device gates.
+- [x] Bound original Queue repeats: 50 pass in 253.798 seconds; no demonstrated Queue source defect or speculative fix.
+- [x] Reproduce Fledge indirect recursive-make loss: native serial fallback and emulated full-build failure; submit #1758, DCO SUCCESS.
+- [ ] Track Fledge #1758, existing notification-service #111 and core documentation #1748 separately.
+- [x] Reproduce actual OPC multipart failure against private PostgreSQL; identical final test gives original 99/1 vs candidate 100/0; submit #329.
+- [ ] Track OPC #329 maintainer review; current external check list is empty, not a CI pass.
+- [x] Verify current SEAPATH 835 tests / 99.84% coverage and six actual timer/exporter synthetic cases; retire already-covered old draft.
+- [ ] Keep Galaxy/Molecule/target deployment and real LVM/equipment/customer validation NOT RUN.
+- [x] Observe first actual scheduled full CI 52269929517 and first dependency-update cycle.
+
+[Four-direction results](community/2026-12-28-four-directions.md) includes exact pins, receipts, failed controls and limits. These are
+source/synthetic results, not a new package release or hardware certification.
+
+
 Added 2026-11-16. Maintain this list during normal project work; it does not
 create a scheduled automation. Actual participation and PR states are recorded in
 [COMMUNITY-CONTRIBUTIONS.md](COMMUNITY-CONTRIBUTIONS.md), including the account's
@@ -16,7 +35,7 @@ registration, outreach or upstream submission is implied by this list.
 - [x] Reconcile final #321 ledger/evidence into this head and add upstream #111 to the structured contribution registry.
 - [x] Review exact final heads and pass current CI; merge #321 (`a38ac01`), then mark #295 ready and merge (`d8192a3`).
 - [x] Reproduce broker-restart subscription/cache failure and verify actual Last Will; unpublished candidate passes 11 live checks and 121 relevant tests: [lifecycle receipt](community/2026-12-28-sparkplug-lifecycle.md).
-- [ ] Review/integrate the lifecycle source PR; retain broader payloads/EoN, event-time policy, TLS and real equipment as separate gates.
+- [x] Review and integrate lifecycle #323 after full CI52319586733; main `3120ca5`. Broader EoN/event-time/TLS/equipment gates remain open.
 
 [Receipt and limits](community/2026-12-28-pr295-live.md). Earlier NOT RUN snapshots
 below are historical; their original receipts are unchanged.
@@ -34,8 +53,8 @@ below are historical; their original receipts are unchanged.
 - [x] Complete Fledge actual loaded-plugin/service single/window positive cases on pinned source and synthetic loopback data: [four + four matched callbacks](community/2026-12-27-fledge-live.md).
 - [x] Localize and fix Fledge disable/delete SIGABRT on pinned current-develop core/service with the official asset plugin; native 112 cases, focused 50 repeats, stock 40/capture 10 cleanup cycles, ten rule-update/direct-delete cycles and same-name callback recovery pass: [cleanup fix and receipts](community/2026-12-28-fledge-cleanup.md).
 - [ ] Track [notification-service #111](https://github.com/fledge-iot/fledge-service-notification/pull/111): DCO SUCCESS, REVIEW_REQUIRED, no new comments/reviews/inline requests as checked 28 December; released version matrix remains unverified. Keep #1748 separate.
-- [ ] Reproduce the repeated native `Queue` harness stall against original source before attributing it to a product defect.
-- [ ] Reproduce parallel install jobserver failure independently; do not submit a speculative build fix.
+- [x] Repeat unchanged original Queue source 50 with adequate budget; all pass in 253.798 seconds. No Queue product failure demonstrated.
+- [x] Complete matching-target emulated install and native reduced control; submit evidence-backed Fledge #1758.
 - [ ] Extend arrival/source-time interpretation only with declared ordering assumptions; the default two-worker failure remains retained.
 
 This closes local source/API and contributor-fork CI gates only. It supersedes the
