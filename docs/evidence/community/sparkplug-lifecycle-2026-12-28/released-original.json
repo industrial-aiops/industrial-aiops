@@ -1,0 +1,108 @@
+{
+  "status": "FAIL",
+  "iaiops": "0.37.0",
+  "broker_image": "eclipse-mosquitto@sha256:75d6662dee52c947dc9dd9c29f1d8d7ffef78ddaf38001caa09755681e8bbc98",
+  "input_fixture": {
+    "birth": "CMae/uirNBISCgViZFNlcRjGnv7oqzQgBFgAEhsKBVBvd2VyEAoYxZ7+6Ks0IAppAAAAAAAARUAYAA==",
+    "data": "CMae/uirNBIUEAoYxZ7+6Ks0IAppAAAAAACARUAYAQ==",
+    "death": "EhIKBWJkU2VxGMae/uirNCAEWAA=",
+    "rebirth": "CMae/uirNBISCgViZFNlcRjGnv7oqzQgBFgBEhwKBkVuZXJneRAKGMWe/uirNCAKaQAAAAAAAEZAGAA=",
+    "timestamp_ms": 1798469291845,
+    "device_birth": "CMae/uirNBIYCgVDb3VudBABGMWe/uirNCADUPn///8PEhYKB1J1bm5pbmcQAhjFnv7oqzQgC3ABEhoKBUxhYmVsEAMYxZ7+6Ks0IAx6BnB1bXAtYRIbCgVQb3dlchAEGMWe/uirNCAKaQAAAAAAAClAGAE=",
+    "device_data": "CMae/uirNBIUEAQYxZ7+6Ks0IAppAAAAAAAAK0AYAg==",
+    "device_history": "CMae/uirNBIWEAQYtdD96Ks0IAooAWkAAAAAAADwPxgD",
+    "device_death": "CMae/uirNBgE"
+  },
+  "checks": [
+    {
+      "check": "actual ungraceful publisher death delivers broker Last Will",
+      "passed": true
+    },
+    {
+      "check": "Last Will refuses node cache before the 20-second freshness limit",
+      "passed": true
+    },
+    {
+      "check": "parent Last Will refuses device cache",
+      "passed": true
+    },
+    {
+      "check": "fresh node/device births recover after Last Will",
+      "passed": true
+    },
+    {
+      "check": "reader observes broker disconnect",
+      "passed": true
+    },
+    {
+      "check": "disconnect invalidates the still-fresh cache",
+      "passed": false
+    },
+    {
+      "check": "reader reconnects at transport level",
+      "passed": true
+    },
+    {
+      "check": "reconnect restores a successful subscription",
+      "passed": false
+    },
+    {
+      "check": "old alias-only data cannot revive the pre-disconnect schema",
+      "passed": false
+    },
+    {
+      "check": "fresh rebirth after reconnect delivers the new schema",
+      "passed": false
+    },
+    {
+      "check": "rebirth removes the previous metric",
+      "passed": false
+    }
+  ],
+  "frames": [
+    {
+      "topic": "spBv1.0/iaiops-lifecycle/NBIRTH/node",
+      "sha256": "f42375f6c2acb114d25d7ac9ffd04f74d1ae6735e8c4b04d5ee6e4921e875c9b"
+    },
+    {
+      "topic": "spBv1.0/iaiops-lifecycle/DBIRTH/node/device",
+      "sha256": "ad6b0b6a7b6e0097bc4605bdb51350f33e8d5e1e5c064715893e1022be9c6ce8"
+    },
+    {
+      "topic": "spBv1.0/iaiops-lifecycle/NDEATH/node",
+      "sha256": "70a3b0925a5d0c7241298bb6a28be06698b466855deae05009e10b129127a986"
+    },
+    {
+      "topic": "spBv1.0/iaiops-lifecycle/NBIRTH/node",
+      "sha256": "f42375f6c2acb114d25d7ac9ffd04f74d1ae6735e8c4b04d5ee6e4921e875c9b"
+    },
+    {
+      "topic": "spBv1.0/iaiops-lifecycle/DBIRTH/node/device",
+      "sha256": "ad6b0b6a7b6e0097bc4605bdb51350f33e8d5e1e5c064715893e1022be9c6ce8"
+    }
+  ],
+  "disconnect_reads": [
+    {
+      "kind": "value",
+      "value": 42.0,
+      "timestamp": "2026-12-28T14:48:11.845000+00:00"
+    },
+    {
+      "kind": "value",
+      "value": 42.0,
+      "timestamp": "2026-12-28T14:48:11.845000+00:00"
+    }
+  ],
+  "reconnect_subacks": [],
+  "install": {
+    "module_path": "/tmp/iaiops-pr295-live-20261228/venv/lib/python3.13/site-packages/iaiops/__init__.py",
+    "direct_url": null,
+    "paho_mqtt": "2.2.0",
+    "sources": {
+      "tap": "fce14e2a0aa3463aff5b1e14fef1098037c650384767184cd66a50e30a2bdd02",
+      "transport": "d46ee36f6dd11b0cb24a4362182ce381497ea6e83d7f6bb405f3daef1b94b5c7",
+      "connection": "1b59ca2f5044652b7f6b076a7b7c1764cd9be45382a295aacd5e55408e78eff2"
+    }
+  },
+  "cleanup": true
+}

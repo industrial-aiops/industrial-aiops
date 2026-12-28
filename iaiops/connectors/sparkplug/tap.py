@@ -100,7 +100,8 @@ class UnsTap:
 
     def __init__(self, client: Any, target: Any) -> None:
         self._client = client
-        self._lock = threading.Lock()
+        self._lock = threading.RLock()
+        self._subscription_error: str | None = None
         self._points: dict[str, _Reading] = {}
         #: Sparkplug node id → why it is not alive (empty string = alive).
         self._dead: dict[str, str] = {}
@@ -128,9 +129,26 @@ class UnsTap:
     def on_message(self, topic: str, payload: bytes) -> None:
         """Record one publish. Never raises — a bad payload is one lost point."""
         try:
-            self._record(topic, payload)
+            # Invalidation must not race a message that repopulates the old
+            # alias/value cache. Nested record helpers use the same RLock.
+            with self._lock:
+                if self._subscription_error is None:
+                    self._record(topic, payload)
         except Exception:  # noqa: BLE001 — one odd publisher must not end a run
             return
+
+    def suspend_subscription(self, reason: str) -> None:
+        """A lost subscription is a collection gap, not a device-health signal."""
+        with self._lock:
+            self._subscription_error = reason
+            self._points.clear()
+            self._aliases.clear()
+            self._dead.clear()
+
+    def resume_subscription(self) -> None:
+        """Allow new observations after SUBACK; never restore a previous cache."""
+        with self._lock:
+            self._subscription_error = None
 
     def _record(self, topic: str, payload: bytes) -> None:
         from iaiops.connectors.sparkplug import ops
@@ -241,7 +259,15 @@ class UnsTap:
             dead = self._dead.get(node, "") or self._dead.get(parent, "")
             point = self._points.get(wanted)
             known = len(self._points)
+            subscription_error = self._subscription_error
 
+        if subscription_error:
+            raise OTNoReadingError(
+                f"MQTT subscription unavailable: {subscription_error}. "
+                "Fresh observations are required after subscription recovery.",
+                endpoint=self.endpoint,
+                protocol="mqtt",
+            )
         if dead:
             raise OTNoReadingError(
                 f"{wanted!r} belongs to Sparkplug node {node!r}, which is DEAD: "

@@ -1,0 +1,124 @@
+{
+  "status": "PASS",
+  "iaiops": "0.37.0",
+  "broker_image": "eclipse-mosquitto@sha256:75d6662dee52c947dc9dd9c29f1d8d7ffef78ddaf38001caa09755681e8bbc98",
+  "input_fixture": {
+    "birth": "CN/Lh+mrNBISCgViZFNlcRjfy4fpqzQgBFgAEhsKBVBvd2VyEAoY38uH6as0IAppAAAAAAAARUAYAA==",
+    "data": "CN/Lh+mrNBIUEAoY38uH6as0IAppAAAAAACARUAYAQ==",
+    "death": "EhIKBWJkU2VxGN/Lh+mrNCAEWAA=",
+    "rebirth": "CN/Lh+mrNBISCgViZFNlcRjfy4fpqzQgBFgBEhwKBkVuZXJneRAKGN/Lh+mrNCAKaQAAAAAAAEZAGAA=",
+    "timestamp_ms": 1798469445087,
+    "device_birth": "CN/Lh+mrNBIYCgVDb3VudBABGN/Lh+mrNCADUPn///8PEhYKB1J1bm5pbmcQAhjfy4fpqzQgC3ABEhoKBUxhYmVsEAMY38uH6as0IAx6BnB1bXAtYRIbCgVQb3dlchAEGN/Lh+mrNCAKaQAAAAAAAClAGAE=",
+    "device_data": "CN/Lh+mrNBIUEAQY38uH6as0IAppAAAAAAAAK0AYAg==",
+    "device_history": "CN/Lh+mrNBIWEAQYz/2G6as0IAooAWkAAAAAAADwPxgD",
+    "device_death": "CN/Lh+mrNBgE"
+  },
+  "checks": [
+    {
+      "check": "actual ungraceful publisher death delivers broker Last Will",
+      "passed": true
+    },
+    {
+      "check": "Last Will refuses node cache before the 20-second freshness limit",
+      "passed": true
+    },
+    {
+      "check": "parent Last Will refuses device cache",
+      "passed": true
+    },
+    {
+      "check": "fresh node/device births recover after Last Will",
+      "passed": true
+    },
+    {
+      "check": "reader observes broker disconnect",
+      "passed": true
+    },
+    {
+      "check": "disconnect invalidates the still-fresh cache",
+      "passed": true
+    },
+    {
+      "check": "reader reconnects at transport level",
+      "passed": true
+    },
+    {
+      "check": "reconnect restores a successful subscription",
+      "passed": true
+    },
+    {
+      "check": "old alias-only data cannot revive the pre-disconnect schema",
+      "passed": true
+    },
+    {
+      "check": "fresh rebirth after reconnect delivers the new schema",
+      "passed": true
+    },
+    {
+      "check": "rebirth removes the previous metric",
+      "passed": true
+    }
+  ],
+  "frames": [
+    {
+      "topic": "spBv1.0/iaiops-lifecycle/NBIRTH/node",
+      "sha256": "16b69ef4b4dbb2bd29c69190728da02395f6389242fc1c0a7902fb17e249bc13"
+    },
+    {
+      "topic": "spBv1.0/iaiops-lifecycle/DBIRTH/node/device",
+      "sha256": "09b771c219e151b8c17db0c8c12da7d3d110f13176cccab4526ca702924ef0e7"
+    },
+    {
+      "topic": "spBv1.0/iaiops-lifecycle/NDEATH/node",
+      "sha256": "5d66068e92dd9538c316450f05e8504aea9623a014275e60c78b7533ecec8e8c"
+    },
+    {
+      "topic": "spBv1.0/iaiops-lifecycle/NBIRTH/node",
+      "sha256": "16b69ef4b4dbb2bd29c69190728da02395f6389242fc1c0a7902fb17e249bc13"
+    },
+    {
+      "topic": "spBv1.0/iaiops-lifecycle/DBIRTH/node/device",
+      "sha256": "09b771c219e151b8c17db0c8c12da7d3d110f13176cccab4526ca702924ef0e7"
+    },
+    {
+      "topic": "spBv1.0/iaiops-lifecycle/NDATA/node",
+      "sha256": "ec6dc73c82eba59c12f7779a2e816f6c1f8131676341ce833a38f99d510f8fc6"
+    },
+    {
+      "topic": "spBv1.0/iaiops-lifecycle/NBIRTH/node",
+      "sha256": "e9cdde574af91f101b590b2df67b8f275fec5d2a42e4bab65e7bfcdeb1634ac1"
+    }
+  ],
+  "disconnect_reads": [
+    {
+      "kind": "gap",
+      "reason": "MQTT subscription unavailable: broker disconnected. Fresh observations are required after subscription recovery."
+    },
+    {
+      "kind": "gap",
+      "reason": "MQTT subscription unavailable: broker disconnected. Fresh observations are required after subscription recovery."
+    }
+  ],
+  "reconnect_subacks": [
+    {
+      "mid": 2,
+      "codes": [
+        0
+      ]
+    }
+  ],
+  "install": {
+    "module_path": "/tmp/iaiops-sparkplug-candidate-venv/lib/python3.13/site-packages/iaiops/__init__.py",
+    "direct_url": {
+      "url": "file:///tmp/iaiops-sparkplug-candidate-dist/iaiops-0.37.0-py3-none-any.whl",
+      "archive_info": {}
+    },
+    "paho_mqtt": "2.2.0",
+    "sources": {
+      "tap": "35f1a7400854ac60ad32438d4061ce437a3175263eba1d41ded678471d34779f",
+      "transport": "e3c84aae4433453af0d92cb675cf6194ee64860e9f963e959b4ef0ab478f34af",
+      "connection": "fb8efdee613b597ec7430830ebfa0cf9bd57b7d577f0de5b8eb21ee49e6c576c"
+    }
+  },
+  "cleanup": true
+}

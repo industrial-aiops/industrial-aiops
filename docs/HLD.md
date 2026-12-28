@@ -1506,3 +1506,10 @@ pinned. OCI layouts are prepared without publication/signing. WFM/Target MIAF,
 placement and actual multi-vendor acceptance are external gates; local Docker
 and a scripted reviewer establish neither physical semantics nor certification.
 [Assessment, boundaries and evidence](MARGO-PR4-EVALUATION.md).
+
+### MQTT subscription lifecycle maintenance (unreleased)
+
+The connector owns reconnect SUBACK handling and invalidates the tap cache and
+alias schema on disconnect. Runtime uses the connector helper; no new model
+dependency or MCP surface is introduced. Lost subscription is a collection gap,
+never a device-health conclusion. [Proof and limits](community/2026-12-28-sparkplug-lifecycle.md).

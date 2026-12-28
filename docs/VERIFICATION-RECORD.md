@@ -10,6 +10,13 @@ SEAPATH 835 native unit tests /99.84% coverage and six actual timer/exporter cas
 pass using synthetic LVM commands. Galaxy 503 leaves full prepare/deployment NOT RUN.
 These are bounded source/service checks, not physical or released-version acceptance.
 
+## Sparkplug lifecycle fix — 2026-12-28
+
+[Original/fixed receipts](community/2026-12-28-sparkplug-lifecycle.md): released
+0.37.0 fails five broker-restart checks; the unpublished candidate wheel passes
+all 11 lifecycle checks and 121 relevant offline cases. Actual broker Last Will,
+reconnect SUBACK and alias invalidation are covered; no equipment, TCK or new
+package publication is implied. Final full CI52319586733 passed; #323 merged main `3120ca5`.
 
 ## PR #295 installed-wheel live acceptance — 2026-12-28
 

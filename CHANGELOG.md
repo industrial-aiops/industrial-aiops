@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Restore MQTT tap subscriptions after broker reconnect, invalidate cached values
+  and Sparkplug aliases on disconnect, and refuse reads until matching successful
+  SUBACK and fresh observations. Add a real broker/Last Will regression lab.
+
 - Prepare a separate non-executable-stack copy of the exact pinned TDengine
   client for CI; preserve original bytes and require native import failures to
   fail once installation is promised. Product client/dependency settings are unchanged.
