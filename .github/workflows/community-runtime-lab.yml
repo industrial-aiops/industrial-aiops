@@ -1,11 +1,17 @@
 name: Community runtime lab
 on:
-  push:
-    branches: [test/community-runtime-labs-20261228]
+  workflow_dispatch:
+    inputs:
+      lab_ack:
+        description: Acknowledge disposable hosted-runner synthetic services
+        type: boolean
+        required: true
+        default: false
 permissions:
   contents: read
 jobs:
   fledge-jobserver:
+    if: ${{ inputs.lab_ack }}
     runs-on: ubuntu-22.04
     timeout-minutes: 5
     steps:
@@ -25,6 +31,7 @@ jobs:
           path: fledge-jobserver-result.json
           retention-days: 14
   seapath-service:
+    if: ${{ inputs.lab_ack }}
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:

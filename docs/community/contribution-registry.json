@@ -144,7 +144,7 @@
       "kind": "pr",
       "role": "author",
       "summary": "父节点 NDEATH 拒绝设备缓存、外部 Tahu 报文回归",
-      "next_action": "已合并且包含在 v0.35.0 起的发布中；扩展独立编码器/真实 broker 生命周期验证"
+      "next_action": "Merged and shipped from v0.35.0; actual Last Will/reconnect follow-up in candidate #323; broader protocol/field validation remains"
     },
     {
       "repo": "industrial-aiops/industrial-aiops",
@@ -274,7 +274,7 @@
       "kind": "pr",
       "role": "author",
       "summary": "独立eKuiper/Tahu示例与安装版0.37.0实测",
-      "next_action": "已合入main d8192a3；102项相关回归、11项Tahu实测和eKuiper链路通过；真实重连/Last Will/事件时间/TLS/设备矩阵仍待验证。"
+      "next_action": "Merged main d8192a3; actual Last Will/reconnect follow-up passes in candidate #323; broader EoN/event-time/TLS/equipment remain separate"
     },
     {
       "repo": "industrial-aiops/industrial-aiops",
@@ -291,20 +291,78 @@
       "role": "author",
       "summary": "Serialize notification deletion and queued reconfiguration; exact-source synthetic cleanup regression",
       "next_action": "d0c29ee；DCO SUCCESS、REVIEW_REQUIRED，无新评论/review/行内请求；等待维护者审核，发布版本矩阵和真实设备仍单列。"
+    },
+    {
+      "repo": "OPCFoundation/UA-CloudLibrary",
+      "number": 329,
+      "kind": "pr",
+      "role": "author",
+      "summary": "Fix multipart MemoryStream capacity decoding; actual authorized PostgreSQL original/fixed 99+1 vs 100 pass",
+      "next_action": "Await maintainer review; no public-service, equipment or release claim"
+    },
+    {
+      "repo": "fledge-iot/fledge",
+      "number": 1758,
+      "kind": "pr",
+      "role": "author",
+      "summary": "Preserve c_install recursive-make jobserver; native serial fallback and emulated failure controls",
+      "next_action": "DCO SUCCESS; await maintainer review; keep notification #111 and docs #1748 separate"
+    },
+    {
+      "repo": "industrial-aiops/industrial-aiops",
+      "number": 323,
+      "kind": "pr",
+      "role": "author",
+      "summary": "Restore MQTT subscription/cache readiness across broker restart; 121 tests and 11 installed-wheel lifecycle checks",
+      "next_action": "Merged main3120ca5 after full CI52319586733; no PyPI release; retain TLS/EoN/TCK and equipment gates"
+    },
+    {
+      "repo": "industrial-aiops/industrial-aiops",
+      "number": 313,
+      "kind": "pr",
+      "role": "reviewer",
+      "summary": "actions/cache v6",
+      "next_action": "Reviewed exact head and merged after CI/combined regressions and isolated action smoke; no release"
+    },
+    {
+      "repo": "industrial-aiops/industrial-aiops",
+      "number": 314,
+      "kind": "pr",
+      "role": "reviewer",
+      "summary": "setup-buildx v4",
+      "next_action": "Reviewed exact head and merged after CI/combined regressions and isolated action smoke; no release"
+    },
+    {
+      "repo": "industrial-aiops/industrial-aiops",
+      "number": 315,
+      "kind": "pr",
+      "role": "reviewer",
+      "summary": "pytest/Ruff lock update",
+      "next_action": "Reviewed exact head and merged after CI/combined regressions and isolated action smoke; no release"
+    },
+    {
+      "repo": "industrial-aiops/industrial-aiops",
+      "number": 316,
+      "kind": "pr",
+      "role": "reviewer",
+      "summary": "dotenv/PyYAML/Typer lock update",
+      "next_action": "Reviewed exact head and merged after CI/combined regressions and isolated action smoke; no release"
+    },
+    {
+      "repo": "industrial-aiops/industrial-aiops",
+      "number": 317,
+      "kind": "pr",
+      "role": "reviewer",
+      "summary": "pysoem 1.1.14 native binding update",
+      "next_action": "Held for authorized EtherCAT wire/device acceptance; native Darwin/Linux imports alone insufficient"
     }
   ],
   "drafts": [
     {
-      "project": "OPC Foundation / UA Cloud Library",
-      "status": "development_draft",
-      "summary": "旧 #326 已关闭；multipart 有效流长度候选补丁及 Web 回归测试已编写",
-      "next_action": "周末仅在私有服务运行现有测试和 multipart 新测试；未应用/编译/外投，不宣称 HTTP 缺陷已复现"
-    },
-    {
       "project": "SEAPATH",
-      "status": "development_draft",
-      "summary": "LVM 失败路径测试补丁、源码 pin 探针及独立新鲜度诊断工具已编写",
-      "next_action": "周末验证原生测试及实际 timer/node_exporter；当前无已确认运行缺陷，不外投未经验证的修复"
+      "status": "retired_covered_upstream",
+      "summary": "Current d66f410 already covers old failure-path draft; no duplicate upstream PR",
+      "next_action": "835 unit tests / 99.84% coverage and six real timer/exporter synthetic cases pass; Galaxy 503 leaves Molecule/target deployment and real equipment NOT RUN"
     }
   ]
 }

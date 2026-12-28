@@ -1,26 +1,8 @@
---- a/UACloudLibraryServer/Controllers/UploadController.cs
-+++ b/UACloudLibraryServer/Controllers/UploadController.cs
-@@ -104,7 +104,7 @@
-                 using (MemoryStream stream = new())
-                 {
-                     await nodesetFile.CopyToAsync(stream).ConfigureAwait(false);
--                    nameSpace.Nodeset.NodesetXml = Encoding.UTF8.GetString(stream.GetBuffer());
-+                    nameSpace.Nodeset.NodesetXml = Encoding.UTF8.GetString(stream.ToArray());
-                 }
- 
-                 string valuesContent = string.Empty;
-@@ -116,7 +116,7 @@
-                     using (MemoryStream stream = new())
-                     {
-                         await values.CopyToAsync(stream).ConfigureAwait(false);
--                        valuesContent = Encoding.UTF8.GetString(stream.GetBuffer());
-+                        valuesContent = Encoding.UTF8.GetString(stream.ToArray());
-                     }
-                 }
- 
+diff --git a/Tests/CloudLibClientTests/UploadWithValues.cs b/Tests/CloudLibClientTests/UploadWithValues.cs
+index 425e26e..ed0d9f8 100644
 --- a/Tests/CloudLibClientTests/UploadWithValues.cs
 +++ b/Tests/CloudLibClientTests/UploadWithValues.cs
-@@ -94,6 +94,63 @@
+@@ -94,6 +94,64 @@ namespace CloudLibClient.Tests
              }
          }
  
@@ -35,7 +17,8 @@
 +            using (IServiceScope scope = _factory.Services.CreateScope())
 +            {
 +                identifier = scope.ServiceProvider.GetRequiredService<CloudLibDataProvider>()
-+                    .GetIdentifier(nameSpace);
++                    .GetIdentifier(JsonConvert.DeserializeObject<Opc.Ua.Cloud.Library.Models.UANameSpace>(
++                        JsonConvert.SerializeObject(nameSpace)));
 +            }
 +            try
 +            {
@@ -64,7 +47,7 @@
 +                uploaded = true;
 +                string stored = await GetStoredValuesAsync(identifier).ConfigureAwait(true);
 +                Assert.Equal(valuesJson, stored);
-+                Assert.DoesNotContain("\0", stored);
++                Assert.DoesNotContain('\0', stored);
 +            }
 +            finally
 +            {
@@ -84,3 +67,25 @@
          // Adds a values property to a serialized namespace without re-formatting the values.
          private static string WithValues(string namespaceJson, string valuesJson)
          {
+diff --git a/UACloudLibraryServer/Controllers/UploadController.cs b/UACloudLibraryServer/Controllers/UploadController.cs
+index 3e6db74..8d139bb 100644
+--- a/UACloudLibraryServer/Controllers/UploadController.cs
++++ b/UACloudLibraryServer/Controllers/UploadController.cs
+@@ -104,7 +104,7 @@ namespace UANodesetWebViewer.Controllers
+                 using (MemoryStream stream = new())
+                 {
+                     await nodesetFile.CopyToAsync(stream).ConfigureAwait(false);
+-                    nameSpace.Nodeset.NodesetXml = Encoding.UTF8.GetString(stream.GetBuffer());
++                    nameSpace.Nodeset.NodesetXml = Encoding.UTF8.GetString(stream.ToArray());
+                 }
+ 
+                 string valuesContent = string.Empty;
+@@ -116,7 +116,7 @@ namespace UANodesetWebViewer.Controllers
+                     using (MemoryStream stream = new())
+                     {
+                         await values.CopyToAsync(stream).ConfigureAwait(false);
+-                        valuesContent = Encoding.UTF8.GetString(stream.GetBuffer());
++                        valuesContent = Encoding.UTF8.GetString(stream.ToArray());
+                     }
+                 }
+ 

@@ -1,0 +1,47 @@
+{
+  "scope": "Real timer, collector and exporter; synthetic LVM reports",
+  "checks": [
+    {
+      "case": "timer_success",
+      "state": "fresh_observation",
+      "age_seconds": 0.030861854553222656,
+      "numeric_present": true
+    },
+    {
+      "case": "command_failure",
+      "state": "collection_failed",
+      "age_seconds": 0.06325006484985352,
+      "numeric_present": false
+    },
+    {
+      "case": "timer_recovery",
+      "state": "fresh_observation",
+      "age_seconds": 0.018290042877197266,
+      "numeric_present": true
+    },
+    {
+      "case": "timer_stopped_old_success",
+      "state": "stale",
+      "age_seconds": 4.532332420349121,
+      "numeric_present": true
+    },
+    {
+      "case": "atomic_replace_refused_old_file",
+      "state": "stale",
+      "age_seconds": 4.882619857788086,
+      "numeric_present": true
+    },
+    {
+      "case": "output_recovery",
+      "state": "fresh_observation",
+      "age_seconds": 0.005574703216552734,
+      "numeric_present": true
+    }
+  ],
+  "source_sha256": "fbfb2226f11c7adaa93374c88870672b7bbc908d946bcf154fe54b34c24d8ee1",
+  "exporter_sha256": "5c7887543589ddea913d4fe0b29a2e32ca644646d9b0dcaf91e3d6cc767440e1",
+  "max_age_seconds": 4,
+  "physical_devices": false,
+  "status": "PASS",
+  "cleanup": true
+}

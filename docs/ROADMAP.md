@@ -1,5 +1,15 @@
 # Industrial-AIOps — Roadmap (pending features)
 
+## Four-direction execution — 28 December
+
+[Four-direction results](community/2026-12-28-four-directions.md): dependency #313–#316 merged, #317 held for EtherCAT;
+Sparkplug broker-restart defect fixed and merged through #323 (`3120ca5`); Fledge jobserver #1758
+and OPC multipart #329 submitted after original/fixed controls. SEAPATH 835 native
+unit tests and six actual timer/exporter synthetic cases pass; old draft retired
+as already covered upstream. Track upstream review, release/field gates and
+Galaxy/Molecule separately. No new product edition, protocol or package release.
+
+
 Current #295 overlap and live acceptance gaps: [review](community/PR295-REVIEW.md).
 Independent eKuiper/Tahu demos passed the scoped installed-wheel live gate;
 final-head CI/review passed and source merged via #295 (`d8192a3`). Parent-death/history/readiness core fixes
@@ -38,7 +48,7 @@ are active on main; the first dependency cycle has opened #313–#317.
 - [x] Source review/integration: #312 (`2f04a0d`), followed by #310 (`e35087f`); combined 238-case review and replay pass.
 - [x] Close [native TDengine loading](TDENGINE-NATIVE-CI.md): #318 merged, full CI passed; 25 integration cases passed / zero skipped, including all four native checks.
 - [x] Observe the first dependency cycle (#313–#317); review major actions and protocol SDKs individually.
-- [ ] Observe the first actual scheduled nightly; configuration/manual PR runs do not count.
+- [x] Observe schedule-event full run 52269929517; all eight selected jobs pass.
 - [ ] Collect ten runs and use measured slow cases before reducing module tests.
 
 ## Pharmaceutical / laboratory capability plan

@@ -1,5 +1,16 @@
 # 验证记录 — what has actually been run, per protocol
 
+## Additional community runtime controls — 2026-12-28
+
+[Four-direction results](community/2026-12-28-four-directions.md): native Fledge reduced CMake control reproduces serial fallback;
+emulated full-source c_install reproduces failure and candidate success. Unchanged
+Queue 50 passes in 253.798 seconds; no Queue source fix is justified. OPC current
+net11 actual authorized HTTP/PostgreSQL final regression: original 99/1 vs fixed 100/0.
+SEAPATH 835 native unit tests /99.84% coverage and six actual timer/exporter cases
+pass using synthetic LVM commands. Galaxy 503 leaves full prepare/deployment NOT RUN.
+These are bounded source/service checks, not physical or released-version acceptance.
+
+
 ## PR #295 installed-wheel live acceptance — 2026-12-28
 
 [Receipts](community/2026-12-28-pr295-live.md): independently installed iaiops

@@ -1,0 +1,54 @@
+{
+  "scope": "Actual authorized multipart endpoint + EF/PostgreSQL storage in disposable isolated fixture network; no public Cloud Library uploads",
+  "upstream_commit": "5df6c0c6c5373203578347ce98a3f48d2ac96767",
+  "sdk": "11.0.101",
+  "target": "net11.0",
+  "postgres": "16.14",
+  "original": {
+    "total": 100,
+    "passed": 99,
+    "failed": 1,
+    "exit_code": 2,
+    "failure": "New multipart regression: PostgreSQL 22021 rejects UTF8 NUL copied from MemoryStream spare capacity"
+  },
+  "candidate": {
+    "total": 100,
+    "passed": 100,
+    "failed": 0,
+    "exit_code": 0
+  },
+  "sources": {
+    "Tests/CloudLibClientTests/UploadWithValues.cs": "d0b66f2ce0e1a481fd8349f709925ef1101134b728d230f4d89332b6cd34625e",
+    "UACloudLibraryServer/Controllers/UploadController.cs": "10a3f377048b73a1fea2eb5163ddabb6a0dcf0aa72596a5d1b2173c704e5a1af"
+  },
+  "raw_log_sha256": {
+    "multipart-original-final.log": "b755a27c098473794032c987dfdcebc9053caa717cf14cee01b06d40f767df34",
+    "multipart-fixed-final.log": "e7d3852758b248c19804e3777e7cc91afd8413376d9cd81d6e258811a03a3c23",
+    "restore-net11.log": "ba0b40d50c97e3059f279253a3830b09c8d3f00bc431d916f16c965ca34f8212",
+    "restore-net10-blocked.log": "15cc1645f6a0982ea8d9a8c150d6eef6b06a7f3c41b8360bd9a8d5b6a5168ad3"
+  },
+  "limitations": [
+    "In-process ASP.NET WebApplicationFactory with actual auth and PostgreSQL; not a public internet deployment",
+    "Pinned old net10 restore blocked by vulnerability audit; audit left enabled",
+    "Synthetic GUID namespace; no physical device/customer validation"
+  ],
+  "images": {
+    "iaiops-opc-db": {
+      "id": "sha256:7e7dbab8d3b431a20793a6d99cb5a6bc84e44914309917f1bf5589a7568cdefd",
+      "repo_digests": [
+        "postgres@sha256:57c72fd2a128e416c7fcc499958864df5301e940bca0a56f58fddf30ffc07777"
+      ]
+    },
+    "iaiops-opc-sdk11": {
+      "id": "sha256:1dbf7c9a65fa084e2f1058e296d1a5ebd4bb4e54390a7dfd35bb7b13daa8c917",
+      "repo_digests": [
+        "mcr.microsoft.com/dotnet/sdk@sha256:d50f6bd1a60bcc7a16eb0ea542e5663a7ddba5308a35f106c53e5c4465873831"
+      ]
+    }
+  },
+  "cleanup": {
+    "owned_containers_removed": true,
+    "private_fixture_network_removed": true,
+    "disposable_credential_files_removed": true
+  }
+}
