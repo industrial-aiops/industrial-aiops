@@ -32,7 +32,8 @@ runner gates: 11 Tahu checks with nine broker-delivered/PUBACK-acknowledged fram
 plus the eKuiper quality/window pipeline. The latter now proves source consumption
 with a filtered probe and matching successful result SUBACK, replacing fixed sleep.
 102 related offline regressions and changed Python Ruff/format/Bandit Medium+ pass.
-Keep Draft until refreshed-head CI/review and the #321 ledger reconciliation finish.
+The final #321 ledger/evidence branch is reconciled into this head. Keep Draft
+until refreshed-head CI/review completes.
 
 ## Follow-up validation, separate from this synthetic demo
 

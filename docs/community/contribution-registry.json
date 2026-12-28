@@ -275,6 +275,14 @@
       "role": "author",
       "summary": "Margo PR4 评估包和英文 demo",
       "next_action": "已合并 main dc0e92bf；签名发布、跨厂商 WFM/Target 和 Collector 验收仍待完成"
+    },
+    {
+      "repo": "fledge-iot/fledge-service-notification",
+      "number": 111,
+      "kind": "pr",
+      "role": "author",
+      "summary": "Serialize notification deletion and queued reconfiguration; exact-source synthetic cleanup regression",
+      "next_action": "Track maintainer review/DCO and released-version controls; final d0c29ee native/runtime receipts are recorded separately from #1748"
     }
   ],
   "drafts": [

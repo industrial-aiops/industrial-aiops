@@ -13,7 +13,8 @@ registration, outreach or upstream submission is implied by this list.
 - [x] Pass 11 Tahu live checks, including gaps/history/original freshness/death/rebirth; retain nine PUBACK and post-decoder frame hashes.
 - [x] Prove eKuiper source consumption using a filtered probe, successful result SUBACK, quality filtering, count three/sum 60, silence and empty API cleanup.
 - [x] Pass 102 related offline regressions and changed Python Ruff/format/Bandit Medium+.
-- [ ] Refresh-head CI/review and reconcile #321; keep Draft pending these checks.
+- [x] Reconcile final #321 ledger/evidence into this head and add upstream #111 to the structured contribution registry.
+- [ ] Refreshed-head CI/review; keep Draft pending these checks.
 - [ ] Separate follow-ups: broker restart/reconnect and actual Last Will, broader payloads/EoN, event-time policy, TLS and real equipment.
 
 [Receipt and limits](community/2026-12-28-pr295-live.md). Earlier NOT RUN snapshots

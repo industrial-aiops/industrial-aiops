@@ -490,6 +490,21 @@
       "merged_at": "2026-12-21T08:35:08Z",
       "comments": 0,
       "head_sha": "d2692d5fbb214d704d4e54145ae4e1a537a998dc"
+    },
+    {
+      "repo": "fledge-iot/fledge-service-notification",
+      "number": 111,
+      "kind": "pr",
+      "role": "author",
+      "summary": "Serialize notification deletion and queued reconfiguration; exact-source synthetic cleanup regression",
+      "next_action": "Track maintainer review/DCO and released-version controls; final d0c29ee native/runtime receipts are recorded separately from #1748",
+      "status": "open",
+      "url": "https://github.com/fledge-iot/fledge-service-notification/pull/111",
+      "actual_author": "zw008",
+      "updated_at": "2026-12-28T00:09:39Z",
+      "merged_at": null,
+      "comments": 0,
+      "head_sha": "d0c29eef6037f55225fa40f7ca2c1440d05cf5a5"
     }
   ],
   "drafts": [
@@ -507,5 +522,13 @@
     }
   ],
   "checked_at_utc": "2026-12-26T09:41:54.823707+00:00",
-  "checked_at_shanghai": "2026-12-26 17:41:54"
+  "checked_at_shanghai": "2026-12-26 17:41:54",
+  "targeted_updates": [
+    {
+      "repo": "fledge-iot/fledge-service-notification",
+      "number": 111,
+      "checked_at_utc": "2026-12-28T00:10:04.046017+00:00",
+      "note": "Only this new record refreshed; earlier global snapshot dates remain unchanged."
+    }
+  ]
 }
