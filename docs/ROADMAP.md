@@ -11,6 +11,10 @@ are already released. Current contribution states: [ledger](COMMUNITY-CONTRIBUTI
 
 ## Community verification maintenance
 
+The [Sparkplug lifecycle follow-up](community/2026-12-28-sparkplug-lifecycle.md)
+reproduces a released 0.37.0 reconnect defect and verifies an unpublished source
+fix. Broader EoN/TCK, TLS and physical validation remain separate.
+
 [27 December Margo current-target results](community/2026-12-27-margo-rerun.md)
 and [Fledge actual-service synthetic results](community/2026-12-27-fledge-live.md)
 close scoped local/fork-CI and single/window callback gates. Keep actual WFM/device,

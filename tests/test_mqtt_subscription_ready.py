@@ -7,7 +7,7 @@ import pytest
 
 from iaiops.core.runtime.config import TargetConfig
 from iaiops.core.runtime.connection import _subscribe_tap
-from iaiops.core.runtime.session_factory import OTConnectionError
+from iaiops.core.runtime.session_factory import OTConnectionError, OTNoReadingError
 
 
 class Client:
@@ -92,4 +92,129 @@ def test_ack_arriving_before_subscribe_returns_is_not_lost():
 
     client.subscribe = subscribe
     _subscribe_tap(client, target())
-    assert client.on_subscribe is None
+    client.on_connect(client, None, None, 0, None)
+    client.on_message(None, None, SimpleNamespace(topic="line/run", payload=b"43"))
+    assert client.iaiops_uns_tap.read("line/run")[0] == 43
+
+
+def test_disconnect_drops_fresh_cache_and_requires_new_observation_after_suback():
+    client = Client()
+    _subscribe_tap(client, target())
+    client.timer.join()
+    message = SimpleNamespace(topic="line/run", payload=b"42")
+    client.on_message(None, None, message)
+    assert client.iaiops_uns_tap.read("line/run")[0] == 42
+    client.on_disconnect(client, None, None, 1, None)
+    with pytest.raises(OTNoReadingError, match="subscription unavailable"):
+        client.iaiops_uns_tap.read("line/run")
+    client.on_connect(client, None, None, 0, None)
+    # A publish before the new matching SUBACK cannot repopulate the cache.
+    client.on_message(None, None, message)
+    with pytest.raises(OTNoReadingError, match="subscription unavailable"):
+        client.iaiops_uns_tap.read("line/run")
+    client.timer.join()
+    with pytest.raises(OTNoReadingError, match="Nothing has been published"):
+        client.iaiops_uns_tap.read("line/run")
+    client.on_message(None, None, SimpleNamespace(topic="line/run", payload=b"44"))
+    assert client.iaiops_uns_tap.read("line/run")[0] == 44
+
+
+@pytest.mark.parametrize("codes,mid", [((128,), 17), ((), 17), ((0,), 18)])
+def test_reconnect_denied_empty_or_wrong_mid_cannot_restore_readiness(codes, mid):
+    client = Client()
+    _subscribe_tap(client, target())
+    client.timer.join()
+    client.on_disconnect(client, None, None, 1, None)
+    client.codes, client.mid = codes, mid
+    client.on_connect(client, None, None, 0, None)
+    client.timer.join()
+    client.on_message(None, None, SimpleNamespace(topic="line/run", payload=b"42"))
+    with pytest.raises(OTNoReadingError, match="subscription unavailable"):
+        client.iaiops_uns_tap.read("line/run")
+
+
+def test_reconnect_subscribe_error_remains_a_gap():
+    client = Client()
+    _subscribe_tap(client, target())
+    client.timer.join()
+    client.rc, client.ack = 4, False
+    client.on_disconnect(client, None, None, 1, None)
+    client.on_connect(client, None, None, 0, None)
+    with pytest.raises(OTNoReadingError, match="subscription unavailable"):
+        client.iaiops_uns_tap.read("line/run")
+
+
+def test_initial_disconnect_race_does_not_claim_readiness():
+    client = Client()
+
+    def subscribe(topic):
+        client.on_disconnect(client, None, None, 1, None)
+        client.on_subscribe(client, None, 17, (0,), None)
+        return 0, 17
+
+    client.subscribe = subscribe
+    with pytest.raises(OTConnectionError, match="connection changed"):
+        _subscribe_tap(client, target())
+
+
+def test_initial_retained_message_immediately_after_suback_is_preserved():
+    client = Client()
+
+    def subscribe(topic):
+        client.on_subscribe(client, None, 17, (0,), None)
+        client.on_message(None, None, SimpleNamespace(topic="line/run", payload=b"42"))
+        return 0, 17
+
+    client.subscribe = subscribe
+    _subscribe_tap(client, target())
+    assert client.iaiops_uns_tap.read("line/run")[0] == 42
+
+
+def test_existing_callbacks_are_preserved_during_reconnect():
+    client = Client()
+    called = []
+    client.on_connect = lambda *args: called.append("connect")
+    client.on_disconnect = lambda *args: called.append("disconnect")
+    client.on_subscribe = lambda *args: called.append("subscribe")
+    _subscribe_tap(client, target())
+    client.timer.join()
+    client.on_disconnect(client, None, None, 1, None)
+    client.on_connect(client, None, None, 0, None)
+    client.timer.join()
+    assert called == ["disconnect", "connect", "subscribe"]
+
+
+def test_disconnect_cannot_be_undone_by_an_inflight_message():
+    from iaiops.connectors.sparkplug.tap import UnsTap
+
+    tap = UnsTap(object(), target())
+    entered, release, invalidated = (threading.Event() for _ in range(3))
+    original_record = tap._record
+
+    def blocked_record(topic, payload):
+        entered.set()
+        assert release.wait(2)
+        original_record(topic, payload)
+
+    tap._record = blocked_record
+    writer = threading.Thread(target=tap.on_message, args=("line/run", b"42"))
+
+    def invalidate():
+        tap.suspend_subscription("fixture disconnect")
+        invalidated.set()
+
+    invalidator = threading.Thread(target=invalidate)
+    writer.start()
+    try:
+        assert entered.wait(1)
+        invalidator.start()
+        invalidated.wait(0.05)
+    finally:
+        release.set()
+        writer.join(2)
+        if invalidator.ident is not None:
+            invalidator.join(2)
+    assert not writer.is_alive() and not invalidator.is_alive()
+    tap.resume_subscription()
+    with pytest.raises(OTNoReadingError, match="Nothing has been published"):
+        tap.read("line/run")
