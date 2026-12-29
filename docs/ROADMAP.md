@@ -2,16 +2,18 @@
 
 ## Local acceptance maintenance — 29 December
 
-The MQTT driver now checks why a session failed. The published image checks
-verify the default user, a named template response and every batch of health
-metrics. FAT32 and Fledge results are in the [local acceptance record](community/2026-12-29-local-acceptance.md).
+[PR #327](https://github.com/industrial-aiops/industrial-aiops/pull/327) merged the local acceptance
+drivers into `main` at `56cc8bbb`. The MQTT driver now checks why a session failed.
+The published image checks verify the default user, named templates and
+every batch of health metrics. The [local acceptance record](community/2026-12-29-local-acceptance.md)
+also covers FAT32 and Fledge.
 The open-source package remains at 0.37.0. Scan Draft release holds, full
 Margo and IGEL deployment, and external enterprise acceptance remain open.
 
 ## Scan and IGEL maintenance — 29 December
 
-Held #281/#284 now contain current main and scoped offline fixes/tests; source
-is still Draft, not a released scan exchange. Importer/device/media gates remain.
+Drafts #281 and #284 include offline fixes and tests based on `2fc8e18`.
+Their scan implementation remains outside `main` pending importer, device and media checks.
 The English IGEL source evaluation now installs metadata 0.37.0, with fresh-pip
 macOS/Linux default-demo evidence and a bounded synthetic endpoint timeout.
 IGEL #325 passed final full CI 52470592789 and merged as `6928942`; the historical
@@ -21,12 +23,14 @@ No protocol, model dependency, enterprise feature or new package release.
 
 ## Four-direction execution — 28 December
 
-[Four-direction results](community/2026-12-28-four-directions.md): dependency #313–#316 merged, #317 held for EtherCAT;
-Sparkplug broker-restart defect fixed and merged through #323 (`3120ca5`); Fledge jobserver #1758
-and OPC multipart #329 submitted after original/fixed controls. SEAPATH 835 native
-unit tests and six actual timer/exporter synthetic cases pass; old draft retired
-as already covered upstream. Track upstream review, release/field gates and
-Galaxy/Molecule separately. No new product edition, protocol or package release.
+The [four-direction review](community/2026-12-28-four-directions.md) records
+dependency merges #313–#316 and the EtherCAT hold on #317. The Sparkplug
+broker restart fix merged in #323 (`3120ca5`). Fledge jobserver #1758 was
+submitted after comparing the original and fixed builds. The
+[OPC multipart fix](https://github.com/OPCFoundation/UA-CloudLibrary/pull/329)
+merged upstream at `a425a08`. SEAPATH passed 835 native unit tests and six
+timer and exporter cases with synthetic inputs. Existing upstream tests
+covered the earlier draft. Galaxy and Molecule deployment checks remain open.
 
 
 Current #295 overlap and live acceptance gaps: [review](community/PR295-REVIEW.md).

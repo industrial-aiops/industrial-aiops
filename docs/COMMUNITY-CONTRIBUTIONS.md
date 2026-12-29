@@ -4,10 +4,10 @@
 
 OPC Foundation [#329](https://github.com/OPCFoundation/UA-CloudLibrary/pull/329)
 已获维护者批准，于2026-12-28合并为`a425a08`，三个CI检查成功。链接中的Azure机器人留言不需要再操作。
-[本地补测](community/2026-12-29-local-acceptance.md)已完成FAT32、MQTT TLS、发布镜像和Fledge发布源码组合验证；真实验收门槛继续保留。
-这不是上游发版或现场验收。
-自身#281/#284已同步main并补齐离线边界/CLI测试，继续保持Draft；缺正式导入方、
-授权设备样本和实际介质验收。IGEL0.37源评估包完成双平台软件走查，真实API/设备待办独立。
+本仓 [#327](https://github.com/industrial-aiops/industrial-aiops/pull/327) 已合入 `main`（`56cc8bbb`）。
+[本地补测](community/2026-12-29-local-acceptance.md)记录了 FAT32 镜像、MQTT TLS、已发布镜像和 Fledge 发布源码的验证范围。
+#281 和 #284 仍为草稿，基线是 `2fc8e18`。接收方导入器、授权设备样本和物理介质仍待验证。
+IGEL 0.37.0 源评估包完成双平台软件走查，真实 API 和设备验证单列在[工作清单](COMMUNITY-WORKLIST.md)。
 
 
 ## 四方向执行与外部提交 — 2026-12-28

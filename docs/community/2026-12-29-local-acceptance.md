@@ -1,6 +1,9 @@
 # Local acceptance follow-up — 29 December 2026
 
-The open-source baseline is main `7076b58` with package metadata **0.37.0**.
+The tested baseline was `7076b58` with package metadata **0.37.0**.
+[PR #327](https://github.com/industrial-aiops/industrial-aiops/pull/327) added these checks to
+`main` at `56cc8bbb`. Use that commit to reproduce the drivers. The FAT32
+probe uses a separate pinned #284 build as described below.
 The [manifest](../evidence/local-acceptance-2026-12-29/manifest.json) identifies
 the tested sources, release artifacts and driver digests.
 

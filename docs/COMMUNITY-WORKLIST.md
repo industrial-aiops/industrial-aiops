@@ -2,13 +2,16 @@
 
 ## Local acceptance follow-up — 2026-12-29
 
+- [x] Merge [#327](https://github.com/industrial-aiops/industrial-aiops/pull/327) into `main` at [`56cc8bbb`](https://github.com/industrial-aiops/industrial-aiops/commit/56cc8bbb1e7d50ee41459e40609961c44c429423). [Verification](VERIFICATION-RECORD.md#local-filesystem--tls--published-runtime-follow-up--2026-12-29) records the review and rerun.
 - [x] Review OPC #329 bot comment: merged `a425a08`, approved, three successful checks; no `/azp run` or outbound reply needed.
 - [x] Actual mounted FAT32 disk-image export/revalidation/overwrite/interruption probe; preserve zero-byte placeholder/orphan limitation.
 - [x] Verify all eight Mosquitto transport cases with matching TLS or broker diagnostics. Confirm that valid credentials fail a negative control and that cleanup preserves a separate run.
 - [x] Verify the published 0.37.0 factory image's default UID, read-only filesystem, MCP response, persisted audit rows and each complete Collector export. Both default and no-egress cases finish with zero records.
 - [x] Released-source Fledge core 3.2.0 + notification 3.1.0 + asset 3.1.0: 12 cleanup cycles; not a packaged/historical/soak matrix.
 - [x] Verify the acceptance drivers, tracker, MQTT, MCP and telemetry with 101 local regressions. Separate enterprise HTTPS and recovery checks pass in the private repository.
-- [ ] exFAT (image creation failed), SMB, physical media and actual importer acceptance; #281/#284 remain Draft.
+- [ ] Confirm that the receiving importer rejects incomplete exports. Repeat interruption and recovery on authorized physical media, exFAT and SMB. Keep #281/#284 in Draft.
+- [ ] Test Sparkplug payloads and lifecycle over TLS with an authorized edge node. Retain the separate TCK check.
+- [ ] Verify Fledge packaged versions under sustained load. The 12 local cycles used release sources.
 - [ ] Full Linux Margo WFM/Target/PR4 and IGEL/API/equipment acceptance; do not substitute local container tests.
 - [ ] Real SIEM/auditor/AD and elapsed long-term retention/custody acceptance remain separate.
 

@@ -2,6 +2,16 @@
 
 ## Local filesystem / TLS / published runtime follow-up — 2026-12-29
 
+[PR #327](https://github.com/industrial-aiops/industrial-aiops/pull/327) merged as
+[`56cc8bbb`](https://github.com/industrial-aiops/industrial-aiops/commit/56cc8bbb1e7d50ee41459e40609961c44c429423) with the
+same tree as reviewed commit `5a79488`. The [PR workflow](https://github.com/industrial-aiops/industrial-aiops/actions/runs/52528330350)
+passed all eight selected jobs. The [main workflow](https://github.com/industrial-aiops/industrial-aiops/actions/runs/52534273724)
+checks the merged tree. Five changed Markdown files also passed the local
+document checker. All 58 tests in the pre-merge subset passed
+again, covering the drivers and community tracking. All seven receipt
+hashes, six driver hashes and the regression test hash matched the
+[manifest](evidence/local-acceptance-2026-12-29/manifest.json).
+
 The [local acceptance record](community/2026-12-29-local-acceptance.md) covers the
 mounted FAT32 image, eight Mosquitto checks with explicit refusal evidence,
 the published factory image, a real Collector and 12 Fledge cleanup cycles.
