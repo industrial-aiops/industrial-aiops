@@ -1,0 +1,35 @@
+{
+  "status": "PASS_WITH_DOCUMENTED_INTERRUPTION_LIMIT",
+  "executed_at_utc": "2026-12-29T12:16:41.005024+00:00",
+  "checks": [
+    {
+      "case": "hardlink_probe",
+      "unsupported": true,
+      "errno": 45
+    },
+    {
+      "case": "export_validate_repeat",
+      "passed": true,
+      "subject_sha256": "49170b712cd92ec38090636fa923e0afcee3a0fb4be3529bb060d0357c14b134",
+      "mode": "0o700"
+    },
+    {
+      "case": "existing_output_refused",
+      "passed": true
+    },
+    {
+      "case": "explicit_overwrite",
+      "passed": true
+    },
+    {
+      "case": "interrupted_file_refused",
+      "passed": true,
+      "visible_bytes": 0,
+      "orphan_temp_files": 1
+    },
+    {
+      "case": "explicit_retry_after_interruption",
+      "passed": true
+    }
+  ]
+}

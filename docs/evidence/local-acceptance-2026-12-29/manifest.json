@@ -1,0 +1,35 @@
+{
+  "executed_date_utc": "2026-12-29",
+  "base_main": "7076b58407caeb4afa1152204085ebbda1267138",
+  "package_metadata": "0.37.0",
+  "mqtt_scope": "Main source, Paho 2.1.0, ordinary numeric MQTT payload over connector transport; not complete Sparkplug payload/TCK TLS validation",
+  "scan_candidate": "799667f4431204d6c498bc61a246059c9f064531 (#284, held Draft)",
+  "public_targeted_regression": {
+    "passed": 43,
+    "skipped": 0,
+    "warning": "Installed AnyIO pytest plugin uses deprecated pytest CallSpec2 alias"
+  },
+  "not_run": [
+    "exFAT export: image creation failed; no export exercised",
+    "SMB: no owned mounted share provisioned",
+    "Physical media and actual asset-platform importer",
+    "Full Margo WFM/Target/PR4 reference VMs and multi-vendor deployment",
+    "IGEL hardware/API acceptance"
+  ],
+  "artifacts": {
+    "fat32.json": "795db87ca5867fb80a20867c7901d8585cac51b7cdf5cbb01bee494b09f91d02",
+    "fledge-release-cycles.json": "468f3d5e813e569962c1d8981c171b0cd706c05bb0cc6ddddbe930938454e8f2",
+    "fledge-release-summary.json": "eb58c249c9c56f01fc2656509560f42c752fdf67e482d5789e3b0e4acc635280",
+    "mqtt-tls.json": "e9c9b3b08fac48fc4cedd693c16b2d5faefd1b75b68b0209ebd35e843fd72784",
+    "opc-329.json": "3f9e761ef68b36169fa774a57f9042b5d5a924837563dd3afca6e1043adee14b",
+    "published-otlp.json": "dc5831b86baaaa3bfa80d8fb24b8f5a3590802707009b329e28c49ccef312603",
+    "published-runtime.json": "07848017651b1484507858a23f1077beede299fce4056268351e529591156067"
+  },
+  "harness_sha256": {
+    "mqtt_tls_lab.py": "3e401fbd0635a8b134e59f1478ccc7dc53123e4a78565f12186b623b66972182",
+    "local_pki_fixture.py": "49ee8f4775e25f1d90fcbc67f6924a39d0d12eb64ace0b89836c8109e5bbc74a",
+    "published_otlp_lab.py": "d3e7388f713df72734f2d13383491d6a8f034e4edec4fa81f6aeece2da34c699",
+    "published_container_lab.py": "950de0114c2ef2a0018a5db6906c1b7248d72c24a229479acd03de58fb8994fa",
+    "scan_filesystem_lab.py": "6b5c8ed677c252145e1b472a8db99460324de9d4a471805c88d8324ecf6e2115"
+  }
+}

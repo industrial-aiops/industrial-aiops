@@ -1,0 +1,26 @@
+{
+  "status": "PASS_SCOPED_RELEASED_SOURCE_COMBINATION",
+  "core": {
+    "release": "v3.2.0",
+    "commit": "b6c427bf02dcbfce749c0c2a6a9eb7bdf73fa17a"
+  },
+  "notification": {
+    "release": "v3.1.0",
+    "commit": "fba6f20e0a1b97aa4ea9a0446bf5ec465096f33e",
+    "installed_binary_sha256": "cffb44bf30fe30f2a7b9548d2f5bc0ff39aa3a22569e6c9c89c4a6c7de960991"
+  },
+  "asset_delivery": {
+    "release": "v3.1.0",
+    "commit": "c9840bf19c07c1d66ed75fc4a7e7b77db6fc7ec4",
+    "installed_binary_sha256": "756037278226f1c7d43c8aeac775a401327378d466bcd9c3d78e06b364b3e0b4"
+  },
+  "environment": "Ubuntu 22.04 amd64 source builds under emulation, cached core from exact release commit; no published host ports",
+  "cleanup_cycles": 12,
+  "post_cycle_notifications": 0,
+  "limits": [
+    "Not official packaged DEBs or a historical version matrix",
+    "Not a physical source, load/soak test, or proof that develop fix #111 is released",
+    "A stale service category required a unique owned lab service name after restart"
+  ],
+  "executed_probe_sha256": "0f8d6432ef3e823e94069b30e3b99f65723d856ad2b3936982796156554f4247"
+}

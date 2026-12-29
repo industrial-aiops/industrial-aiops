@@ -1,5 +1,14 @@
 # Industrial-AIOps — Roadmap (pending features)
 
+## Local acceptance maintenance — 29 December
+
+Completed scoped FAT32, MQTT TLS/auth/reconnect, published immutable/MCP/state and
+real OTLP Collector checks; a released-source Fledge combination passes 12 cleanup
+cycles. Private enterprise HTTPS/restart regressions also pass. See the
+[executed matrix and remaining gates](community/2026-12-29-local-acceptance.md).
+No product implementation or version change. Scan Draft release holds, full
+Margo/IGEL/equipment and external enterprise acceptance remain open.
+
 ## Scan and IGEL maintenance — 29 December
 
 Held #281/#284 now contain current main and scoped offline fixes/tests; source

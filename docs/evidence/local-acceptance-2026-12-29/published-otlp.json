@@ -1,0 +1,33 @@
+{
+  "status": "PASS",
+  "image": "ghcr.io/industrial-aiops/iaiops@sha256:37543749590665e3897be8235a3e4b05dae3559eb66fa4c89203635bd5f81be4",
+  "collector": "otel/opentelemetry-collector-contrib@sha256:e7c92c715f28ff142f3bcaccd4fc5603cf4c71276ef09954a38eb4038500a5a5",
+  "checks": [
+    {
+      "case": "metrics_default_off",
+      "passed": true
+    },
+    {
+      "case": "actual_collector_accepts_only_health_metrics",
+      "passed": true,
+      "metric_names": [
+        "iaiops.audit.available",
+        "iaiops.audit.errors",
+        "iaiops.audit.events",
+        "iaiops.process.uptime"
+      ]
+    },
+    {
+      "case": "no_egress_suppresses_otlp",
+      "passed": true
+    }
+  ],
+  "observed_metric_names": [
+    "iaiops.audit.available",
+    "iaiops.audit.errors",
+    "iaiops.audit.events",
+    "iaiops.process.uptime"
+  ],
+  "collector_records": 2,
+  "cleanup": true
+}

@@ -3,7 +3,9 @@
 ## 定向状态更新 — 2026-12-29
 
 OPC Foundation [#329](https://github.com/OPCFoundation/UA-CloudLibrary/pull/329)
-已获维护者批准，于2026-12-28合并为`a425a08`。这不是上游发版或现场验收。
+已获维护者批准，于2026-12-28合并为`a425a08`，三个CI检查成功。链接中的Azure机器人留言不需要再操作。
+[本地补测](community/2026-12-29-local-acceptance.md)已完成FAT32、MQTT TLS、发布镜像和Fledge发布源码组合验证；真实验收门槛继续保留。
+这不是上游发版或现场验收。
 自身#281/#284已同步main并补齐离线边界/CLI测试，继续保持Draft；缺正式导入方、
 授权设备样本和实际介质验收。IGEL0.37源评估包完成双平台软件走查，真实API/设备待办独立。
 
@@ -15,7 +17,7 @@ OPC Foundation [#329](https://github.com/OPCFoundation/UA-CloudLibrary/pull/329)
 121 项相关回归和11项实际生命周期检查通过；完整CI 52319586733通过，已合入main 3120ca5，尚未发布。
 新增上游 [OPC #329](https://github.com/OPCFoundation/UA-CloudLibrary/pull/329)：真实授权multipart及私有PostgreSQL，原版99通过/1失败，修复100通过。
 新增上游 [Fledge #1758](https://github.com/fledge-iot/fledge/pull/1758)：递归make安装jobserver，DCO SUCCESS；原生为串行降级，模拟环境为安装失败。
-两者均等待维护者审核；不等同于已合并。SEAPATH旧草稿已被上游测试覆盖，不重复外投；
+OPC #329现已合并`a425a08`；Fledge #1758继续等待维护者审核。SEAPATH旧草稿已被上游测试覆盖，不重复外投；
 本次835项单测/99.84%覆盖及6项真实timer/exporter合成检查通过。
 [Four-direction results](community/2026-12-28-four-directions.md)。只定向刷新相关结构化记录，不改变其他记录的历史核对日期。
 
@@ -129,7 +131,7 @@ macOS/arm64、Go 1.26.4：76 个 tests/subtests 通过，race 重复 5 次和 go
 | [margo/conformance_test_toolkit #21](https://github.com/margo/conformance_test_toolkit/pull/21) | Compose OCI 格式及归档校验；PAX 元数据、逐 requirement 结果、超时 NOT RUN、REG-037 | open（2026-12-12 核对） | author; GitHub 作者 zw008 | 2026-12-12：1423179 已推送，四项审核意见已修改；76 tests/subtests、race 重复5次、go vet 通过；结果已贴 PR，等待 nitparihar 复审。合并后核对 dev 承接及 #18 关闭；不等于完整 CTT 或设备验收 |
 | [eclipse-tahu/tahu #472](https://github.com/eclipse-tahu/tahu/pull/472) | Python addMetric 默认时间戳按调用时计算 | open | author; GitHub 作者 zw008 | 2026-11-22 用户确认已注册并签署 ECA；GitHub 仍为 11-13 的旧 FAILURE，无 review/评论。官方重验返回 400：hCaptcha challenge response failed；需本人打开官方校验页完成验证码并重新验证，再核对状态；不改提交身份，与 #398 去重 |
 | [fledge-iot/fledge #1748](https://github.com/fledge-iot/fledge/pull/1748) | 补充通知 reason.data 文档、取值方法与单条/窗口边界 | open | author; GitHub 作者 zw008 | 2026-11-18：DCO 通过，无 review/评论；#304 补充原生回调边界验证，实际服务/插件仍待验证 |
-| [fledge-iot/fledge-service-notification #111](https://github.com/fledge-iot/fledge-service-notification/pull/111) | 通知删除与异步重配置竞态修复 | open | author; GitHub 作者 zw008 | d0c29ee；DCO通过，等待维护者review；不与自身台账合并混算 |
+| [fledge-iot/fledge-service-notification #111](https://github.com/fledge-iot/fledge-service-notification/pull/111) | 通知删除与异步重配置竞态修复 | open | author; GitHub 作者 zw008 | `d0c29ee`等待review；发布源码3.2.0/3.1.0/3.1.0本地12轮清理通过，真实设备与长期测试保留 |
 
 ## 相关承接 PR（不是本人提交）
 
@@ -167,7 +169,7 @@ macOS/arm64、Go 1.26.4：76 个 tests/subtests 通过，race 重复 5 次和 go
 
 | 项目 | 内容 | 状态 | 下一步 |
 |---|---|---|---|
-| OPC Foundation / UA Cloud Library | multipart真实服务复现及修复[#329](https://github.com/OPCFoundation/UA-CloudLibrary/pull/329) | submitted | 原版99/1，修复100/0；等待审核，未合并 |
+| OPC Foundation / UA Cloud Library | multipart真实服务复现及修复[#329](https://github.com/OPCFoundation/UA-CloudLibrary/pull/329) | merged | `a425a08`；barnstee批准，dotnet-format与两个build成功；等待上游发版 |
 | SEAPATH | 旧失败路径草稿已被上游覆盖；835单测及6项timer/exporter合成检查通过 | retired_duplicate | 无重复PR；Galaxy/Molecule、真机及客户验收单列 |
 
 ## 每次日常维护的跟踪顺序

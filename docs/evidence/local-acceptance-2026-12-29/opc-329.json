@@ -1,0 +1,36 @@
+{
+  "checked_at_utc": "2026-12-29T12:23:56.842549+00:00",
+  "comment": {
+    "url": "https://github.com/OPCFoundation/UA-CloudLibrary/pull/329#issuecomment-8154267772",
+    "author": "azure-pipelines[bot]",
+    "created_at": "2026-12-28T14:56:13Z",
+    "updated_at": "2026-12-28T14:56:13Z"
+  },
+  "state": "MERGED",
+  "merged_at": "2026-12-28T19:30:58Z",
+  "merge_commit": "a425a08a66622a90c227c8d486181247aa5467fe",
+  "reviews": [
+    {
+      "author": "barnstee",
+      "state": "APPROVED"
+    }
+  ],
+  "checks": [
+    {
+      "name": "dotnet-format",
+      "status": "COMPLETED",
+      "conclusion": "SUCCESS"
+    },
+    {
+      "name": "build",
+      "status": "COMPLETED",
+      "conclusion": "SUCCESS"
+    },
+    {
+      "name": "build",
+      "status": "COMPLETED",
+      "conclusion": "SUCCESS"
+    }
+  ],
+  "action": "No /azp run or duplicate PR needed; observe upstream release separately"
+}

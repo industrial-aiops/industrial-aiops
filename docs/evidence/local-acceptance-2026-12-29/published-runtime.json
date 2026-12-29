@@ -1,0 +1,20 @@
+{
+  "status": "PASS",
+  "image": "ghcr.io/industrial-aiops/iaiops@sha256:37543749590665e3897be8235a3e4b05dae3559eb66fa4c89203635bd5f81be4",
+  "checks": [
+    {
+      "case": "immutable_nonroot_audit_write",
+      "passed": true
+    },
+    {
+      "case": "mcp_initialize_list_and_tool_call",
+      "passed": true,
+      "tool_count": 158
+    },
+    {
+      "case": "restart_persistent_marker_and_audit_chain",
+      "passed": true
+    }
+  ],
+  "cleanup": true
+}

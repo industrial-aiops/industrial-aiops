@@ -1,5 +1,22 @@
 # 验证记录 — what has actually been run, per protocol
 
+## Local filesystem / TLS / published runtime follow-up — 2026-12-29
+
+[Scoped results and executable drivers](community/2026-12-29-local-acceptance.md):
+actual FAT32 disk-image fallback/interruption probe, eight Mosquitto mTLS/auth/
+reconnect checks on main source, published 0.37.0 immutable/MCP/persistence, real
+Collector health-only off/on/no-egress, and 12 cleanup cycles on released-source
+Fledge 3.2.0 core / 3.1.0 service / 3.1.0 asset plugin. Public targeted regressions:
+43 passed, zero skips. Private HTTPS/cursor/archive tests: six new, 592 full-suite
+passes, with detailed evidence retained privately. Repository Ruff/format and
+Bandit Medium+ pass. No new package release.
+
+FAT32 leaves a rejected zero-byte placeholder plus orphan on instrumented child
+kill; crash atomicity is not passed. exFAT image creation failed, SMB/importer/
+physical media remain NOT RUN and #281/#284 remain Draft. MQTT numeric-payload
+TLS is not complete Sparkplug/TCK acceptance. WFM/Target/PR4, physical IGEL/API,
+SIEM/AD/auditor and elapsed long-term retention gates remain open.
+
 ## IGEL current-source walkthrough — 2026-12-29
 
 [Executed source hashes and limits](../deploy/igel/evaluation/VERIFIED.md): fresh

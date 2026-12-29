@@ -1,5 +1,19 @@
 # Community worklist
 
+## Local acceptance follow-up — 2026-12-29
+
+- [x] Review OPC #329 bot comment: merged `a425a08`, approved, three successful checks; no `/azp run` or outbound reply needed.
+- [x] Actual mounted FAT32 disk-image export/revalidation/overwrite/interruption probe; preserve zero-byte placeholder/orphan limitation.
+- [x] Eight Mosquitto mTLS/password/reconnect checks on current main source; retain complete Sparkplug TLS/TCK and equipment gates.
+- [x] Published factory 0.37.0 image: immutable/non-root, real audit, MCP and persistence; actual Collector off/on/no-egress checks.
+- [x] Released-source Fledge core 3.2.0 + notification 3.1.0 + asset 3.1.0: 12 cleanup cycles; not a packaged/historical/soak matrix.
+- [x] Private enterprise real HTTPS/retry/restart/archive acceptance: six new cases, 592 full-suite passes; private evidence stays private.
+- [ ] exFAT (image creation failed), SMB, physical media and actual importer acceptance; #281/#284 remain Draft.
+- [ ] Full Linux Margo WFM/Target/PR4 and IGEL/API/equipment acceptance; do not substitute local container tests.
+- [ ] Real SIEM/auditor/AD and elapsed long-term retention/custody acceptance remain separate.
+
+[Commands, provenance and limits](community/2026-12-29-local-acceptance.md).
+
 ## Scan Drafts and IGEL refresh — 2026-12-29
 
 - [x] Refresh #281 to main `2fc8e18`; supersede the old MQTT retry workaround and fix four actual offline-input boundary failures. 212 related regressions pass.
