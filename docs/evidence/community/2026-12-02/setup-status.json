@@ -1,0 +1,10 @@
+{
+  "date": "2026-12-02",
+  "original_lab": "SSH timeout; user confirmed access returns on weekend",
+  "fledge_archive_https": "SSL EOF",
+  "fledge_archive_http": "502",
+  "isolated_ubuntu_setup": "apt index update timed out; temporary container removed",
+  "margo_local_rerun": "dependency downloads; no new pass; stopped after user deferred tests",
+  "further_tests": "deferred to weekend",
+  "upstream_messages_sent": false
+}

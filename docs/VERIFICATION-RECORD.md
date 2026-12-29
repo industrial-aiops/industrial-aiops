@@ -1,75 +1,297 @@
 # 验证记录 — what has actually been run, per protocol
 
-## Scan evidence V1 — worktree verification (2026-10-30)
+## Additional community runtime controls — 2026-12-28
 
-2026-11-09 merge review: restored the historical flat OPC UA model, EIP
-firmware/revision and S7/IO-Link hardware-version fallback fields for existing
-store and HTML report consumers. The public exchange still labels source UUIDs,
-hardware and reported revisions separately and does not promote a hardware
-fallback into firmware. The HTML report now calls its ambiguous columns legacy.
-The `os.link` unsupported-media path has an O_EXCL reservation and replace
-fallback. Focused discovery/export/report tests: 111 passed. No FAT/exFAT/SMB
-medium was mounted in this environment; the actual removable-media check stays
-`待核实` and is required before merging the V1 PR.
-The wider scan/runner/store/CLI suite passed 208 tests; full Ruff check and
-format check and Bandit Medium+ passed.
+[Four-direction results](community/2026-12-28-four-directions.md): native Fledge reduced CMake control reproduces serial fallback;
+emulated full-source c_install reproduces failure and candidate success. Unchanged
+Queue 50 passes in 253.798 seconds; no Queue source fix is justified. OPC current
+net11 actual authorized HTTP/PostgreSQL final regression: original 99/1 vs fixed 100/0.
+SEAPATH 835 native unit tests /99.84% coverage and six actual timer/exporter cases
+pass using synthetic LVM commands. Galaxy 503 leaves full prepare/deployment NOT RUN.
+These are bounded source/service checks, not physical or released-version acceptance.
 
-2026-11-08 CI gate follow-up: Python 3.11 failed twice in the existing live
-MQTT tap test because a single publish could precede subscription activation.
-The helper described repeated publishing but did not perform it. Its test
-setup now republishes while waiting; this tests delivery after the subscription
-is ready without weakening the assertion that a stopped publisher becomes a
-stale-reading refusal. On commit `72943a5`, the real-broker CI and all six PR
-checks passed: Python 3.11 and 3.12 each reported 4920 passed, 38 skipped.
+## Sparkplug lifecycle fix — 2026-12-28
 
-2026-11-08 contract review: a mocked IO-Link master response was projected
-through the real identification and export code. Vendor, model and name now
-retain raw values and source fields; the model fallback reports the actual
-`productcode` or `devicefamily` branch. The S7 `ModuleName` fallback also
-records its chosen source. Focused scan-evidence and identification tests
-passed (77); the wider scan-evidence/store/runner/CLI/identification set passed
-(174), as did full Ruff check, Ruff format check, and Bandit Medium+.
-This is a code-path check, not a physical IO-Link/S7 device test.
+[Original/fixed receipts](community/2026-12-28-sparkplug-lifecycle.md): released
+0.37.0 fails five broker-restart checks; the unpublished candidate wheel passes
+all 11 lifecycle checks and 121 relevant offline cases. Actual broker Last Will,
+reconnect SUBACK and alias invalidation are covered; no equipment, TCK or new
+package publication is implied. Final full CI52319586733 passed; #323 merged main `3120ca5`.
 
-2026-11-08 lab preflight: `scan plan` for one authorized Ubuntu `Open-test` VM
-emitted no packets and previewed six TCP connects under `legacy-safe`. `scan run`
-then recorded exactly six connects, one live host, zero identified industrial
-devices, and a `partial` verdict because the local ARP cache could not be read.
-`scan export` wrote that stored scan, and the standalone stdlib validator accepted
-the JSON. The export preserved `partial` and the live host, reported
-`truncated: false`, and produced subject SHA-256
-`41654c7f7f5425fd5d3284e15301660f7744b5ec71225d9c8636de7fb235c92a`.
-The focused scan evidence/store/runner/CLI tests passed (109), as did Ruff check
-and format on changed Python files. This VM has no industrial protocol service:
-the run proves the real scan → store → export → validate path, not a device
-identity, platform import, or physical-device support claim.
+## PR #295 installed-wheel live acceptance — 2026-12-28
 
-2026-11-04 rebase review: the branch rebased cleanly onto `origin/main` at
-`dca4bdd`. Focused scan evidence/store tests passed (41). `ruff check .`,
-`ruff format --check .`, and Bandit Medium+ passed. A full local run reported
-4886 passed, 49 skipped, 10 failed: one test requires this Mac's ARP cache to
-produce output, while nine live MCP HTTP tests received 502 from the local
-loopback path. These failures do not establish a product regression; Linux CI
-is needed for an independent full gate. The platform-import and authorized
-physical-device gaps below remain open.
+[Receipts](community/2026-12-28-pr295-live.md): independently installed iaiops
+0.37.0, pinned Tahu and real loopback broker pass 11 checks/nine acknowledged and
+tap-processed frames. Checksum-verified eKuiper 2.4.2 passes readiness-probe,
+quality/window count three/sum 60, silence and API cleanup checks. 102 related
+local regressions plus changed Python Ruff/format/Bandit pass. Final head `553874c`
+passed CI 52192896300 and source review; merged as `d8192a3`. No reconnect/actual Last Will, event-time, TLS, TCK or physical claim.
 
-`tests/test_scan_evidence_v1.py` exercises stored scan → offline export →
-independent stdlib validator, repeat export digest, old-row unknown fields,
-same-ID conflict, atomic no-overwrite, version/tamper/duplicate rejection and
-CLI no-network behavior. Samples in `tests/data/scan_evidence_v1/` are **self-built
-fixtures**. No asset-platform importer or authorized physical device has been
-tested; V1 contract integration and the first field-device support claim remain
-`待核实`. This section records worktree verification, not a release.
-Release review also exercised L1-to-L2 abort isolation and L2 abort reporting
-for both a partial host list and an abort on the final host
-(`tests/test_discovery_runner.py::TestAbortIsStructural`). Those tests use
-injected probes; they do not establish device behavior.
-Release-review gates on this worktree: `pytest` **4894 passed, 49 skipped,
-1 deselected** (`test_the_local_cache_parses_without_notes` depends on this
-machine's empty `arp` output); `ruff check .`, `ruff format --check .`, and
-`bandit -q -r iaiops mcp_server -ll` passed. The gate does not close IA-06:
-there is no asset-platform importer integration or authorized physical-device
-sample in the accessible workspace.
+## Fledge cleanup regression — 2026-12-28
+
+[cleanup fix and receipts](community/2026-12-28-fledge-cleanup.md): original stock-plugin service abort reproduced; two original manager-method regressions fail, candidate 112 native cases and 50 focused repeats pass.
+Actual service passes 40 official-plugin and 10 capture-plugin cleanup cycles, plus ten rule-update/direct-delete cycles and
+a recreated-name trigger/clear callback pair with unchanged worker PID. Upstream
+notification-service #111 remains open with DCO SUCCESS and REVIEW_REQUIRED,
+without new feedback. Own receipt/ledger #321 passed final CI 52192782535 and
+merged as `a38ac01`; that is not an upstream merge. Repeated whole-suite diagnostic,
+physical equipment and release compatibility matrix are not passing claims.
+
+## Community current-target and actual-service checks — 2026-12-27
+
+[Margo results](community/2026-12-27-margo-rerun.md): #92 `e6e1d40`, #93 `f33fae7`,
+Sandbox #545 `59db798` now incorporate current targets. Original controls reproduce
+the intended failures; candidate local race/vet/offline checks and the three
+contributor-fork Linux jobs pass. No upstream merge or actual WFM/device pass.
+
+[Fledge runtime receipt](community/2026-12-27-fledge-live.md): real source-built core,
+storage, notification, HTTP south and loaded capture plugin processed synthetic
+loopback data. Four single-item and four declared average-window callbacks matched.
+Default suppression/reordering failures and a config-delete SIGABRT remain retained;
+lifecycle/version controls and physical/customer validation are not complete.
+The Python 3.10 feeder fix and real wire-receipt regression pass with 78 relevant
+local tests, repository Ruff/format and changed-helper Bandit Medium+. Full PR CI
+and source integration are tracked on the owning PR, separate from these receipts.
+
+## PH-1 synthetic laboratory contract — 2026-12-27
+
+147 combined local regressions passed across the new contract, existing lab demo,
+base evidence bundle and shift brief. Repository Ruff lint/format and Bandit
+Medium+ over iaiops, mcp_server and the lab demo passed. A newly exported bundle
+retained eight attempts (COMPLETE=3, GAPS=2, REVIEW_REQUIRED=2, INDETERMINATE=1),
+verified its isolated one-row audit chain and replayed successfully. The original
+PH-0 bundle and receipt remain historical and require the original evaluator.
+[PH-1 receipt and source hashes](evidence/lab-evidence/ph1-contract-2026-12-27.json).
+A local candidate wheel built and reproduced the golden result through an isolated
+import; it excludes demo files and was not published. Remote CI/integration are
+tracked separately on [PR #310](https://github.com/industrial-aiops/industrial-aiops/pull/310); package remains
+0.37.0, with no new publication. Vendor parsing, real records/instruments,
+scientific method/QC and customer benefit are **NOT RUN**.
+
+## Synthetic laboratory evidence demo — 2026-12-27
+
+Source review for [PR #309](https://github.com/industrial-aiops/industrial-aiops/pull/309)
+reran 59 combined regressions, repository Ruff, changed-code format and Bandit
+Medium+ checks, then independently replayed all eight saved attempts. The original
+implementation commit e94c02ed passed [all six CI jobs](https://github.com/industrial-aiops/industrial-aiops/actions/runs/52068995417).
+Review documentation adds no runtime behavior; source integration and actual
+customer acceptance remain separate.
+
+Source-only operator demo, no new MCP/protocol or release. Eight synthetic attempts
+retain negative labels, gaps, context overlap and retries; review/training/release
+remain ungranted. Actual isolated audit chain and offline ZIP replay pass.
+59 combined local regressions (lab demo/base evidence/shift) and changed-code
+Ruff/format/Bandit Medium+ pass. [Receipt](evidence/lab-evidence/synthetic-2026-12-27.json).
+Real instruments, vendor parsers, LIMS/CDS, method/QC reviewer and customer benefit
+are **NOT RUN**, tracked in [the dedicated worklist](LAB-EVIDENCE-WORKLIST.md).
+
+## CI efficiency first increment — 2026-12-27
+
+91 focused local regressions passed using base + development dependencies only:
+complete-PR routing, fallback/required-check failure handling, JUnit reporting and
+existing README/version/claim/brand contracts. Repository Ruff lint/format,
+actionlint (including shell checks) and Bandit Medium+ across product code and the
+new CI helpers passed. Newly added local documentation links were checked offline.
+[Scope and retained-evidence policy](CI-MAINTENANCE.md). Remote prose verification passed 91 cases in an 84-second workflow; an intentional
+broken-link probe failed both existing required gate names and the aggregate
+result. The temporary draft #311 was closed without merging.
+[Rollout receipt and measured boundaries](evidence/ci/2026-12-27/rollout.json).
+Full source CI is tracked separately on the implementation PR; scheduled/bot activation
+requires default-branch integration. Product version remains 0.37.0, unreleased
+CI tooling only; no runtime or device validation is claimed.
+
+## Margo PR4 evaluation preparation — application supplier
+
+Source review for [PR #308](https://github.com/industrial-aiops/industrial-aiops/pull/308)
+reproduced the recorded delivery SHA-256 and both OCI manifest digests from a new
+output directory. All six repository CI jobs passed for `ca6b139`
+([run](https://github.com/industrial-aiops/industrial-aiops/actions/runs/50715755935)).
+The preparation results and external acceptance limits below remain distinct.
+
+Separate `0.37.0-pr4.1` candidate: pinned PR4 core/Compose sources, schema controls,
+23 focused/package regressions and static checks passed. ORAS 1.2.0 reads/pulls both
+prepared OCI layouts. Official immutable 0.37.0 runtime signature verified with
+the committed public key and default cosign checks. Docker 27.5.1 Linux/aarch64
+ran the no-network synthetic CLI fixture, refused premature confirmation and
+preserved receipts/ZIP hashes across restart; temporary container/volume removed.
+No new artifact publication/signature, Margo WFM/Target pairing, MIAF, Collector
+or live-device acceptance. [Receipts and limits](evidence/margo/pr4-evaluation/README.md).
+
+## 2026-12-13 — frozen process simulation and deterministic brief
+
+226 local regressions passed across drift/evaluation/brief, existing PdM/baseline,
+CLI/MCP governance, audit origins, alarm/loop/quality and brand isolation. Ruff
+lint/format and Bandit Medium+ passed on changed code. HTML rendering received
+an additional focused check after presentation refinement.
+
+Official TEP V1 files matched official MD5, with actual SHA-256 recorded. Native
+RData conversion and frozen xmeas_9/run1 normal/IDV13 evaluation completed; bundle
+inventory/source/recomputed results replayed. First post-injection signal was
+**9h27m late**, not predictive lead. Four of 192 assessments abstained; zero false
+alert episodes in 54.05 scored normal hours. Single-channel/run scope only.
+TEP brief has drift/quality evidence; alarm and loop mapping remain missing.
+Detailed replay subsequently completed on a 2-vCPU/32-GB Linux VM at original
+commit 8f2ec47: all 226 regressions and static gates passed. Native normalized
+input and metrics match the Mac, bundle replay and HTML determinism passed,
+and six audit-chain rows verified. Conversion RSS ~7.8 GiB, elapsed 19.37s.
+Raw data/environment now remain on the VM, outside Git; 867 MiB of duplicate
+Mac raw data was removed after SHA-256 and native-replay verification. Private
+workspace testdata keeps the location registry and small result cache.
+[Evidence and limits](evidence/process/tep-2026-12-13/README.md).
+No CI, release, plant/device verification or protocol-level change.
+
+## 2026-12-13 — slow-drift local synthetic regression
+
+P-A1 local candidate, unreleased: 62 focused tests passed (drift, prior baseline,
+contextual baseline and server governance). Shared CLI/MCP engine equivalence and
+CLI failed-audit refusal passed. Changed-code Ruff/format and Bandit Medium+ pass.
+No plant/TEP data, device or live Collector was tested; no protocol level changes.
+[Scope and evidence](PROCESS-DRIFT.md). Full CI and public simulation evaluation
+remain pending, separate from this deterministic synthetic check.
+
+## Merge review — 2026-12-07
+
+The operator requested review and merge to main. The local isolated review-gate
+suite passed: **39 tests**, with `PYTHONPATH=src` and the existing iaiops Python
+environment. Ruff lint/format and Bandit Medium+ checks passed for the community
+scripts. PR CI is required before merge. These checks do not build/load the Fledge
+plugin, run upstream patches or contact the Margo/SEAPATH lab; those acceptance
+items and external submissions remain pending in the weekend queue.
+
+## 2026-11-22 — WFM PR #93 with unchanged released applications
+
+Candidate WFM commit `316457f` fixes same-name application/version onboarding
+and rejects incomplete packages before deployment writes. Original-source tests
+reproduced both the collision and nil-description panic; Linux package tests,
+25 race repetitions and vet passed. Focused fork CI passed; upstream PR CI awaits
+administrator approval (HTTP 403 for this account). Legacy commented workflows
+also have configuration failures; all-upstream-green is not claimed.
+
+In real Sandbox, PENDING/FAILED requests returned 409 with no deployment, version
+change or WFM restart. Unchanged signed 0.35.0/0.36.0 packages were simultaneously
+ONBOARDED; 0.36.0 deployed INSTALLED/healthy with signed runtime image identity
+and 14 official-wheel module hashes. Full synthetic PdM/feedback/refusal/audit
+workflow, six ZIP inventories and MCP 401/200 passed. No source overlay or app rebuild.
+Normal manifest **15 → 16 → 17**, then zero deployments/test containers/volumes;
+test package records/secrets removed, original WFM container/image and agent
+configuration restored. The fix remains an unmerged upstream candidate. Collector
+reception is NOT RUN; the separate same-package acceptance is in ROADMAP.md.
+[Evidence, build/trust setup, CI limits and cleanup](evidence/margo/wfm-package-identity-readiness-2026-11-22/README.md).
+
+## 2026-11-22 — released 0.36.0, PdM complete workflow in Sandbox
+
+Tag `v0.36.0` / `20c52bb` published successfully to PyPI, five signed image
+editions, signed Margo OCI/tar and MCP Registry; release CI passed all six jobs.
+Real reference WFM deployed the unchanged signed package and reported INSTALLED;
+healthy non-root/read-only workload image matched the signed index. No source
+overlay: installed 0.36.0 and 14 module hashes matched the official PyPI wheel.
+Five synthetic windows and all four feedback states passed, including existing
+case confirm/dismiss, matching audits and maintenance bridge with no learning.
+Premature confirmation/dismissal, contradictory maintenance and policy rebinding
+were refused. All six exported ZIP inventories reverified; MCP 401/200 passed.
+The reviewer was scripted synthetic annotation, not physical/human validation.
+
+An initial stale pip index required failed-job rerun. A failed WFM catalog import
+(display-name collision) and nil-description panic required deleting that failed
+record and reimporting after WFM auto-restart; the unchanged package then onboarded.
+Those WFM defects remain unresolved; no application source workaround was used.
+Normal manifest progression **13 → 14 → 15** preserved anti-rollback. Final WFM
+zero deployments, device zero test containers/volumes, agent running without test
+secrets; temporary cache alias and transport archives removed.
+[Formal results, artifacts, incidents and limits](evidence/pdm/released-0.36.0-sandbox-2026-11-22/README.md).
+
+## 2026-11-22 — P0 PdM evaluation/feedback (local candidate, unreleased)
+
+Source `a84e233`, based on main `1a9ad5d`, adds frozen-threshold offline evaluation
+and diagnosis-bound feedback, reusing `pdm_forecast`, `case confirm/dismiss` and
+maintenance-log normalization (`learn=False`). Five synthetic windows deliberately
+include TP/FP/TN/FN and abstention. Pending → premature-confirmation refusal →
+existing confirmation CLI → linked maintenance export passed, using an explicitly
+scripted synthetic reviewer; no real engineer/plant confirmation is claimed.
+
+Non-integration regression: **4780 passed, 2 skipped, 250 deselected**. After
+synchronizing local editable-install metadata to declared version 0.35.0, the final
+scenario and **219 focused/compatibility/version checks** passed. Ruff check/format
+(705 files) and Bandit Medium+ passed. Exported hashes and selected engine-module
+hashes match the candidate commit. No training, threshold update, physical PdM,
+public-dataset performance or Sandbox validation. This is not in the published
+0.35.0 wheel. [Dated evidence and review](evidence/pdm/p0-evaluation-feedback-2026-11-22/README.md).
+
+
+## 2026-11-22 — released 0.35.0, package-only Sandbox verification
+
+Published tag `v0.35.0` / `dc5403f`: PyPI, five signed multi-arch image editions,
+Margo OCI package/component and signed tar mirror, locked SBOM and MCP Registry.
+All release CI/publication jobs passed. Downloaded wheel/sdist/SBOM hashes and
+image/package/component signatures were verified before deployment.
+
+The unmodified OCI package was mirrored into Harbor with equal manifest digest.
+Real WFM deployment `be1357a5-a662-4569-9df6-778d920fd407` reached INSTALLED;
+its non-root/read-only-rootfs container was healthy and used the verified official
+factory image. **No source overlay:** installed metadata 0.35.0, site-packages
+paths, no PYTHONPATH, and five runtime module hashes identical to the official
+PyPI wheel. Sufficient synthetic replay measured one 6-second stop, root cause
+null; missing samples and stale current-mode input withheld the observation.
+All exported hashes verified; replay never claimed current plant readiness.
+Twenty live Mosquitto single-publication sessions plus silence expiry passed;
+MCP authentication returned 401/200. No physical OT gateway/plant or second vendor.
+
+Normal cleanup advanced manifest 11 → 12 → 13 without lowering the rollback
+floor. WFM/device caches/test containers/volumes are empty; the agent is running
+without test secrets. [Released-package evidence, ZIPs and limits](evidence/margo/released-0.35.0-sandbox-2026-11-22/README.md).
+
+
+## 2026-11-22 — diagnostic readiness reference (candidate, unreleased)
+
+Candidate source `c04b732df6abc6195edd6556a18280ad8e14572e`, package metadata
+0.34.1, on `feat/sandbox-diagnostic-readiness`; local baseline and origin/main
+were `f76ebb9`. This is not a published 0.34.1 artifact verification. The real
+Sandbox trial used the released **0.34.0** package/component/base image plus an
+explicit source overlay for CLI processes. WFM reported INSTALLED; the non-root,
+read-only-rootfs application was healthy. Sufficient synthetic run-state data
+produced one 6-second stop (physical cause null); missing critical samples and
+current-mode stale evidence both withheld the result. Replay never claimed live
+readiness. All exported inventory hashes verified. MCP auth boundary: 401 without
+a token, 200 initialize with the valid test token. No OT hardware/external model.
+
+Broader non-integration regression: **4743 passed, 2 skipped, 250 deselected**.
+The final guard/test additions were rerun separately: latest candidate focused,
+CLI governance and brand checks **51 passed**;
+repository Ruff check/format passed (697 files); Bandit Medium+ scan exit 0.
+The [dated evidence record](evidence/margo/readiness-sandbox-2026-11-22/README.md)
+contains the actual ZIP/HTML cards, audit references, input pins, timing and
+limitations, as well as the broader regression and cleanup outcomes.
+
+## 2026-11-21 — Sparkplug historical replay (local fix, not released)
+
+Baseline: local `main` ae443b7, package version 0.34.1; the correction is on
+`fix/sparkplug-historical-cache`, integrated into local main only; not pushed or
+published. This is an offline,
+synthetic protobuf cache regression, not an external gateway, broker/TCK or OEE test.
+
+`tests/test_sparkplug_historical_cache.py` failed in six cases before the fix
+(one existing-safe ordering passed). After the fix its seven cases pass, along
+with `test_uns_tap.py`, `test_sparkplug.py`, `test_sparkplug_parent_death.py` and
+`test_sparkplug_recorded_frames.py`: **76 passed**. Names and BIRTH-learned aliases
+are covered for node/device DATA. Historical values preserve the live value and
+timestamp, do not postpone expiry or revive an expired reading, and do not
+create a live reading when no live value exists. A subsequent live publish still
+updates the cache. Mixed history/live payloads work in both orders.
+
+Integration checks for this local change: `pytest -q -rs -m 'not integration'`
+completed with **4718 passed, 2 skipped, 250 deselected**. Skips: PROFINET's
+pnio-dcp does not support macOS; the missing-pyarrow error case is inapplicable
+because pyarrow is installed. The unfiltered run was interrupted while its Docker
+discovery test waited for dependency installation (1055 passed, 6 skipped before
+interruption); it is not a full-suite pass. Its test container was stopped.
+Full-repository `ruff check .`, `ruff format --check .` (692 files), and
+`bandit -q -r iaiops mcp_server --severity-level medium` passed. This includes
+the non-integration governance, brand-isolation and model-free-layer checks.
+
+Protocol basis: Sparkplug 3.0.0, `is_historical` field description (PDF page 75):
+[specification](https://sparkplug.eclipse.org/specification/version/3.0/documents/sparkplug-specification-3.0.0.pdf#page=75).
+This tap has no history sink: historical metrics remain decodable, but are
+excluded from its live-read cache. No gateway or downstream OEE correctness is claimed.
 
 > **This file records evidence, not intent.** Every row says what was executed, by
 > which test, at which rung of the ladder in
@@ -115,6 +337,56 @@ sample in the accessible workspace.
 
 **2b ≠ 2a, 2c ≠ 2b, and no amount of any of them adds up to 3.** Rung 3 is **zero
 for every protocol in both repos.** Nothing below changes that.
+
+## Source-only joint traffic demo (2026-11-13)
+
+On `delivery/igel-evaluation-033`, `demo/joint-traffic/` exercises a loopback
+pymodbus server through a read-only application TCP relay and existing governed
+CLI collection. A 90-second synthetic scenario / 93-second collection stored
+1,056 samples, observed 13.4s stopped and 18.1s blind, and generated a common
+source-labelled timeline. The fixture continues incrementing while collection
+connections are cut. No monitor findings are fabricated or imported by default.
+
+This does not raise any protocol's hardware-verification rung. Separate-host
+network visibility, Ubuntu/IGEL runtime, actual monitor exports and cross-host
+clock alignment remain **待核实**. The cut is not a packet-loss test. Detailed
+commands and test scope: [`../deploy/igel/evaluation/VERIFIED.md`](../deploy/igel/evaluation/VERIFIED.md).
+
+## Local OPC UA CA-chain/CRL fixture (2026-11-16)
+
+`tests/test_opcua_pki_live.py` drives the actual connector against an encrypted,
+strict local asyncua server with ephemeral root/intermediate/client certificates.
+Checks: valid chain accepted; missing issuer, revoked leaf, expired leaf and wrong
+ApplicationUri rejected. Root and intermediate are explicitly loaded into the
+fixture trust store; no root-only transmitted-chain discovery is claimed.
+
+This is same-stack software evidence, not a physical or independent .NET server
+PKI pass. Fixtures use correctly signed, current CRLs. asyncua's TrustStore loads
+revocation serials; these tests do not establish CRL signature/issuer/freshness
+validation. Vendor PKI, client-side chain validation and GDS remain pending.
+
+## External Tahu offline lifecycle probe (2026-11-16; merged via #300)
+
+Tahu develop `c19db8c926dcc8c1f28ad604a13d73d95f281323` Python helpers generated
+NBIRTH/DBIRTH/NDEATH payloads. Offline replay reproduced a child device reading
+remaining accessible after its parent's NDEATH on main `1508515`. Parent-death
+refusal and its regression landed on main in PR #300, still unreleased; an unrelated node remains readable and
+recovery requires the corresponding BIRTH messages. Reproduction/provenance:
+[`community/2026-11-16-entry-points.md`](community/2026-11-16-entry-points.md).
+
+72 relevant tests plus 14 boundary tests passed. This is independent-payload
+codec/cache evidence, not broker, device or TCK validation; no protocol rung is
+raised and no upstream defect is attributed to Tahu. Timestamp default behavior
+is already covered by upstream PRs #398/#472. No report was sent upstream.
+
+## Fledge notification function probe (2026-11-17)
+
+Pinned notification-service `e0e8437` reason enrichment was compiled locally with
+only a no-op logging sink. Five cases preserved supplied evaluation data and
+existing reason fields. Source caller inspection found enrichment before delivery
+queueing; the queue/plugin path itself was not executed. Full Fledge, release
+bundle, Docker and threshold/delivery integration remain untested. Report and raw
+result: [local probe](community/2026-11-17-fledge-notification.md).
 
 ## Base package (`iaiops`)
 
@@ -464,3 +736,105 @@ carrying; the notes above hold the detail and the defects each one found.
   device/handler in one interpreter unreliable. Worked around (one session sequence,
   one process); not diagnosed upstream.
 
+## Scan evidence V1 — worktree verification (2026-10-30)
+
+2026-11-09 merge review: restored the historical flat OPC UA model, EIP
+firmware/revision and S7/IO-Link hardware-version fallback fields for existing
+store and HTML report consumers. The public exchange still labels source UUIDs,
+hardware and reported revisions separately and does not promote a hardware
+fallback into firmware. The HTML report now calls its ambiguous columns legacy.
+The `os.link` unsupported-media path has an O_EXCL reservation and replace
+fallback. Focused discovery/export/report tests: 111 passed. No FAT/exFAT/SMB
+medium was mounted in this environment; the actual removable-media check stays
+`待核实` and is required before merging the V1 PR.
+The wider scan/runner/store/CLI suite passed 208 tests; full Ruff check and
+format check and Bandit Medium+ passed.
+
+2026-11-08 CI gate follow-up: Python 3.11 failed twice in the existing live
+MQTT tap test because a single publish could precede subscription activation.
+The helper described repeated publishing but did not perform it. Its test
+setup now republishes while waiting; this tests delivery after the subscription
+is ready without weakening the assertion that a stopped publisher becomes a
+stale-reading refusal. On commit `72943a5`, the real-broker CI and all six PR
+checks passed: Python 3.11 and 3.12 each reported 4920 passed, 38 skipped.
+
+2026-11-08 contract review: a mocked IO-Link master response was projected
+through the real identification and export code. Vendor, model and name now
+retain raw values and source fields; the model fallback reports the actual
+`productcode` or `devicefamily` branch. The S7 `ModuleName` fallback also
+records its chosen source. Focused scan-evidence and identification tests
+passed (77); the wider scan-evidence/store/runner/CLI/identification set passed
+(174), as did full Ruff check, Ruff format check, and Bandit Medium+.
+This is a code-path check, not a physical IO-Link/S7 device test.
+
+2026-11-08 lab preflight: `scan plan` for one authorized Ubuntu `Open-test` VM
+emitted no packets and previewed six TCP connects under `legacy-safe`. `scan run`
+then recorded exactly six connects, one live host, zero identified industrial
+devices, and a `partial` verdict because the local ARP cache could not be read.
+`scan export` wrote that stored scan, and the standalone stdlib validator accepted
+the JSON. The export preserved `partial` and the live host, reported
+`truncated: false`, and produced subject SHA-256
+`41654c7f7f5425fd5d3284e15301660f7744b5ec71225d9c8636de7fb235c92a`.
+The focused scan evidence/store/runner/CLI tests passed (109), as did Ruff check
+and format on changed Python files. This VM has no industrial protocol service:
+the run proves the real scan → store → export → validate path, not a device
+identity, platform import, or physical-device support claim.
+
+2026-11-04 rebase review: the branch rebased cleanly onto `origin/main` at
+`dca4bdd`. Focused scan evidence/store tests passed (41). `ruff check .`,
+`ruff format --check .`, and Bandit Medium+ passed. A full local run reported
+4886 passed, 49 skipped, 10 failed: one test requires this Mac's ARP cache to
+produce output, while nine live MCP HTTP tests received 502 from the local
+loopback path. These failures do not establish a product regression; Linux CI
+is needed for an independent full gate. The platform-import and authorized
+physical-device gaps below remain open.
+
+`tests/test_scan_evidence_v1.py` exercises stored scan → offline export →
+independent stdlib validator, repeat export digest, old-row unknown fields,
+same-ID conflict, atomic no-overwrite, version/tamper/duplicate rejection and
+CLI no-network behavior. Samples in `tests/data/scan_evidence_v1/` are **self-built
+fixtures**. No asset-platform importer or authorized physical device has been
+tested; V1 contract integration and the first field-device support claim remain
+`待核实`. This section records worktree verification, not a release.
+Release review also exercised L1-to-L2 abort isolation and L2 abort reporting
+for both a partial host list and an abort on the final host
+(`tests/test_discovery_runner.py::TestAbortIsStructural`). Those tests use
+injected probes; they do not establish device behavior.
+Release-review gates on this worktree: `pytest` **4894 passed, 49 skipped,
+1 deselected** (`test_the_local_cache_parses_without_notes` depends on this
+machine's empty `arp` output); `ruff check .`, `ruff format --check .`, and
+`bandit -q -r iaiops mcp_server -ll` passed. The gate does not close IA-06:
+there is no asset-platform importer integration or authorized physical-device
+sample in the accessible workspace.
+
+> **This file records evidence, not intent.** Every row says what was executed, by
+> which test, at which rung of the ladder in
+> [`PREVIEW-VERIFICATION.md`](PREVIEW-VERIFICATION.md) — and what was **not**.
+> If a claim here cannot be reproduced by running the named test, the claim is wrong
+> and should be deleted rather than softened.
+>
+> Last updated **2026-08-02** (third pass: four independent reviews of the day's
+> work found three more product defects — an RCA pre-incident window diluted to
+> its oldest samples on any historian with many tags, an IoTDB header whose
+> unrecognised column names failed silently, and a malformed `endpoint_url` that
+> still leaked a thread — plus a CI gate that checked container banners instead
+> of the ports the tests actually connect to, and two rung labels that claimed
+> more than they had. All fixed; see the 0.21.1 CHANGELOG entry.)
+>
+> Previously updated **2026-08-02** (second pass the same day: the two historian TSDBs
+> went from rung 1 to 2a, which cost two product fixes — see note ⁶ —
+> **PROFINET-DCP went from mock-only to 2b** on a veth pair, which cost a
+> documentation fix — see note ⁷ — **EtherNet/IP's PCCC and Micro800 routes joined
+> its Logix route at 2b**, **the MCP network transports and MTConnect `/assets`
+> joined the live set**, **OPC-UA met a third-party stack for the first time** and
+> cost two thread-leak fixes plus a documented interop wall — see note ⁸ — and the
+> NATS live tests now have a broker on every CI build instead of skipping). The
+> follow-up register at the bottom is the durable list of what is still worth
+> testing, what is not, and the open questions — it is there rather than in a chat
+> log so it survives the session that produced it.
+>
+> Previously updated 2026-08-01, after a code review of the day's changes found a
+> harness bug that made this file's S7 row overstate (WORD reads returned silently
+> wrong data), a test whose docstring described a wire path that never runs, and a
+> protocol classified one rung too high. All three are corrected below and the
+> corrections are visible rather than quietly folded in.

@@ -1,0 +1,34 @@
+{
+  "mode": "synthetic_offline",
+  "attempts": 8,
+  "counts": {
+    "COMPLETE": 3,
+    "GAPS": 2,
+    "REVIEW_REQUIRED": 2,
+    "INDETERMINATE": 1
+  },
+  "audit_chain": {
+    "ok": true,
+    "checked": 1,
+    "unhashed": 0
+  },
+  "replay": "passed",
+  "real_customer_validation": "NOT RUN",
+  "scope": "synthetic operator-run source demo, not field or scientific validation",
+  "combined_local_regressions": 59,
+  "test_files": [
+    "tests/test_lab_evidence_demo.py",
+    "tests/test_evidence_bundle.py",
+    "tests/test_shift_brief.py"
+  ],
+  "static_checks": {
+    "ruff": "passed",
+    "ruff_format": "passed",
+    "bandit_medium_plus": "zero findings"
+  },
+  "files": {
+    "demo/lab-evidence/evidence_demo.py": "1b5d987f963b9f9832df2326541290263007cae4d6ba73942fe4fcba8e884605",
+    "demo/lab-evidence/run_demo.py": "454be4575e090964ca8e196273069295346748d44d973a956bb210d833a152fa",
+    "demo/lab-evidence/fixture.json": "450063db3ce75f0bf746633f2f31f8e74287766650f436c990a919196937b5a8"
+  }
+}

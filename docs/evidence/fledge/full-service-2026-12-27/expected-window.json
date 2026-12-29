@@ -1,0 +1,45 @@
+{
+  "notification": "iaiops-window",
+  "cases": [
+    {
+      "name": "window-trigger-1",
+      "reason": "triggered",
+      "value_path": [
+        "data",
+        "iaiops_lab",
+        "value"
+      ],
+      "value": 91
+    },
+    {
+      "name": "window-clear-1",
+      "reason": "cleared",
+      "value_path": [
+        "data",
+        "iaiops_lab",
+        "value"
+      ],
+      "value": 52
+    },
+    {
+      "name": "window-trigger-2",
+      "reason": "triggered",
+      "value_path": [
+        "data",
+        "iaiops_lab",
+        "value"
+      ],
+      "value": 93
+    },
+    {
+      "name": "window-clear-2",
+      "reason": "cleared",
+      "value_path": [
+        "data",
+        "iaiops_lab",
+        "value"
+      ],
+      "value": 54
+    }
+  ]
+}

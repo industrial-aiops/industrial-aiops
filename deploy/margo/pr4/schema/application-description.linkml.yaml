@@ -1,0 +1,878 @@
+# yaml-language-server: $schema=https://linkml.io/linkml-model/linkml_model/jsonschema/meta.schema.json
+id: http://specification.margo.org/application-schema
+name: ApplicationDescription
+title: Application Description Schema
+description: >-
+  Schema for defining application metadata, deployment profiles, and parameters. 
+  The purpose of the Application Description is to enable an application's discovery, configuration, and deployment on Workload Targets.
+version: 1.0 
+prefixes:
+  linkml: https://w3id.org/linkml/
+  margo: https://specification.margo.org/
+imports:
+  - linkml:types
+
+default_prefix: margo
+
+
+# Class Definitions
+classes:
+  ApplicationDescription:
+    description: Root class for an application description.
+    attributes:
+      apiVersion:
+        description: Identifier of the version of the API the object definition follows. Must be "v1".
+        required: true
+        range: string
+        rank: 10
+      id:
+        description: >-
+          An identifier for the application. The id is used to help create unique identifiers where required, 
+          such as namespaces. The id must be lower case letters and numbers and MAY contain dashes. 
+          Uppercase letters, underscores and periods MUST NOT be used. The id MUST NOT be more than 200 characters.
+        rank: 25
+        range: string
+        required: true
+        pattern: ^[a-z0-9-]{1,200}$
+      metadata:
+        description: >-
+          Metadata element specifying characteristics about the application deployment.
+          See the [Metadata Attributes](#metadata-attributes) section below.
+        range: Metadata
+        required: true
+        rank: 30
+      deploymentProfiles:
+        description: >-
+          Deployment profiles element specifying the types of deployments the application supports. 
+          See the [Deployment](#deploymentprofile-attributes) section below.
+        range: DeploymentProfile 
+        multivalued: true
+        inlined: true
+        inlined_as_list: true
+        required: true
+        rank: 40
+      parameters:
+        description: >-
+          Parameters element specifying the configurable parameters to use when installing, or updating, the application.
+          Defined as a map where each key is the user-defined parameter name (e.g. `mysqlDatabase:`, `greeting:`, `idpName:`, `myAppEndpoint:`),
+          and value would be Parameter object, i.e. map[string]Parameter. When generating a deployment specification, the Workload Fleet Manager (WFM) MUST use a user-provided value when available.
+          If no user-provided value exists, the WFM MUST use the parameter's default value when defined. If neither a user-provided value nor a default value exists, the WFM MUST omit the parameter from the deployment specification.
+          The WFM MUST NOT serialize unresolved parameters as `null` or as data type-specific empty values. See the [Parameter](#parameter-attributes) section below.
+        range: Parameter 
+        multivalued: true
+        inlined: true
+        inlined_as_list: false
+        rank: 50
+      configuration:
+        description: >-
+          Configuration element specifying how parameters should be displayed to the user for setting the value 
+          as well as the rules to use to validate the user's input. 
+          See the [Configuration](#configuration-attributes) section below.
+        range: Configuration
+        rank: 60
+    slots:
+      - x-placeholder-extensions
+
+  Metadata:
+    description: Metadata about the application.
+    rank: 10
+    attributes:
+      name:
+        description: >-
+          The application's official name. 
+          This name is for display purposes only and can container whitespace and special characters.
+        rank: 20
+        range: string
+        required: true
+      description:
+        range: string
+        rank: 25
+      version:
+        description: The application's version.
+        rank: 30
+        range: string
+        required: true
+      catalog:
+        description: >-
+          Catalog element specifying the application's metadata for enabling its discovery.
+          See the [Catalog](#catalog-attributes) section below.
+        rank: 40
+        range: Catalog
+        required: true
+
+  Catalog:
+    description: Catalog metadata for displaying the application.
+    rank: 20
+    attributes:
+      application:
+        description: >-
+          Application element specifying the application specific metadata. 
+          See the [Application Metadata](#applicationmetadata-attributes) section below.
+        rank: 10
+        range: ApplicationMetadata 
+      author:
+        description: >-
+          Author element specifying metadata about the application's author. 
+          See the [Author Metadata](#author-attributes) section below.
+        rank: 20
+        range: Author
+        multivalued: true
+        inlined: true
+        inlined_as_list: true
+      organization:
+        description: >-
+          Organization element specifying metadata about the organization/company providing the application. 
+          See the [Organization Metadata](#organization-attributes) section below.
+        rank: 30
+        range: Organization
+        multivalued: true
+        required: true
+        inlined: true
+        inlined_as_list: true
+
+  ApplicationMetadata:
+    description: Metadata specific to the application.
+    rank: 30
+    attributes:
+      descriptionFile:
+        description: Link to the file containing the application's full description. The file should be a markdown file.
+        rank: 10
+        range: string
+      icon:
+        description: Link to the icon file (e.g., in PNG format).
+        rank: 20
+        range: string
+      licenseFile:
+        description: Link to the file that details the application's license. The file should either be a plain text, markdown or PDF file.
+        rank: 30
+        range: string
+      releaseNotes:
+        description: Statement about the changes for this application's release. The file should either be a markdown or PDF file.
+        rank: 40
+        range: string
+      site:
+        description: Link to the application's website.
+        rank: 50
+        range: string
+      tagline:
+        description: The application's slogan.
+        rank: 60
+        range: string
+      tags:
+        description: An array of strings that can be used to provide additional context for the application in a user interface to assist with task such as categorizing, searching, etc.
+        rank: 70
+        range: string
+        multivalued: true
+        inlined: true
+        inlined_as_list: true
+
+  Author:
+    description: Information about the application's author.
+    rank: 40
+    attributes:
+      name:
+        description: The name of the application's creator.
+        rank: 10
+        range: string
+      email:
+        description: Email address of the application's creator.
+        rank: 20
+        range: string
+        pattern: .*@[a-z0-9.-]*
+
+  Organization:
+    description: Information about the providing organization.
+    rank: 50
+    attributes:
+      name:
+        description: Organization responsible for the application's development and distribution.
+        rank: 10
+        range: string
+        required: true
+      site:
+        description: Link to the organization's website.
+        rank: 20
+        range: string
+
+  DeploymentProfile:
+    description: Represents a deployment configuration for the application.
+    rank: 60
+    attributes:
+      id:
+        description: >-
+          An identifier for the deployment profile, given by the application developer, used to uniquely identify this deployment profile from others within this application description's scope.
+        rank: 10
+        range: string
+        required: true
+      description:
+        description: >-
+          This human-readable description of a deployment profile allows for providing additional context about the deployment profile. E.g., the application developer can use this to describe the deployment profile's purpose,
+          such as the intended use case. Additionally, the application developer can use this to provide further details about the resources, peripherals, and interfaces required to run the application.
+        rank: 20
+        range: string
+        required: false
+      placementConstraints:
+        description: >-
+          Placement constraint match expressions required for the application to be placed on a Workload Target.
+          See the [PlacementConstraints](#placementconstraints-attributes) section below.
+        rank: 30
+        range: PlacementConstraints
+        multivalued: true
+        inlined: true
+        inlined_as_list: true
+        required: false
+    slots:
+      - key
+      - components
+      - x-placeholder-extensions
+
+  PlacementConstraints:
+    description: >-
+      Placement constraint match expressions required for the application to be placed on a Workload Target.
+    rank: 61
+    attributes:
+      matchExpressions:
+        description: >-
+          Match expressions evaluated against the Workload Target's reported characteristics.
+        range: MatchExpression
+        multivalued: true
+        inlined: true
+        inlined_as_list: true
+        required: true
+        rank: 10
+
+  MatchExpression:
+    description: An expression used to match a Workload Target characteristic or one of its properties.
+    rank: 62
+    rules:
+      - description: '`values` MUST be present when the operator is `In`.'
+        preconditions:
+          slot_conditions:
+            operator:
+              equals_string: In
+        postconditions:
+          slot_conditions:
+            values:
+              required: true
+      - description: '`values` MUST be present when the operator is `NotIn`.'
+        preconditions:
+          slot_conditions:
+            operator:
+              equals_string: NotIn
+        postconditions:
+          slot_conditions:
+            values:
+              required: true
+      - description: '`values` MUST be present when the operator is `Gt`.'
+        preconditions:
+          slot_conditions:
+            operator:
+              equals_string: Gt
+        postconditions:
+          slot_conditions:
+            values:
+              required: true
+      - description: '`values` MUST be present when the operator is `Lt`.'
+        preconditions:
+          slot_conditions:
+            operator:
+              equals_string: Lt
+        postconditions:
+          slot_conditions:
+            values:
+              required: true
+      - description: '`values` MUST be present when the operator is `GtEq`.'
+        preconditions:
+          slot_conditions:
+            operator:
+              equals_string: GtEq
+        postconditions:
+          slot_conditions:
+            values:
+              required: true
+      - description: '`values` MUST be present when the operator is `LtEq`.'
+        preconditions:
+          slot_conditions:
+            operator:
+              equals_string: LtEq
+        postconditions:
+          slot_conditions:
+            values:
+              required: true
+      - description: '`property` MUST be present when the operator is `In`.'
+        preconditions:
+          slot_conditions:
+            operator:
+              equals_string: In
+        postconditions:
+          slot_conditions:
+            property:
+              required: true
+      - description: '`property` MUST be present when the operator is `NotIn`.'
+        preconditions:
+          slot_conditions:
+            operator:
+              equals_string: NotIn
+        postconditions:
+          slot_conditions:
+            property:
+              required: true
+      - description: '`property` MUST be present when the operator is `Gt`.'
+        preconditions:
+          slot_conditions:
+            operator:
+              equals_string: Gt
+        postconditions:
+          slot_conditions:
+            property:
+              required: true
+      - description: '`property` MUST be present when the operator is `GtEq`.'
+        preconditions:
+          slot_conditions:
+            operator:
+              equals_string: GtEq
+        postconditions:
+          slot_conditions:
+            property:
+              required: true
+      - description: '`property` MUST be present when the operator is `Lt`.'
+        preconditions:
+          slot_conditions:
+            operator:
+              equals_string: Lt
+        postconditions:
+          slot_conditions:
+            property:
+              required: true
+      - description: '`property` MUST be present when the operator is `LtEq`.'
+        preconditions:
+          slot_conditions:
+            operator:
+              equals_string: LtEq
+        postconditions:
+          slot_conditions:
+            property:
+              required: true
+      - description: '`property` MUST be present when the operator is `ContainsAll`.'
+        preconditions:
+          slot_conditions:
+            operator:
+              equals_string: ContainsAll
+        postconditions:
+          slot_conditions:
+            property:
+              required: true
+      - description: '`property` MUST be present when the operator is `ContainsAny`.'
+        preconditions:
+          slot_conditions:
+            operator:
+              equals_string: ContainsAny
+        postconditions:
+          slot_conditions:
+            property:
+              required: true
+      - description: '`itemSelector` MUST be present when the operator is `ContainsAll`.'
+        preconditions:
+          slot_conditions:
+            operator:
+              equals_string: ContainsAll
+        postconditions:
+          slot_conditions:
+            itemSelector:
+              required: true
+      - description: '`itemSelector` MUST be present when the operator is `ContainsAny`.'
+        preconditions:
+          slot_conditions:
+            operator:
+              equals_string: ContainsAny
+        postconditions:
+          slot_conditions:
+            itemSelector:
+              required: true
+    attributes:
+      key:
+        description: The characteristic key to match.
+        range: string
+        required: true
+        rank: 10
+      property:
+        description: >-
+          An RFC 6901 JSON Pointer evaluated relative to the characteristic's
+          properties object. When omitted, the expression tests whether the
+          characteristic identified by key exists.
+        range: string
+        required: false
+        rank: 20
+      operator:
+        description: Operator used to evaluate the referenced value. See [SelectorOperator](#selectoroperator) for all permissible values.
+        range: SelectorOperator
+        required: true
+        rank: 30
+      values:
+        description: Values used by the operator when required for matching expressions.
+        range: Any
+        multivalued: true
+        inlined: true
+        inlined_as_list: true
+        required: false
+        rank: 40
+      itemSelector:
+        description: Selector evaluated against array elements. Required for the `ContainsAll` or `ContainsAny` operator.
+        range: ItemSelector
+        required: false
+        rank: 50
+
+  ItemSelector:
+    description: A set of item match expressions evaluated against array elements.
+    rank: 63
+    attributes:
+      matchExpressions:
+        description: Match expressions evaluated against an array element.
+        range: ItemMatchExpression
+        multivalued: true
+        inlined: true
+        inlined_as_list: true
+        required: true
+        rank: 10
+
+  ItemMatchExpression:
+    description: An expression used to match a property within an array element.
+    rank: 64
+    attributes:
+      property:
+        description: An RFC 6901 JSON Pointer evaluated relative to the array element.
+        range: string
+        required: true
+        rank: 10
+      operator:
+        description: Operator used to evaluate the referenced value.
+        range: SelectorOperator
+        required: true
+        rank: 20
+      values:
+        description: Values used by the operator when required for matching expressions.
+        range: Any
+        multivalued: true
+        inlined: true
+        inlined_as_list: true
+        required: false
+        rank: 30
+
+  Component:
+    description: A class representing a component of a deployment profile.
+    rank: 70
+    attributes:
+      name:
+        description: >-
+          A unique name used to identify the component package.
+          The name must be lower case letters and numbers and MAY contain dashes. 
+          Uppercase letters, underscores and periods MUST NOT be used.
+        required: true
+        range: string
+        rank: 10
+      properties:
+        description: >-
+           A dictionary element specifying the component packages's deployment details. 
+           See the [Component Properties](#componentproperties-attributes) section below.
+        range: ComponentProperties 
+        required: true
+        rank: 20
+    slots:
+      - x-placeholder-extensions
+  
+  ComponentProperties:
+    description: >-
+      Typed component properties providing OCI coordinates
+      and optional deployment behavior settings.
+    rank: 80
+    attributes:
+      repository:
+        description: >-
+          OCI repository URI for the component package
+          (e.g., oci://registry.example.com/org/component-name).
+          MUST be a valid OCI reference using the oci:// scheme.
+        rank: 10
+        range: string
+        required: true
+        pattern: "^oci://.+"
+      revision:
+        description: >-
+          OCI tag identifying the component version within the repository
+          (e.g., "1.0.0", "2.3.1", "1.0.0-rc1", "1.0.0_build.123").
+          MUST be a valid SemVer 2.0 string without a leading `v`.
+          SemVer build metadata separator `+` MUST be stored as `_`
+          because `+` is not a valid OCI tag character.
+          Implementations comparing this value against a SemVer string
+          MUST convert `_` back to `+` before comparison.
+        rank: 20
+        range: string
+        required: true
+        pattern: "^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)(?:-((?:0|[1-9]\\d*|\\d*[a-zA-Z-][0-9a-zA-Z-]*)(?:\\.(?:0|[1-9]\\d*|\\d*[a-zA-Z-][0-9a-zA-Z-]*))*))?(?:_([0-9a-zA-Z-]+(?:\\.[0-9a-zA-Z-]+)*))?$"
+      wait:
+        description: >-
+          Whether to wait for component installation to complete before proceeding.
+          Default is true. Only applies when multiple components are provided.
+        rank: 30
+        range: boolean
+      timeout:
+        description: >-
+          Maximum time to wait for component installation to complete.
+          Format is "##m##s" (e.g., "5m0s", "8m30s").
+          If installation does not complete before timeout, deployment fails.
+        rank: 40
+        range: string
+        pattern: "^\\d+m\\d+s$"
+
+  Parameter:
+    description: >-
+      Defines a configurable parameter for the application.
+      This object is used to build a property bag, i.e. `parameters`, defined in application description.
+      See `parameters` attribute under [ApplicationDescription Attributes](#top-level-attributes) section for better understanding.
+    rank: 90
+    attributes:
+      name: 
+        description: Name of the parameter.
+        rank: 10
+        identifier: true
+        required: true
+        range: string
+      value:
+        description: >-
+          The parameter's default value. 
+          Accepted data types are string, integer, double, boolean, array[string], array[integer], array[double], array[boolean].
+        rank: 20
+        any_of: #support for arrays still TBD
+          - range: boolean
+          - range: integer
+          - range: double
+          - range: string
+      targets:
+        description: >-
+          Used to indicate which component the value should be applied to when installing, or updating, the application. 
+          See the [Target](#target-attributes) section below.
+        rank: 30
+        range: Target
+        required: true
+        multivalued: true
+        inlined: true
+        inlined_as_list: true
+
+  Target:
+    description: Specifies where the parameter applies in the deployment.
+    rank: 100
+    attributes:
+      pointer:
+        description: >-
+          The name of the parameter in the deployment configuration. 
+          See the applicable deployment technology specification for details on how to reference the parameter in the deployment configuration.
+        rank: 10
+        range: string
+        required: true
+      components:
+        description: >-
+          Indicates which deployment profile [component](#component-attributes the parameter target applies to. 
+          The component name specified here MUST match a component name in the [deployment profiles](#deploymentprofile-attributes) section.
+        rank: 20
+        range: string
+        multivalued: true
+        required: true
+
+  Configuration:
+    description: Configuration layout and validation rules.
+    rank: 110
+    attributes:
+      sections:
+        description: >-
+          Sections are used to group related parameters together, 
+          so it is possible to present a user interface with a logical grouping of the parameters in each section. 
+          See the [Section](#section-attributes) section below.
+        rank: 10
+        range: Section
+        multivalued: true
+        inlined: true
+        inlined_as_list: true
+        required: true
+      schema:
+        description: >-
+          Schema is used to provide details about how to validate each parameter value. 
+          At a minimum, the parameter value must be validated to match the schema's data type. 
+          The schema indicates additional rules the provided value must satisfy to be considered valid input. 
+          See the [Schema](#schema-attributes) section below.
+        rank: 20
+        range: Schema
+        multivalued: true
+        inlined: true
+        inlined_as_list: true
+        required: true
+
+  Section:
+    description: Named sections within the configuration layout.
+    rank: 120
+    attributes:
+      name:
+        description: >-
+          The name of the section. This may be used in the user interface to show the grouping of the associated parameters within the section.
+        rank: 10
+        range: string
+        required: true
+      settings:
+        description: >-
+          Settings are used to provide instructions to the workload orchestration software vendor for displaying parameters to the user. 
+          A user MUST be able to provide values for all settings. 
+          See the [Setting](#setting-attributes) section below.
+        rank: 20
+        range: Setting
+        multivalued: true
+        inlined: true
+        inlined_as_list: true
+        required: true
+
+  Setting:
+    description: Individual configuration settings.
+    rank: 130
+    attributes:
+      parameter:
+        description: The name of the [parameter](#parameter-attributes) the setting is associated with.
+        rank: 10
+        range: string
+        required: true
+      name:
+        description: The parameter's display name to show in the user interface.
+        rank: 20
+        range: string
+        required: true
+      description:
+        description: The parameters's short description to provide additional context to the user in the user interface about what the parameter is for.
+        rank: 30
+        range: string
+      immutable:
+        description: If true, indicates the parameter value MUST not be changed once it has been set and used to install the application. Default is false if not provided.
+        rank: 40
+        range: boolean
+      schema:
+        description: The name of the schema definition to use to validate the parameter's value. See the [Schema](#schema-attributes) section below.
+        rank: 50
+        range: string
+        required: true
+
+  Schema:
+    description: Defines data type and rules for validating user provided parameter values. Subclasses (see below) define for each data type their own set of validation rules that can be used. The value MUST be validated against all rules defined in the schema.
+    rank: 140
+    attributes:
+      name:
+        description: The name of the schema rule. This used in the [setting](#setting-attributes) to link the setting to the schema rule.
+        rank: 10
+        range: string
+        required: true
+      dataType:
+        description: >-
+          Indicates the expected data type for the user provided value. 
+          Accepted values are string, integer, double, boolean, array[string], array[integer], array[double], array[boolean]. 
+          At a minimum, the provided parameter value MUST match the schema's data type if no other validation rules are provided.
+        rank: 20
+        range: string
+        required: true
+      #validationRule:
+      #  description: >-
+      #    Defines the validation rules to use to validate the user provided parameter value. 
+      #    The rules are based on the schema's data type and are listed below. 
+      #    The value MUST be validated against any validation rules defined in the schema.
+      #  rank: 30
+      #  range: ValidationRule
+      #  required: false
+
+  TextValidationSchema:
+    is_a: Schema
+    description: Extends schema to define a string/text-specific set of validation rules that can be used.
+    rank: 150
+    attributes:
+      allowEmpty:
+        description: >-
+          If true, a user MAY leave the value unspecified. Default is false if not provided.
+          This attribute controls validation of user input and does not define how values are serialized into a deployment specification.
+          If the user does not specify a value and there is no default value, the Workload Fleet Manager (WFM) MUST omit the parameter from the deployment specification and MUST NOT serialize the parameter as null or as a data type-specific empty value.
+        rank: 30
+        range: boolean
+        required: false
+      minLength:
+        description: If set, indicates the minimum number of characters the value must have to be considered valid.
+        rank: 40
+        range: integer
+        required: false
+      maxLength:
+        description: If set, indicates the maximum number of characters the value must have to be considered valid.
+        rank: 50
+        range: integer
+        required: false
+      regexMatch:
+        description: If set, indicates a regular expression to use to validate the value.
+        rank: 55
+        range: string
+        required: false
+
+  BooleanValidationSchema:
+    is_a: Schema
+    description: Extends schema to define a boolean-specific set of validation rules that can be used.
+    rank: 160
+    attributes:
+      allowEmpty:
+        description: >-
+          If true, a user MAY leave the value unspecified. Default is false if not provided.
+          This attribute controls validation of user input and does not define how values are serialized into a deployment specification.
+          If the user does not specify a value and there is no default value, the Workload Fleet Manager (WFM) MUST omit the parameter from the deployment specification and MUST NOT serialize the parameter as null or as a data type-specific empty value.
+        rank: 30
+        range: boolean
+        required: false
+
+  NumericIntegerValidationSchema:
+    is_a: Schema
+    description: Extends schema to define a integer-specific set of validation rules that can be used.
+    rank: 170
+    attributes:
+      allowEmpty:
+        description: >-
+          If true, a user MAY leave the value unspecified. Default is false if not provided.
+          This attribute controls validation of user input and does not define how values are serialized into a deployment specification.
+          If the user does not specify a value and there is no default value, the Workload Fleet Manager (WFM) MUST omit the parameter from the deployment specification and MUST NOT serialize the parameter as null or as a data type-specific empty value.
+        rank: 30
+        range: boolean
+        required: false
+      minValue:
+        description: If set, indicates the minimum allowed integer value the value must have to be considered valid.
+        rank: 50
+        range: integer
+        required: false
+      maxValue:
+        description: If set, indicates the maximum allowed integer value the value must have to be considered valid.
+        rank: 50
+        range: integer
+        required: false
+
+  NumericDoubleValidationSchema:
+    is_a: Schema
+    description: Extends schema to define a double-specific set of validation rules that can be used.
+    rank: 180
+    attributes:
+      allowEmpty:
+        description: >-
+          If true, a user MAY leave the value unspecified. Default is false if not provided.
+          This attribute controls validation of user input and does not define how values are serialized into a deployment specification.
+          If the user does not specify a value and there is no default value, the Workload Fleet Manager (WFM) MUST omit the parameter from the deployment specification and MUST NOT serialize the parameter as null or as a data type-specific empty value.
+        rank: 30
+        range: boolean
+        required: false
+      minValue:
+        description: If set, indicates the minimum value to be considered valid.
+        rank: 50
+        range: float
+        required: false
+      maxValue:
+        description: If set, indicates the maximum value to be considered valid.
+        rank: 50
+        range: float
+        required: false
+      minPrecision:
+        description: If set, indicates the minimum level of precision the value must have to be considered valid.
+        rank: 50
+        range: integer
+        required: false
+      maxPrecision:
+        description: If set, indicates the maximum level of precision the value must have to be considered valid.
+        rank: 50
+        range: integer
+        required: false
+
+  SelectValidationSchema:
+    is_a: Schema
+    description: Extends schema to define a specific set of validation rules that can be used for select options.
+    rank: 190
+    attributes:
+      allowEmpty:
+        description: >-
+          If true, a user MAY leave the value unspecified. Default is false if not provided.
+          This attribute controls validation of user input and does not define how values are serialized into a deployment specification.
+          If the user does not specify a value and there is no default value, the Workload Fleet Manager (WFM) MUST omit the parameter from the deployment specification and MUST NOT serialize the parameter as null or as a data type-specific empty value.
+        rank: 30
+        range: boolean
+        required: false
+      multiselect:
+        description: If true, indicates multiple values can be selected. If multiple values can be selected the resulting value is an array of the selected values. The default is false if not provided.
+        rank: 80
+        range: boolean
+        required: false
+      options:
+        description: This provides the list of acceptable options the user can select from. The data type for each option must match the parameter setting’s data type.
+        rank: 80
+        range: string
+        multivalued: true
+        required: true
+
+slots:
+  key:
+    description: >-
+          Defines the deployment technology key for this deployment profile.
+          See the applicable deployment technology specification for details on the key to use for the intended deployment technology.
+          The WFM Client will install the components in the same order they are listed in the application description file.
+    range: string
+    required: true
+    rank: 10
+
+  components:
+    description: >-
+      Component element indicating the components to deploy when installing the application. 
+      See the [Component](#component-attributes) section below.
+    range: Component
+    multivalued: true
+    required: true
+    inlined: true
+    inlined_as_list: true
+    rank: 20
+
+  x-placeholder-extensions:
+    description: >-
+      Allows addition of arbitrary object (mapping) whose contents 
+      suppliers use to provide vendor-specific functionality beyond what is defined in
+      the Margo specification. See the [Specification Extensions](#specification-extensions) section below for more details.
+    required: false
+    multivalued: true
+    inlined: true
+    inlined_as_list: false
+    rank: 999
+
+enums:
+  SelectorOperator:
+    permissible_values:
+      In:
+        description: Matches when the referenced value equals one of the supplied values.
+      NotIn:
+        description: Matches when the referenced value does not equal any supplied value.
+      Exists:
+        description: Matches when the referenced key is present.
+      DoesNotExist:
+        description: Matches when the referenced key is absent.
+      Gt:
+        description: Matches when the referenced value is greater than the supplied value.
+      Lt:
+        description: Matches when the referenced value is less than the supplied value.
+      GtEq:
+        description: Matches when the referenced value is greater than or equal to the supplied value.
+      LtEq:
+        description: Matches when the referenced value is less than or equal to the supplied value.
+      ContainsAll:
+        description: Matches when an array contains an object satisfying all item selector expressions.
+      ContainsAny:
+        description: Matches when an array contains an object satisfying any item selector expression.
+
+  CpuArchitectureType:
+    permissible_values:
+      amd64:
+        description: AMD 64-bit architecture.
+      arm64:
+        description: ARM 64-bit architecture.
+      arm:
+        description: ARM 32-bit architecture.
+      riscv64:
+        description: RISC-V 64-bit architecture.
+      other:
+        description: >-
+          Any other CPU architecture not listed here. The application developer MUST provide a description of the architecture in the deployment profile's `description` field.

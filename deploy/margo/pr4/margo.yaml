@@ -1,0 +1,29 @@
+apiVersion: v1
+id: io-github-industrial-aiops-iaiops-pr4-eval
+metadata:
+  name: Industrial-AIOps PR4 Evaluation
+  description: >-
+    Offline synthetic OT diagnosis, governed confirmation refusal and audit evidence.
+    No PLC, LLM, network listener or device writes. Evaluation only.
+  version: 0.37.0-pr4.1
+  catalog:
+    application:
+      tagline: Cross-platform deployment with reproducible diagnostic evidence
+      site: https://github.com/industrial-aiops/industrial-aiops
+    organization:
+      - name: Industrial-AIOps
+        site: https://github.com/industrial-aiops
+    author:
+      - name: wei
+        email: zhouwei008@gmail.com
+deploymentProfiles:
+  - id: iaiops-pr4-evidence
+    key: margo.org/deployment/compose
+    description: Secret-free, offline evaluation using an immutable published runtime image.
+    components:
+      - name: iaiops-pr4-eval
+        properties:
+          repository: oci://ghcr.io/industrial-aiops/iaiops-pr4-eval-compose
+          revision: 0.37.0-pr4.1
+          wait: true
+          timeout: 5m0s

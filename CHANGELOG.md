@@ -2,6 +2,34 @@
 
 ## Unreleased
 
+- Restore MQTT tap subscriptions after broker reconnect, invalidate cached values
+  and Sparkplug aliases on disconnect, and refuse reads until matching successful
+  SUBACK and fresh observations. Add a real broker/Last Will regression lab.
+
+- Prepare a separate non-executable-stack copy of the exact pinned TDengine
+  client for CI; preserve original bytes and require native import failures to
+  fail once installation is promised. Product client/dependency settings are unchanged.
+
+- Harden the synthetic laboratory evidence contract: isolate pure evaluation,
+  return stable input error codes/paths, bound attachment bytes/trace rows/JSON,
+  preserve clock uncertainty across retries and pin imported evaluator sources
+  for replay. Add golden/failure fixtures and the gated real-export checklist.
+  No real adapter, laboratory CLI/MCP tool or scientific approval is added.
+
+- Add a source-only synthetic laboratory-result evidence demo: retain all attempts,
+  separate supplied scientific labels from technical evidence checks, preserve
+  retries and emit audited HTML/JSON/ZIP with bounded offline replay. No laboratory
+  protocol, MCP tool, scientific approval or real-customer validation is added.
+
+- Prepare a separate Margo PR4 offline evaluation kit, pinned schema/Compose
+  provenance, reproducible OCI layouts and English setup/demo instructions.
+  Local package/container verification only; multi-vendor acceptance pending.
+
+- Add conservative prose-only PR checks while preserving full CI for code,
+  dependency, unknown changes and main; retain required-check names and propagate
+  scope/documentation failures. Add nightly/manual full runs, slow-test/JUnit
+  summaries, 14-day artifacts and bounded weekly dependency-update batches.
+
 ### Scan evidence exchange V1
 
 - Add the offline `iaiops scan export <scan-id> --out scan.json` command and a
@@ -31,6 +59,64 @@
   field.
   No platform import or physical-device validation has been claimed.
 
+## 0.37.0 — 2026-12-13
+
+- Add frozen single-channel drift evaluation with abstention/episode/delay metrics,
+  hashed replay bundles and an optional operator-run TEP converter. Raw data stays
+  local; first simulation score is not evidence of predictive field warning.
+- Add an audited deterministic offline shift brief using existing drift, quality,
+  loop and alarm engines; missing declarations/evidence remain insufficient.
+
+- Add pure frozen-reference slow statistical drift assessment (CUSUM/EWMA and
+  robust slope), shared by audited CLI and governed MCP. Bad/unknown evidence
+  breaks continuity; thin history abstains. Synthetic local verification only.
+
+- Prepare operator-run community review tools and lab examples for Margo, Fledge,
+  Sparkplug, SEAPATH and UA Cloud Library. Runtime validation is deferred; no protocol
+  runtime, device-write capability or dependency change.
+
+## 0.36.0 — 2026-11-22
+
+- Add an offline `pdm-evaluation run/open-case/feedback` workflow: frozen-policy
+  evaluation with declared asset/source splits, explicit abstention/coverage,
+  threshold-event metrics, hashed reproduction bundles and existing case/maintenance
+  linkage. Human confirmation remains explicit; no training or threshold update.
+- Preserve optional case evidence bindings through confirmation/dismissal and reject
+  attempts to rebind a PdM case to different prediction evidence.
+
+## 0.35.0 — 2026-11-22
+
+- Wait for broker connection and matching successful SUBACK before yielding an
+  MQTT tap session. Bound startup by the configured timeout; fail explicitly on
+  denied/missing acknowledgements. Real-broker tests wait for PUBACK rather than sleeps.
+
+- Add an audited offline `diagnostic-card` CLI and local HTML/ZIP evidence export
+  for the single-platform synthetic conveyor reference scenario. Separate declared
+  configuration from window-specific sample sufficiency; withhold observations
+  for missing/invalid/stale evidence. Replays never establish live readiness.
+
+- Keep Sparkplug historical/store-and-forward metrics out of the live-read
+  cache, preserving current values and their original freshness deadline.
+  Verified by offline synthetic protobuf replay only, not a physical gateway or OEE run.
+
+- Refuse cached Sparkplug device readings after their parent node NDEATH; add
+  an offline external-Tahu payload regression and community exploration evidence.
+
+- Align the `all` extra with the OPC UA pyOpenSSL compatibility floor (26.4).
+- Update the source-only IGEL joint demo baseline to 0.34.1; retain dated 0.33.0
+  verification records. This does not establish IGEL runtime validation.
+- Add local CA-chain/CRL OPC UA validation evidence and a community worklist.
+
+## 0.34.1 — 2026-11-14
+
+- Clarify MCP directory descriptions, explicit profile/stdio startup, writable
+  audit state and Glama claim/build settings; include maintainer `zw008`.
+- Reconcile released 0.33/0.34 capabilities with the roadmap and README.
+  Margo sandbox evidence covers fresh deployment and deletion; in-place
+  updates remain unsupported by that reference environment.
+- Refresh package, registry and edge image pins. Runtime behavior and governed
+  tool count are unchanged; scan-evidence Draft PRs are not included.
+
 ## 0.34.0 — 2026-11-09
 
 ### Margo edge health telemetry and rc.3 Compose Archive
@@ -58,7 +144,6 @@
   MCP cannot supply that attestation. CALL parameter addresses are references
   until a block interface proves their direction. Identity-query failures do
   not echo connection errors into the result.
-
 ### Sparkplug point draft
 
 - `iaiops mqtt point-draft` and governed MCP `sparkplug_point_draft` turn a
@@ -75,7 +160,6 @@
 - Update the current package, MCP registry and edge deployment descriptors to
   0.33.0. The 0.32.0 Margo CTT record remains historical evidence for that
   released artifact; this release has not been tested on a WFM/device.
-
 
 ## 0.32.0 — 2026-10-20
 

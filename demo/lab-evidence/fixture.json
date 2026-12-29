@@ -1,0 +1,385 @@
+{
+  "schema": "iaiops.lab-fixture/v1",
+  "synthetic": true,
+  "declared_by": "synthetic fixture author, not a real assay reviewer",
+  "qc_policy_revision": "fixture-qc-v1-unvalidated",
+  "max_snapshot_age_s": 60,
+  "runs": [
+    {
+      "run_id": "normal",
+      "sample_id": "sample-normal",
+      "method_revision": "method-v1",
+      "instrument_id": "synthetic-reader",
+      "start": "2026-12-01T10:00:00Z",
+      "end": "2026-12-01T10:10:00Z",
+      "snapshot_at": "2026-12-01T10:09:50Z",
+      "clock_verified": true,
+      "scientific_outcome": "positive",
+      "method_qc": "accepted",
+      "attachments": [
+        {
+          "kind": "raw_curve",
+          "run_id": "normal",
+          "sample_id": "sample-normal",
+          "method_revision": "method-v1",
+          "content": "elapsed_s,signal_au\n0,0.1\n1,0.3\n2,0.4\n",
+          "sha256": "8200e979bb098930038d737e2b34e0a31e1a67dcc3f306bd3d1fe1c5b2ae9c4d"
+        },
+        {
+          "kind": "result_export",
+          "run_id": "normal",
+          "sample_id": "sample-normal",
+          "method_revision": "method-v1",
+          "content": "{\"method_revision\": \"method-v1\", \"run_id\": \"normal\", \"sample_id\": \"sample-normal\", \"scientific_outcome\": \"positive\", \"synthetic\": true}\n",
+          "sha256": "a02a6b81a41edba37a02c6030ce0b2a36e89204f116f70bd08bb08c8e5158d88"
+        },
+        {
+          "kind": "method_record",
+          "run_id": "normal",
+          "sample_id": "sample-normal",
+          "method_revision": "method-v1",
+          "content": "{\"method_revision\": \"method-v1\", \"run_id\": \"normal\", \"sample_id\": \"sample-normal\", \"synthetic\": true}\n",
+          "sha256": "14d1a205dd299a6b2ae5863e4bd551fe65b3f291503d3790eeb9e298f2e62c81"
+        },
+        {
+          "kind": "qc_record",
+          "run_id": "normal",
+          "sample_id": "sample-normal",
+          "method_revision": "method-v1",
+          "content": "{\"method_qc\": \"accepted\", \"method_revision\": \"method-v1\", \"qc_policy_revision\": \"fixture-qc-v1-unvalidated\", \"run_id\": \"normal\", \"sample_id\": \"sample-normal\", \"synthetic\": true}\n",
+          "sha256": "4340318a5a15210b0db55dad3235dd6ad5fa92177810b18cb4f41d4ad3133660"
+        }
+      ],
+      "context_events": []
+    },
+    {
+      "run_id": "negative",
+      "sample_id": "sample-negative",
+      "method_revision": "method-v1",
+      "instrument_id": "synthetic-reader",
+      "start": "2026-12-01T11:00:00Z",
+      "end": "2026-12-01T11:10:00Z",
+      "snapshot_at": "2026-12-01T11:09:50Z",
+      "clock_verified": true,
+      "scientific_outcome": "negative",
+      "method_qc": "accepted",
+      "attachments": [
+        {
+          "kind": "raw_curve",
+          "run_id": "negative",
+          "sample_id": "sample-negative",
+          "method_revision": "method-v1",
+          "content": "elapsed_s,signal_au\n0,0.1\n1,0.3\n2,0.4\n",
+          "sha256": "8200e979bb098930038d737e2b34e0a31e1a67dcc3f306bd3d1fe1c5b2ae9c4d"
+        },
+        {
+          "kind": "result_export",
+          "run_id": "negative",
+          "sample_id": "sample-negative",
+          "method_revision": "method-v1",
+          "content": "{\"method_revision\": \"method-v1\", \"run_id\": \"negative\", \"sample_id\": \"sample-negative\", \"scientific_outcome\": \"negative\", \"synthetic\": true}\n",
+          "sha256": "3bfb01761fe975e8a2d3d8c82afe0a73129f0740cb7232eb4c30ff55ba8ee476"
+        },
+        {
+          "kind": "method_record",
+          "run_id": "negative",
+          "sample_id": "sample-negative",
+          "method_revision": "method-v1",
+          "content": "{\"method_revision\": \"method-v1\", \"run_id\": \"negative\", \"sample_id\": \"sample-negative\", \"synthetic\": true}\n",
+          "sha256": "4941017f8d88aea6d275c7b57e71fc71b0c7346734fadaf099e44bca7e7e23bc"
+        },
+        {
+          "kind": "qc_record",
+          "run_id": "negative",
+          "sample_id": "sample-negative",
+          "method_revision": "method-v1",
+          "content": "{\"method_qc\": \"accepted\", \"method_revision\": \"method-v1\", \"qc_policy_revision\": \"fixture-qc-v1-unvalidated\", \"run_id\": \"negative\", \"sample_id\": \"sample-negative\", \"synthetic\": true}\n",
+          "sha256": "c1f861d5a7c0c22458743d73e957d6211ef90ac6ed3c4db63e6a65c3dc6c0e5a"
+        }
+      ],
+      "context_events": []
+    },
+    {
+      "run_id": "missing",
+      "sample_id": "sample-missing",
+      "method_revision": "method-v1",
+      "instrument_id": "synthetic-reader",
+      "start": "2026-12-01T12:00:00Z",
+      "end": "2026-12-01T12:10:00Z",
+      "snapshot_at": "2026-12-01T12:09:50Z",
+      "clock_verified": true,
+      "scientific_outcome": "not_measured",
+      "method_qc": "accepted",
+      "attachments": [
+        {
+          "kind": "result_export",
+          "run_id": "missing",
+          "sample_id": "sample-missing",
+          "method_revision": "method-v1",
+          "content": "{\"method_revision\": \"method-v1\", \"run_id\": \"missing\", \"sample_id\": \"sample-missing\", \"scientific_outcome\": \"not_measured\", \"synthetic\": true}\n",
+          "sha256": "fc661dd52bda566826df385a982f3569fe8a59adeb6fa0705e0e490d0f77170c"
+        },
+        {
+          "kind": "method_record",
+          "run_id": "missing",
+          "sample_id": "sample-missing",
+          "method_revision": "method-v1",
+          "content": "{\"method_revision\": \"method-v1\", \"run_id\": \"missing\", \"sample_id\": \"sample-missing\", \"synthetic\": true}\n",
+          "sha256": "8526a1b10a2c0da06af7027b43568ac8739cbae903d53374568870ce48f7359e"
+        },
+        {
+          "kind": "qc_record",
+          "run_id": "missing",
+          "sample_id": "sample-missing",
+          "method_revision": "method-v1",
+          "content": "{\"method_qc\": \"accepted\", \"method_revision\": \"method-v1\", \"qc_policy_revision\": \"fixture-qc-v1-unvalidated\", \"run_id\": \"missing\", \"sample_id\": \"sample-missing\", \"synthetic\": true}\n",
+          "sha256": "b450a19162d23e779dd8d63a653ce756f87c0c4f6e9210857727ba8d33062b2d"
+        }
+      ],
+      "context_events": []
+    },
+    {
+      "run_id": "stale",
+      "sample_id": "sample-stale",
+      "method_revision": "method-v1",
+      "instrument_id": "synthetic-reader",
+      "start": "2026-12-01T13:00:00Z",
+      "end": "2026-12-01T13:10:00Z",
+      "snapshot_at": "2026-12-01T12:00:00Z",
+      "clock_verified": true,
+      "scientific_outcome": "inconclusive",
+      "method_qc": "accepted",
+      "attachments": [
+        {
+          "kind": "raw_curve",
+          "run_id": "stale",
+          "sample_id": "sample-stale",
+          "method_revision": "method-v1",
+          "content": "elapsed_s,signal_au\n0,0.1\n1,0.3\n2,0.4\n",
+          "sha256": "8200e979bb098930038d737e2b34e0a31e1a67dcc3f306bd3d1fe1c5b2ae9c4d"
+        },
+        {
+          "kind": "result_export",
+          "run_id": "stale",
+          "sample_id": "sample-stale",
+          "method_revision": "method-v1",
+          "content": "{\"method_revision\": \"method-v1\", \"run_id\": \"stale\", \"sample_id\": \"sample-stale\", \"scientific_outcome\": \"inconclusive\", \"synthetic\": true}\n",
+          "sha256": "735bd855a4e80c1f0b3f44693845f2eded8f536d4658a173b6fadedd69a90a93"
+        },
+        {
+          "kind": "method_record",
+          "run_id": "stale",
+          "sample_id": "sample-stale",
+          "method_revision": "method-v1",
+          "content": "{\"method_revision\": \"method-v1\", \"run_id\": \"stale\", \"sample_id\": \"sample-stale\", \"synthetic\": true}\n",
+          "sha256": "e8041803af334db1280ae94926f6ba13f25729f48a087b103e128d77ee3b5d45"
+        },
+        {
+          "kind": "qc_record",
+          "run_id": "stale",
+          "sample_id": "sample-stale",
+          "method_revision": "method-v1",
+          "content": "{\"method_qc\": \"accepted\", \"method_revision\": \"method-v1\", \"qc_policy_revision\": \"fixture-qc-v1-unvalidated\", \"run_id\": \"stale\", \"sample_id\": \"sample-stale\", \"synthetic\": true}\n",
+          "sha256": "382563b08f476e982ca9c66670f9dbe5e2f250baabaa34c9ab74dc2be67ed8f2"
+        }
+      ],
+      "context_events": []
+    },
+    {
+      "run_id": "context",
+      "sample_id": "sample-context",
+      "method_revision": "method-v1",
+      "instrument_id": "synthetic-reader",
+      "start": "2026-12-01T14:00:00Z",
+      "end": "2026-12-01T14:10:00Z",
+      "snapshot_at": "2026-12-01T14:09:50Z",
+      "clock_verified": true,
+      "scientific_outcome": "inconclusive",
+      "method_qc": "accepted",
+      "attachments": [
+        {
+          "kind": "raw_curve",
+          "run_id": "context",
+          "sample_id": "sample-context",
+          "method_revision": "method-v1",
+          "content": "elapsed_s,signal_au\n0,0.1\n1,0.3\n2,0.4\n",
+          "sha256": "8200e979bb098930038d737e2b34e0a31e1a67dcc3f306bd3d1fe1c5b2ae9c4d"
+        },
+        {
+          "kind": "result_export",
+          "run_id": "context",
+          "sample_id": "sample-context",
+          "method_revision": "method-v1",
+          "content": "{\"method_revision\": \"method-v1\", \"run_id\": \"context\", \"sample_id\": \"sample-context\", \"scientific_outcome\": \"inconclusive\", \"synthetic\": true}\n",
+          "sha256": "d3660482ddb05c0d2f95847e704caea89899f1f93e431175ec842612c2238873"
+        },
+        {
+          "kind": "method_record",
+          "run_id": "context",
+          "sample_id": "sample-context",
+          "method_revision": "method-v1",
+          "content": "{\"method_revision\": \"method-v1\", \"run_id\": \"context\", \"sample_id\": \"sample-context\", \"synthetic\": true}\n",
+          "sha256": "2bbd87ebdb9e9018c7ec522593529f85b25162a1ada3c16b224db15e0b2ae440"
+        },
+        {
+          "kind": "qc_record",
+          "run_id": "context",
+          "sample_id": "sample-context",
+          "method_revision": "method-v1",
+          "content": "{\"method_qc\": \"accepted\", \"method_revision\": \"method-v1\", \"qc_policy_revision\": \"fixture-qc-v1-unvalidated\", \"run_id\": \"context\", \"sample_id\": \"sample-context\", \"synthetic\": true}\n",
+          "sha256": "3b39503c0482ff0dd08aa0f0f16b47cb72dadf837a0eea5f8184befd44eb9e47"
+        }
+      ],
+      "context_events": [
+        {
+          "id": "synthetic-environment-event",
+          "observation": "simulated environment warning; no causal assertion",
+          "start": "2026-12-01T14:03:00Z",
+          "end": "2026-12-01T14:04:00Z"
+        }
+      ]
+    },
+    {
+      "run_id": "unknown",
+      "sample_id": "sample-unknown",
+      "method_revision": "method-v1",
+      "instrument_id": "synthetic-reader",
+      "start": "2026-12-01T15:00:00Z",
+      "end": "2026-12-01T15:10:00Z",
+      "snapshot_at": "2026-12-01T15:09:50Z",
+      "clock_verified": false,
+      "scientific_outcome": "negative",
+      "method_qc": "not_provided",
+      "attachments": [
+        {
+          "kind": "raw_curve",
+          "run_id": "unknown",
+          "sample_id": "sample-unknown",
+          "method_revision": "method-v1",
+          "content": "elapsed_s,signal_au\n0,0.1\n1,0.3\n2,0.4\n",
+          "sha256": "8200e979bb098930038d737e2b34e0a31e1a67dcc3f306bd3d1fe1c5b2ae9c4d"
+        },
+        {
+          "kind": "result_export",
+          "run_id": "unknown",
+          "sample_id": "sample-unknown",
+          "method_revision": "method-v1",
+          "content": "{\"method_revision\": \"method-v1\", \"run_id\": \"unknown\", \"sample_id\": \"sample-unknown\", \"scientific_outcome\": \"negative\", \"synthetic\": true}\n",
+          "sha256": "0fb059a8d477c09fff53475c2f0c5f1f444e1bb028a109bf8686d5fe6340b7d9"
+        },
+        {
+          "kind": "method_record",
+          "run_id": "unknown",
+          "sample_id": "sample-unknown",
+          "method_revision": "method-v1",
+          "content": "{\"method_revision\": \"method-v1\", \"run_id\": \"unknown\", \"sample_id\": \"sample-unknown\", \"synthetic\": true}\n",
+          "sha256": "0b88611a34f5e167806f1ac48d8d58360c75975cb78c7dffc3786f8f9d0c75bc"
+        },
+        {
+          "kind": "qc_record",
+          "run_id": "unknown",
+          "sample_id": "sample-unknown",
+          "method_revision": "method-v1",
+          "content": "{\"method_qc\": \"not_provided\", \"method_revision\": \"method-v1\", \"qc_policy_revision\": \"fixture-qc-v1-unvalidated\", \"run_id\": \"unknown\", \"sample_id\": \"sample-unknown\", \"synthetic\": true}\n",
+          "sha256": "8cf539d4d8c0d5c1db3382e80313e96045a5c3c91a823419a4e54532ebd928c0"
+        }
+      ],
+      "context_events": []
+    },
+    {
+      "run_id": "retry",
+      "sample_id": "sample-missing",
+      "method_revision": "method-v2",
+      "instrument_id": "synthetic-reader",
+      "start": "2026-12-01T16:00:00Z",
+      "end": "2026-12-01T16:10:00Z",
+      "snapshot_at": "2026-12-01T16:09:50Z",
+      "clock_verified": true,
+      "scientific_outcome": "positive",
+      "method_qc": "accepted",
+      "attachments": [
+        {
+          "kind": "raw_curve",
+          "run_id": "retry",
+          "sample_id": "sample-missing",
+          "method_revision": "method-v2",
+          "content": "elapsed_s,signal_au\n0,0.1\n1,0.3\n2,0.4\n",
+          "sha256": "8200e979bb098930038d737e2b34e0a31e1a67dcc3f306bd3d1fe1c5b2ae9c4d"
+        },
+        {
+          "kind": "result_export",
+          "run_id": "retry",
+          "sample_id": "sample-missing",
+          "method_revision": "method-v2",
+          "content": "{\"method_revision\": \"method-v2\", \"run_id\": \"retry\", \"sample_id\": \"sample-missing\", \"scientific_outcome\": \"positive\", \"synthetic\": true}\n",
+          "sha256": "d4c67f6d7ad8d1aeafb2db0015092dd3f501d059d9aec76756442fd39f262b08"
+        },
+        {
+          "kind": "method_record",
+          "run_id": "retry",
+          "sample_id": "sample-missing",
+          "method_revision": "method-v2",
+          "content": "{\"method_revision\": \"method-v2\", \"run_id\": \"retry\", \"sample_id\": \"sample-missing\", \"synthetic\": true}\n",
+          "sha256": "177c4183cab7ce6471d65ab393622be6bb6d68982ac7107ec862c703b6d232d2"
+        },
+        {
+          "kind": "qc_record",
+          "run_id": "retry",
+          "sample_id": "sample-missing",
+          "method_revision": "method-v2",
+          "content": "{\"method_qc\": \"accepted\", \"method_revision\": \"method-v2\", \"qc_policy_revision\": \"fixture-qc-v1-unvalidated\", \"run_id\": \"retry\", \"sample_id\": \"sample-missing\", \"synthetic\": true}\n",
+          "sha256": "f0c56ef01df9afb349ca198877eab3444852d728a212785c3a72362be03b48c8"
+        }
+      ],
+      "context_events": [],
+      "retest_of": "missing"
+    },
+    {
+      "run_id": "qc-rejected",
+      "sample_id": "sample-qc-rejected",
+      "method_revision": "method-v1",
+      "instrument_id": "synthetic-reader",
+      "start": "2026-12-01T17:00:00Z",
+      "end": "2026-12-01T17:10:00Z",
+      "snapshot_at": "2026-12-01T17:09:50Z",
+      "clock_verified": true,
+      "scientific_outcome": "negative",
+      "method_qc": "rejected",
+      "attachments": [
+        {
+          "kind": "raw_curve",
+          "run_id": "qc-rejected",
+          "sample_id": "sample-qc-rejected",
+          "method_revision": "method-v1",
+          "content": "elapsed_s,signal_au\n0,0.1\n1,0.3\n2,0.4\n",
+          "sha256": "8200e979bb098930038d737e2b34e0a31e1a67dcc3f306bd3d1fe1c5b2ae9c4d"
+        },
+        {
+          "kind": "result_export",
+          "run_id": "qc-rejected",
+          "sample_id": "sample-qc-rejected",
+          "method_revision": "method-v1",
+          "content": "{\"method_revision\": \"method-v1\", \"run_id\": \"qc-rejected\", \"sample_id\": \"sample-qc-rejected\", \"scientific_outcome\": \"negative\", \"synthetic\": true}\n",
+          "sha256": "fe244b5efe7808762a534af42c68c4c9b4acff9e8b40dcb588db66db1228bdd9"
+        },
+        {
+          "kind": "method_record",
+          "run_id": "qc-rejected",
+          "sample_id": "sample-qc-rejected",
+          "method_revision": "method-v1",
+          "content": "{\"method_revision\": \"method-v1\", \"run_id\": \"qc-rejected\", \"sample_id\": \"sample-qc-rejected\", \"synthetic\": true}\n",
+          "sha256": "eeebd78afd9cbe665f17456b7eabb1ec551b7e934d25de3432a8136b0f481236"
+        },
+        {
+          "kind": "qc_record",
+          "run_id": "qc-rejected",
+          "sample_id": "sample-qc-rejected",
+          "method_revision": "method-v1",
+          "content": "{\"method_qc\": \"rejected\", \"method_revision\": \"method-v1\", \"qc_policy_revision\": \"fixture-qc-v1-unvalidated\", \"run_id\": \"qc-rejected\", \"sample_id\": \"sample-qc-rejected\", \"synthetic\": true}\n",
+          "sha256": "eb1f9bbe01e57cc5e9c3bf8e9aa5f639e0a3370b1b2f3f5b6d7c12c40ce60576"
+        }
+      ],
+      "context_events": []
+    }
+  ]
+}

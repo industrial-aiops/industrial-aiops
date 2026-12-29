@@ -1,0 +1,12 @@
+{
+  "core_commit": "b6c427bf02dcbfce749c0c2a6a9eb7bdf73fa17a",
+  "scope": "Full source build under linux/amd64 QEMU; no running services",
+  "original_c_install": 2,
+  "plus_prefix_c_install": 0,
+  "same_target": true,
+  "logs": {
+    "iaiops-fledge-c-install-plus.log": "82446a5f6d9df9fa25ce1e4174691f0ebd9b21b1fc4de8c6ea37dad1e7324617",
+    "iaiops-fledge-c-install-original.log": "21ec14a88c53b3b3fe7b848ad69dc80e61e57627b7146ec298b11bec2fe82ab2"
+  },
+  "limits": "Native reduced CMake recipe control is separate; not a native full Fledge build or release matrix"
+}

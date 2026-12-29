@@ -1,0 +1,63 @@
+name: Community runtime lab
+on:
+  workflow_dispatch:
+    inputs:
+      lab_ack:
+        description: Acknowledge disposable hosted-runner synthetic services
+        type: boolean
+        required: true
+        default: false
+permissions:
+  contents: read
+jobs:
+  fledge-jobserver:
+    if: ${{ inputs.lab_ack }}
+    runs-on: ubuntu-22.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch pinned Makefile
+        run: >-
+          curl --fail --location --retry 2 -o /tmp/iaiops-fledge-Makefile
+          https://raw.githubusercontent.com/fledge-iot/fledge/b6c427bf02dcbfce749c0c2a6a9eb7bdf73fa17a/Makefile
+      - name: Compare original and recursive-recipe controls on native Linux
+        run: >-
+          python3 scripts/community/fledge_jobserver_probe.py
+          --makefile /tmp/iaiops-fledge-Makefile --out fledge-jobserver-result.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fledge-jobserver-result
+          path: fledge-jobserver-result.json
+          retention-days: 14
+  seapath-service:
+    if: ${{ inputs.lab_ack }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch pinned collector and checksum-verified exporter
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/iaiops-service-fixture
+          cd /tmp/iaiops-service-fixture
+          curl --fail --location --retry 2 -o lvm_textfile.py https://raw.githubusercontent.com/seapath/ansible/d66f4108a2deced18a4ed482bac5c900206134b9/roles/deploy_prometheus_exporters/files/lvm_textfile.py
+          echo 'fbfb2226f11c7adaa93374c88870672b7bbc908d946bcf154fe54b34c24d8ee1  lvm_textfile.py' | sha256sum -c -
+          base=https://github.com/prometheus/node_exporter/releases/download/v1.13.1
+          curl --fail --location --retry 2 -O "$base/node_exporter-1.13.1.linux-amd64.tar.gz"
+          curl --fail --location --retry 2 -O "$base/sha256sums.txt"
+          grep ' node_exporter-1.13.1.linux-amd64.tar.gz$' sha256sums.txt | sha256sum -c -
+          tar -xzf node_exporter-1.13.1.linux-amd64.tar.gz
+      - name: Exercise real systemd and exporter with synthetic LVM reports
+        run: >-
+          python3 scripts/community/seapath_service_lab.py --execute --lab-ack
+          --source /tmp/iaiops-service-fixture/lvm_textfile.py
+          --exporter /tmp/iaiops-service-fixture/node_exporter-1.13.1.linux-amd64/node_exporter
+          --out seapath-service-result.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: seapath-service-result
+          path: seapath-service-result.json
+          retention-days: 14

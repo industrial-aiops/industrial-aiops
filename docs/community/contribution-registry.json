@@ -1,0 +1,368 @@
+{
+  "owner": "zw008",
+  "scope": "本轮已核对的工业 OT 社区记录，非账号全部 GitHub 活动",
+  "records": [
+    {
+      "repo": "margo/conformance_test_toolkit",
+      "number": 16,
+      "kind": "pr",
+      "role": "author",
+      "summary": "CTT 报告记录应用包来源",
+      "next_action": "已合入 dev；通过 #17 跟踪 main 的承接"
+    },
+    {
+      "repo": "margo/conformance_test_toolkit",
+      "number": 17,
+      "kind": "pr",
+      "role": "related",
+      "summary": "他人发起的 dev→main 汇总，包含 #16",
+      "next_action": "不是本人提交；核对实际运行版本"
+    },
+    {
+      "repo": "margo/conformance_test_toolkit",
+      "number": 20,
+      "kind": "pr",
+      "role": "author",
+      "summary": "修复 Compose OTEL 参数插值和默认值解析",
+      "next_action": "固定新提交重跑 CTT，不改写历史失败结果"
+    },
+    {
+      "repo": "margo/conformance_test_toolkit",
+      "number": 21,
+      "kind": "pr",
+      "role": "author",
+      "summary": "Compose OCI 格式及归档校验；PAX 元数据、逐 requirement 结果、超时 NOT RUN、REG-037",
+      "next_action": "2026-12-16：已合入 dev（a3167b2）；维护者独立复测 1177fbe 通过，文档清理 ec4f845 完成。#18 已关闭；剩余七条 Archive 规则由 #22 跟踪，无实现承诺或截止时间",
+      "review_followup": {
+        "checked_date": "2026-12-12",
+        "commit": "1423179c5b76958cc9b423414dd89cdd09f96282",
+        "result_comment_url": "https://github.com/margo/conformance_test_toolkit/pull/21#issuecomment-7646546888",
+        "evidence": "docs/community/2026-12-12-ctt21-review.md",
+        "status": "historical review completed; merged into dev, see completion",
+        "validation": {
+          "platform": "macOS/arm64",
+          "go_version": "1.26.4",
+          "passing_tests_and_subtests": 76,
+          "race_repetitions": 5,
+          "go_vet": "passed",
+          "diff_check": "passed before commit"
+        },
+        "limits": "Local tests only; no upstream CI, live registry, WFM/device or full conformance claim"
+      },
+      "completion": {
+        "checked_date": "2026-12-16",
+        "status": "merged",
+        "target_branch": "dev",
+        "merge_commit": "a3167b23f8f79c43f076a2aa46a4c924d22f0f42",
+        "maintainer_retest_url": "https://github.com/margo/conformance_test_toolkit/pull/21#issuecomment-7733407639",
+        "followup_issue_url": "https://github.com/margo/conformance_test_toolkit/issues/22"
+      }
+    },
+    {
+      "repo": "margo/conformance_test_toolkit",
+      "number": 18,
+      "kind": "issue",
+      "role": "author",
+      "summary": "CTT 漏检 rc.3 Compose OCI 组件格式",
+      "next_action": "2026-12-16：已由 #21 修复并关闭；不重开。维护者要求的剩余 REG-026/028/030–034 已另建 #22"
+    },
+    {
+      "repo": "margo/conformance_test_toolkit",
+      "number": 19,
+      "kind": "issue",
+      "role": "author",
+      "summary": "OTEL 插值被误判为非 OTLP exporter",
+      "next_action": "关联已合并 #20；关闭不等于本地已重测"
+    },
+    {
+      "repo": "margo/sandbox",
+      "number": 490,
+      "kind": "issue",
+      "role": "author",
+      "summary": "Compose 更新删除命名状态卷",
+      "next_action": "2026-12-16 已关闭：理由为 Sandbox 不支持更新流程，不等于状态卷保留问题已修复；通过 specification #201 跟踪升级/重配置与审计状态保留验收"
+    },
+    {
+      "repo": "margo/sandbox",
+      "number": 491,
+      "kind": "issue",
+      "role": "author",
+      "summary": "错误 servicePort 与 CLI 误报成功",
+      "next_action": "原 issue 已关闭；main 非交互错误检查已存在，交互误报成功和 set-e 清理缺口由新 PR #545 补齐；7项离线测试通过，待复审及真实环境验证"
+    },
+    {
+      "repo": "margo/specification",
+      "number": 145,
+      "kind": "issue",
+      "role": "commenter",
+      "summary": "参与敏感信息管理策略讨论",
+      "next_action": "关注外部密钥引用与部署凭据边界"
+    },
+    {
+      "repo": "margo/specification-enhancements",
+      "number": 66,
+      "kind": "comment",
+      "role": "commenter",
+      "summary": "补充 RS-485 冲突与资源预留用例",
+      "next_action": "2026-12-13 核对：SUP 于 12-04 closed_unmerged；核心拆分后由后续 SUP 承接，不应视为已批准。继续关注资源预留、冲突解决及秘密引用边界",
+      "comment_id": 6730346103
+    },
+    {
+      "repo": "margo/specification-enhancements",
+      "number": 103,
+      "kind": "comment",
+      "role": "commenter",
+      "summary": "询问规范增强与部署衔接",
+      "next_action": "2026-12-13：仍 open；12-11 新讨论支持可选微服务组合。关注 #168 与 core/deployment 拆分，保留卷保留和就绪期限问题；暂无要求本人改码",
+      "comment_id": 6730348290
+    },
+    {
+      "repo": "eclipse-tahu/tahu",
+      "number": 472,
+      "kind": "pr",
+      "role": "author",
+      "summary": "Python addMetric 默认时间戳按调用时计算",
+      "next_action": "ECA 已通过：eclipsefdn/eca SUCCESS（2026-12-02 检查）；PR 仍 open，等待维护者 review。无需重复注册或重签 ECA；后续与 #398 去重",
+      "legal_check": {
+        "context": "eclipsefdn/eca",
+        "state": "SUCCESS",
+        "checked_at": "2026-12-26",
+        "last_run": "2026-12-02T06:21:24Z"
+      }
+    },
+    {
+      "repo": "industrial-aiops/industrial-aiops",
+      "number": 299,
+      "kind": "pr",
+      "role": "author",
+      "summary": "IGEL 基线、依赖下限、PKI 与社区清单",
+      "next_action": "IGEL/AGNES 与独立厂商 PKI 验证仍单列"
+    },
+    {
+      "repo": "industrial-aiops/industrial-aiops",
+      "number": 300,
+      "kind": "pr",
+      "role": "author",
+      "summary": "父节点 NDEATH 拒绝设备缓存、外部 Tahu 报文回归",
+      "next_action": "Merged and shipped from v0.35.0; actual Last Will/reconnect follow-up in candidate #323; broader protocol/field validation remains"
+    },
+    {
+      "repo": "industrial-aiops/industrial-aiops",
+      "number": 301,
+      "kind": "pr",
+      "role": "author",
+      "summary": "Fledge 通知函数复现及 #300 状态同步",
+      "next_action": "实际 delivery-plugin 入参与完整服务仍待验证"
+    },
+    {
+      "repo": "industrial-aiops/industrial-aiops",
+      "number": 302,
+      "kind": "pr",
+      "role": "author",
+      "summary": "Fledge/PIVOT 贡献材料与后续提交记录",
+      "next_action": "已合并；对应 Fledge #1748 与 PIVOT #2 的当前状态见本次 API 快照"
+    },
+    {
+      "repo": "fledge-iot/fledge",
+      "number": 1748,
+      "kind": "pr",
+      "role": "author",
+      "summary": "补充通知 reason.data 文档、取值方法与单条/窗口边界",
+      "next_action": "2026-11-18：DCO 通过，无 review/评论；#304 补充原生回调边界验证，实际服务/插件仍待验证"
+    },
+    {
+      "repo": "fledge-power/fledgepower-pivot-model",
+      "number": 2,
+      "comment_id": 6946004370,
+      "kind": "comment",
+      "role": "commenter",
+      "summary": "提交三个 PIVOT 示例的无损读取结果，询问权威 schema 和 Python API",
+      "next_action": "等待维护者明确模型定义；这是讨论回复，不是实现 PR"
+    },
+    {
+      "repo": "industrial-aiops/industrial-aiops",
+      "number": 303,
+      "kind": "pr",
+      "role": "author",
+      "summary": "社区贡献台账、只读 GitHub API 刷新与提交身份核对",
+      "next_action": "已合并；维护 registry 并以只读 API 刷新台账；当前状态与历史实验结论分开"
+    },
+    {
+      "repo": "industrial-aiops/industrial-aiops",
+      "number": 304,
+      "kind": "pr",
+      "role": "author",
+      "summary": "Fledge 原生投递回调边界复现及 2026-11-18 社区跟进",
+      "next_action": "已合并；本地原生回调边界验证不等于完整服务，实际插件捕获仍待验证"
+    },
+    {
+      "repo": "margo/specification",
+      "number": 201,
+      "comment_id": 7367894577,
+      "kind": "comment",
+      "role": "commenter",
+      "summary": "提供同版本重配置与审计状态保留的应用供应商验收附录，联动 #156/回执机制",
+      "next_action": "已于 2026-12-03 回复；等待 SUP 负责人反馈，未提交实现 PR；测试仍留到周末"
+    },
+    {
+      "repo": "margo/symphony",
+      "number": 92,
+      "kind": "pr",
+      "role": "author",
+      "summary": "并发 bundle 替换与 manifest 版本保护",
+      "next_action": "已补充并发场景说明；跟进当前 review/CI，真实实验环境回归仍单列"
+    },
+    {
+      "repo": "margo/symphony",
+      "number": 93,
+      "kind": "pr",
+      "role": "author",
+      "summary": "基于最新 main 收窄为部署就绪保护；HTTP 409/400 与零写入回归",
+      "next_action": "fc7ef8d 就绪保护已推送，过时转换路径已移除；等待维护者反馈。历史 race25次/vet 与 fork CI 不能替代现场验证"
+    },
+    {
+      "repo": "margo/conformance_test_toolkit",
+      "number": 22,
+      "kind": "issue",
+      "role": "author",
+      "summary": "跟踪剩余七条 Compose Archive 校验及验收标准：REG-026/028/030–034",
+      "next_action": "2026-12-16：按维护者要求创建；等待社区确认范围和安排，无实现认领、截止时间或新缺陷复现声明"
+    },
+    {
+      "repo": "margo/sandbox",
+      "number": 545,
+      "kind": "pr",
+      "role": "author",
+      "summary": "EasyCLI 交互部署失败传播与非交互 set-e 临时文件清理",
+      "next_action": "2026-12-17：已提交 fa0e9cb；7项离线测试、bash -n、ShellCheck error级及 diff检查通过；原 main 三项回归失败。等待维护者复审，不重开 #491"
+    },
+    {
+      "repo": "industrial-aiops/industrial-aiops",
+      "number": 305,
+      "kind": "pr",
+      "role": "author",
+      "summary": "社区验证工具与 Margo 验收清单",
+      "next_action": "已合并；39项本地回归通过，真实环境和原生插件验证仍待完成"
+    },
+    {
+      "repo": "industrial-aiops/industrial-aiops",
+      "number": 306,
+      "kind": "pr",
+      "role": "author",
+      "summary": "CTT #21 审核修改与测试台账",
+      "next_action": "已合并；后续 CTT #21 已合入 dev，七条剩余规则见 #22"
+    },
+    {
+      "repo": "industrial-aiops/industrial-aiops",
+      "number": 307,
+      "kind": "pr",
+      "role": "author",
+      "summary": "Margo 贡献结果与就绪修复跟进",
+      "next_action": "已合并；等待上游复审并在恢复实验环境后验证"
+    },
+    {
+      "repo": "industrial-aiops/industrial-aiops",
+      "number": 308,
+      "kind": "pr",
+      "role": "author",
+      "summary": "Margo PR4 评估包和英文 demo",
+      "next_action": "已合并 main dc0e92bf；签名发布、跨厂商 WFM/Target 和 Collector 验收仍待完成"
+    },
+    {
+      "repo": "industrial-aiops/industrial-aiops",
+      "number": 295,
+      "kind": "pr",
+      "role": "author",
+      "summary": "独立eKuiper/Tahu示例与安装版0.37.0实测",
+      "next_action": "Merged main d8192a3; actual Last Will/reconnect follow-up passes in candidate #323; broader EoN/event-time/TLS/equipment remain separate"
+    },
+    {
+      "repo": "industrial-aiops/industrial-aiops",
+      "number": 321,
+      "kind": "pr",
+      "role": "author",
+      "summary": "Fledge最终源码清理验证与贡献台账/工作清单",
+      "next_action": "已合入main a38ac01；外部notification-service #111 DCO通过但仍待维护者review，不能混算为上游已合并。"
+    },
+    {
+      "repo": "fledge-iot/fledge-service-notification",
+      "number": 111,
+      "kind": "pr",
+      "role": "author",
+      "summary": "Serialize notification deletion and queued reconfiguration; exact-source synthetic cleanup regression",
+      "next_action": "d0c29ee；DCO SUCCESS、REVIEW_REQUIRED，无新评论/review/行内请求；等待维护者审核，发布版本矩阵和真实设备仍单列。"
+    },
+    {
+      "repo": "OPCFoundation/UA-CloudLibrary",
+      "number": 329,
+      "kind": "pr",
+      "role": "author",
+      "summary": "Fix multipart MemoryStream capacity decoding; actual authorized PostgreSQL original/fixed 99+1 vs 100 pass",
+      "next_action": "Await maintainer review; no public-service, equipment or release claim"
+    },
+    {
+      "repo": "fledge-iot/fledge",
+      "number": 1758,
+      "kind": "pr",
+      "role": "author",
+      "summary": "Preserve c_install recursive-make jobserver; native serial fallback and emulated failure controls",
+      "next_action": "DCO SUCCESS; await maintainer review; keep notification #111 and docs #1748 separate"
+    },
+    {
+      "repo": "industrial-aiops/industrial-aiops",
+      "number": 323,
+      "kind": "pr",
+      "role": "author",
+      "summary": "Restore MQTT subscription/cache readiness across broker restart; 121 tests and 11 installed-wheel lifecycle checks",
+      "next_action": "Merged main3120ca5 after full CI52319586733; no PyPI release; retain TLS/EoN/TCK and equipment gates"
+    },
+    {
+      "repo": "industrial-aiops/industrial-aiops",
+      "number": 313,
+      "kind": "pr",
+      "role": "reviewer",
+      "summary": "actions/cache v6",
+      "next_action": "Reviewed exact head and merged after CI/combined regressions and isolated action smoke; no release"
+    },
+    {
+      "repo": "industrial-aiops/industrial-aiops",
+      "number": 314,
+      "kind": "pr",
+      "role": "reviewer",
+      "summary": "setup-buildx v4",
+      "next_action": "Reviewed exact head and merged after CI/combined regressions and isolated action smoke; no release"
+    },
+    {
+      "repo": "industrial-aiops/industrial-aiops",
+      "number": 315,
+      "kind": "pr",
+      "role": "reviewer",
+      "summary": "pytest/Ruff lock update",
+      "next_action": "Reviewed exact head and merged after CI/combined regressions and isolated action smoke; no release"
+    },
+    {
+      "repo": "industrial-aiops/industrial-aiops",
+      "number": 316,
+      "kind": "pr",
+      "role": "reviewer",
+      "summary": "dotenv/PyYAML/Typer lock update",
+      "next_action": "Reviewed exact head and merged after CI/combined regressions and isolated action smoke; no release"
+    },
+    {
+      "repo": "industrial-aiops/industrial-aiops",
+      "number": 317,
+      "kind": "pr",
+      "role": "reviewer",
+      "summary": "pysoem 1.1.14 native binding update",
+      "next_action": "Held for authorized EtherCAT wire/device acceptance; native Darwin/Linux imports alone insufficient"
+    }
+  ],
+  "drafts": [
+    {
+      "project": "SEAPATH",
+      "status": "retired_covered_upstream",
+      "summary": "Current d66f410 already covers old failure-path draft; no duplicate upstream PR",
+      "next_action": "835 unit tests / 99.84% coverage and six real timer/exporter synthetic cases pass; Galaxy 503 leaves Molecule/target deployment and real equipment NOT RUN"
+    }
+  ]
+}

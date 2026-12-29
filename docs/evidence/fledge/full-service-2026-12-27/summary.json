@@ -1,0 +1,80 @@
+{
+  "scope": "Actual source-built Fledge services, synthetic loopback data only; no physical equipment or customer validation",
+  "positive_gates": {
+    "single_item": "4 ordered callbacks matched unchanged predeclared numeric cases",
+    "average_window": "4 ordered callbacks matched predeclared means 91/52/93/54; none equals a source reading in its three-sample group",
+    "loaded_plugin": "real installed shared object, service-load logs and earlier instance process mappings; checker alone is not attestation"
+  },
+  "configuration": {
+    "deliveryThreads": 1,
+    "notification_type": "toggled",
+    "retrigger_time": "0",
+    "average_window_seconds": 2
+  },
+  "source_gate": "exact upstream commits in source-receipt.json; core reports 3.2.0",
+  "findings": [
+    {
+      "id": "FLEDGE-DEFAULT-RETRIGGER",
+      "status": "expected behavior; fixture corrected in a separate fresh run",
+      "evidence": "default-retrigger.jsonl and default-retrigger-review.json",
+      "detail": "default 60 seconds suppressed the second rapid trigger; failed capture retained"
+    },
+    {
+      "id": "FLEDGE-ARRIVAL-ORDER",
+      "status": "expected concurrency; no generic ordering guarantee claimed",
+      "evidence": "two-workers.jsonl and two-workers-review.json",
+      "detail": "two delivery workers delivered cleared before triggered; original records were not sorted. A separate one-worker fixture passed"
+    },
+    {
+      "id": "FLEDGE-CONFIG-DELETE",
+      "status": "unresolved; independent stock-plugin/version-pair control required before upstream defect claim",
+      "evidence": "cleanup-signal6.log",
+      "detail": "PUT disable immediately followed by DELETE on the lab notification returned 200, then the notification process trapped SIGABRT in setupDeliveryExtra/updateInstance/config-change handling"
+    },
+    {
+      "id": "FLEDGE-PARALLEL-INSTALL",
+      "status": "setup finding; isolated reproduction pending",
+      "detail": "make -j2 install reported write jobserver: Bad file descriptor; make -j1 c_install completed the remaining installation"
+    }
+  ],
+  "open_gates": [
+    "confirm cleanup/config-delete finding with stock delivery plugin and supported version pair",
+    "compare relevant older/newer runtime versions",
+    "maintainer review of existing Fledge documentation PR #1748",
+    "physical/customer validation NOT RUN"
+  ],
+  "artifacts": {
+    "single-feed.json": "59a1d23369b3c8f76e7a8dff5607d7176272813ace5d50e633052cdea6f04575",
+    "expected-window.json": "04635206e6fa49ed641e7d4f7fcc95ebfed6f7b888a21692946aeeb71b7be0ce",
+    "single-declared.json": "a84bcdb4950da6e4f3d92d641347f015aaa192ad505521b26e990c5ac12465f3",
+    "expected-single.json": "b825dfa9eb545cda2260ab9085d2d8a017d0dcb2b44fe3604a442586483545bc",
+    "python-packages.txt": "37055b5285fb9e2cb4ed84f70164fc9861b022038a8ddab2fcedf43cf4a84b0d",
+    "two-workers.jsonl": "cb65833091f6fb1ca58f656025974ea5b8600529078d6338530c579ea05b3227",
+    "default-retrigger.jsonl": "f7e60a8345bd47a5778212af18faef758dea5fd56732beb6c9d36f9300c5d65b",
+    "versions.json": "d8898f7a922c83a443622a6940c6eb546b8483f0337338afc8cac50288d4c4cd",
+    "window-declared.json": "67a52d4b51411061495d1d2b64ceb41833f2c001d38c58b4ea9184f9357256a8",
+    "single.jsonl": "a92abe826dd25e130d059ba89e9dd7ef79607bfd41803b84c1243122a9e34313",
+    "first-instance-maps.txt": "94f7e11ee8cd189e0c57ffbd4418c8d0e85fb39e12e9dcbd2592ba495bd0871f",
+    "two-workers-review.json": "57bffde04a24e5fbaef2c9a44d84eaa51283d988d4933c96ff224c6c0e01dc06",
+    "window.jsonl": "f8c77613b68f894ea6c88b48af3df1850b5962f61d288bd5097effadd60ee459",
+    "runtime-packages.tsv": "0c9d9acd63ee6f7776c64867c89c63f962eb9998388a54af313436f8c7a9d98b",
+    "cleanup-signal6.log": "9d634d24ec05e11e6181dbeb2a0d182465d55964c1c69a7549f7eadcd61d1af9",
+    "single-review.json": "b7f06f955fe75c1c598fd2fd100ced200ad5db1d5cbe353d183f1717c82e268c",
+    "window-feed.json": "0686b714e3f29cab1306a0c01457af997563a5db31a4562045b22befb8cbbc5d",
+    "service-load.log": "1f33570c10110bea0654cc506f15610bf8d059811783483c0c5c7d0b669f50d0",
+    "source-receipt.json": "b2c8e907cc402dc67b86a167efc6f7954346e436c8ba81b70acf63030eae8e68",
+    "default-retrigger-review.json": "98b2a3ce15cd737bb219be686af59e0a0b410de618bd2ca45d79abf07e87e89e",
+    "window-review.json": "9c46abedab8e61ae46c44ed54358757fb8659fcb10cfb0dee25117905a93c25c"
+  },
+  "cleanup": {
+    "temporary_container_removed": true,
+    "runtime_evidence_archived_before_cleanup": true,
+    "authentication_token_file_removed": true,
+    "local_build_cache": {
+      "image_id": "sha256:00579bbfc1b43d534c8ffb64d178f3d581842315d260cc0f7b0e14d94c012919",
+      "tag": "local/iaiops-fledge-lab:20261227",
+      "scope": "local build cache only; no registry push; fresh installed data copied from pinned source after all runtime evidence was archived",
+      "authentication_token_file_removed": true
+    }
+  }
+}

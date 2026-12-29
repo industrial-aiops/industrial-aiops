@@ -1,0 +1,35 @@
+{
+  "recreated_name": "cleanup-fixed-0",
+  "callbacks": [
+    {
+      "reason": "triggered",
+      "asset": [
+        "cleanup_synthetic"
+      ],
+      "timestamp": "2026-12-28 00:07:42.612831+00:00",
+      "data": {
+        "cleanup_synthetic": {
+          "value": 87.3
+        },
+        "timestamp_cleanup_synthetic": 1798416462.612831
+      }
+    },
+    {
+      "reason": "cleared",
+      "asset": [
+        "cleanup_synthetic"
+      ],
+      "timestamp": "2026-12-28 00:07:45.024791+00:00",
+      "data": {
+        "cleanup_synthetic": {
+          "value": 50
+        },
+        "timestamp_cleanup_synthetic": 1798416465.024792
+      }
+    }
+  ],
+  "capture_cleanup_cycles": 10,
+  "final_state": {
+    "notifications": []
+  }
+}

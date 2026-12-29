@@ -1,0 +1,113 @@
+{
+  "status": "PASS",
+  "checks": [
+    "never-published point is a gap",
+    "Tahu NBIRTH named metric",
+    "epoch-millisecond source timestamp",
+    "alias-only NDATA",
+    "Tahu device Int32/Boolean/String/Double",
+    "device alias-only DDATA",
+    "broker-delivered history preserves live value and original expiry",
+    "DDEATH refuses device cache",
+    "NDEATH refuses node and child-device cache",
+    "NBIRTH replaces alias and removes old metric",
+    "silence refuses stale value"
+  ],
+  "input_fixture": {
+    "birth": "CNzLsM6rNBISCgViZFNlcRjcy7DOqzQgBFgAEhsKBVBvd2VyEAoY3Muwzqs0IAppAAAAAAAARUAYAA==",
+    "data": "CNzLsM6rNBIUEAoY3Muwzqs0IAppAAAAAACARUAYAQ==",
+    "death": "EhIKBWJkU2VxGNzLsM6rNCAEWAA=",
+    "rebirth": "CNzLsM6rNBISCgViZFNlcRjcy7DOqzQgBFgBEhwKBkVuZXJneRAKGNzLsM6rNCAKaQAAAAAAAEZAGAA=",
+    "timestamp_ms": 1798413493724,
+    "device_birth": "CNzLsM6rNBIYCgVDb3VudBABGNzLsM6rNCADUPn///8PEhYKB1J1bm5pbmcQAhjcy7DOqzQgC3ABEhoKBUxhYmVsEAMY3Muwzqs0IAx6BnB1bXAtYRIbCgVQb3dlchAEGNzLsM6rNCAKaQAAAAAAAClAGAE=",
+    "device_data": "CNzLsM6rNBIUEAQY3Muwzqs0IAppAAAAAAAAK0AYAg==",
+    "device_history": "CNzLsM6rNBIWEAQYzP2vzqs0IAooAWkAAAAAAADwPxgD",
+    "device_death": "CNzLsM6rNBgE"
+  },
+  "qos1_pubacks": [
+    {
+      "mid": 1,
+      "topic": "spBv1.0/iaiops-community/NBIRTH/node",
+      "sha256": "fe1d15e6d912ab88add2771fa276b8215cc8db1b5a811fc95828ed6de0cee589"
+    },
+    {
+      "mid": 2,
+      "topic": "spBv1.0/iaiops-community/NDATA/node",
+      "sha256": "399674d9ddfe80488f479763f31e8b233f0f3c2ee1c89656456de20c64bc8d37"
+    },
+    {
+      "mid": 3,
+      "topic": "spBv1.0/iaiops-community/DBIRTH/node/device",
+      "sha256": "94bcbf1e1dd8e94f82dc9375bfeccfe72da00423708768a71bd96e173de7bd1b"
+    },
+    {
+      "mid": 4,
+      "topic": "spBv1.0/iaiops-community/DDATA/node/device",
+      "sha256": "0180d5a826065e1a818d324c56d596d69124dadeb08c9a10a6a00ffe7bb6cfdb"
+    },
+    {
+      "mid": 5,
+      "topic": "spBv1.0/iaiops-community/DDATA/node/device",
+      "sha256": "3e042d8f495d9f7664974facc98f99c69289d44da23b1d3b12f7816f059b95cd"
+    },
+    {
+      "mid": 6,
+      "topic": "spBv1.0/iaiops-community/DDEATH/node/device",
+      "sha256": "356832674fe918a38f5c09dffc13a76f5a59da845ac5d30de5075ad7c42f86f6"
+    },
+    {
+      "mid": 7,
+      "topic": "spBv1.0/iaiops-community/DBIRTH/node/device",
+      "sha256": "94bcbf1e1dd8e94f82dc9375bfeccfe72da00423708768a71bd96e173de7bd1b"
+    },
+    {
+      "mid": 8,
+      "topic": "spBv1.0/iaiops-community/NDEATH/node",
+      "sha256": "cd56676031dd323ce9c8e0a8e4e0196554a1d144d1d33f12e33344034d0535ce"
+    },
+    {
+      "mid": 9,
+      "topic": "spBv1.0/iaiops-community/NBIRTH/node",
+      "sha256": "472f7a291e044a007736da339652b769fdb7781a877833c7ec9476f839499c90"
+    }
+  ],
+  "tap_received_frames": [
+    {
+      "topic": "spBv1.0/iaiops-community/NBIRTH/node",
+      "sha256": "fe1d15e6d912ab88add2771fa276b8215cc8db1b5a811fc95828ed6de0cee589"
+    },
+    {
+      "topic": "spBv1.0/iaiops-community/NDATA/node",
+      "sha256": "399674d9ddfe80488f479763f31e8b233f0f3c2ee1c89656456de20c64bc8d37"
+    },
+    {
+      "topic": "spBv1.0/iaiops-community/DBIRTH/node/device",
+      "sha256": "94bcbf1e1dd8e94f82dc9375bfeccfe72da00423708768a71bd96e173de7bd1b"
+    },
+    {
+      "topic": "spBv1.0/iaiops-community/DDATA/node/device",
+      "sha256": "0180d5a826065e1a818d324c56d596d69124dadeb08c9a10a6a00ffe7bb6cfdb"
+    },
+    {
+      "topic": "spBv1.0/iaiops-community/DDATA/node/device",
+      "sha256": "3e042d8f495d9f7664974facc98f99c69289d44da23b1d3b12f7816f059b95cd"
+    },
+    {
+      "topic": "spBv1.0/iaiops-community/DDEATH/node/device",
+      "sha256": "356832674fe918a38f5c09dffc13a76f5a59da845ac5d30de5075ad7c42f86f6"
+    },
+    {
+      "topic": "spBv1.0/iaiops-community/DBIRTH/node/device",
+      "sha256": "94bcbf1e1dd8e94f82dc9375bfeccfe72da00423708768a71bd96e173de7bd1b"
+    },
+    {
+      "topic": "spBv1.0/iaiops-community/NDEATH/node",
+      "sha256": "cd56676031dd323ce9c8e0a8e4e0196554a1d144d1d33f12e33344034d0535ce"
+    },
+    {
+      "topic": "spBv1.0/iaiops-community/NBIRTH/node",
+      "sha256": "472f7a291e044a007736da339652b769fdb7781a877833c7ec9476f839499c90"
+    }
+  ],
+  "tahu_commit": "5736e404889d4b95910613040a99ba79589ffb13"
+}

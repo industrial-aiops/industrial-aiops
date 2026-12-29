@@ -1,0 +1,42 @@
+{
+  "schema": "iaiops.tep-first-batch-receipt/v1",
+  "policy_revision": "tep-v1-xmeas9-run1-first-20261213",
+  "scope": "Single xmeas_9/run1 normal + IDV13; simulation only; physical unit/mapping unverified",
+  "metrics": {
+    "abstained": 4,
+    "assessment_coverage": 0.9791666666666666,
+    "assessments": 192,
+    "detected_events": 1,
+    "detection_delays_s": [
+      34020
+    ],
+    "event_recall": 1.0,
+    "false_alert_episodes": 0,
+    "false_alerts_per_scored_normal_hour": 0.0,
+    "physical_predictive_lead_s": null,
+    "scored_normal_hours": 54.05,
+    "simulated_events": 1
+  },
+  "brief_sections": [
+    {
+      "name": "慢漂移",
+      "status": "assessed",
+      "observation_status": "drift"
+    },
+    {
+      "name": "数据质量",
+      "status": "assessed",
+      "observation_status": null
+    },
+    {
+      "name": "回路",
+      "status": "insufficient_data",
+      "observation_status": null
+    },
+    {
+      "name": "报警",
+      "status": "insufficient_data",
+      "observation_status": null
+    }
+  ]
+}

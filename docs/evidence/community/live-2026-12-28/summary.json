@@ -1,0 +1,45 @@
+{
+  "date_asia_shanghai": "2026-12-28",
+  "python": "3.13.12",
+  "installed_release": "iaiops==0.37.0",
+  "installed_mode": "PyPI wheel in an isolated venv; no direct_url.json; module path under site-packages, outside checkout",
+  "paho_mqtt": "2.2.0",
+  "protobuf": "7.37.1",
+  "ekuiper": "2.4.2 darwin arm64",
+  "ekuiper_archive_sha256": "f51245d1f1bf42667e852ec08fd3b82f3943d2a6c1c1736165de4e5ad079194a",
+  "ekuiper_checksum_source": "https://github.com/lf-edge/ekuiper/releases/download/v2.4.2/kuiper-2.4.2-darwin-arm64.tar.gz.sha256",
+  "mosquitto_image": "eclipse-mosquitto@sha256:75d6662dee52c947dc9dd9c29f1d8d7ffef78ddaf38001caa09755681e8bbc98",
+  "broker_binding": "127.0.0.1:18883 -> container 1883",
+  "ekuiper_rest": "http://127.0.0.1:9081",
+  "tahu_commit": "5736e404889d4b95910613040a99ba79589ffb13",
+  "tahu_source_sha256": {
+    "sparkplug_b.py": "87f6136977f7e39dbfea9df3d6f36ccd88d7dae12e9b46433187598ff5e33b11",
+    "sparkplug_b_pb2.py": "8297b74e5499befc42469c21714a9bb61e05e75e042e43589f1e4514bb4f2e41",
+    "array_packer.py": "4854506d19210e5106877a2d9c44316610fd75c544ddc68931d7f18fc058206b"
+  },
+  "tahu_live_checks": 11,
+  "qos1_acknowledged_and_tap_processed_frames": 9,
+  "ekuiper_result_count": 3,
+  "ekuiper_result_sum": 60,
+  "ekuiper_cleanup": {
+    "rules": [],
+    "streams": []
+  },
+  "local_regressions": 102,
+  "limits": [
+    "synthetic loopback only",
+    "harness publisher with upstream encoder; not a complete independent EoN or TCK",
+    "history test includes post-decoder observation wrapper; bytes still arrive through real broker",
+    "processing-time windows; no event-time/watermark claim",
+    "broker reconnect/restart, real Last Will, TLS/auth, broader payloads, vendor and physical acceptance remain open"
+  ],
+  "script_sha256": {
+    "demo/sparkplug-tahu/verify_live.py": "6f4a56a19981aaf40446ff52bd0cb7c82414a741c5ad079628e2b5cc53b94312",
+    "demo/sparkplug-tahu/encode_fixture.py": "222a5d9fff43ad9d435e6a0e517b2fdd349c688c5744f192df4c4208a35fbaa3",
+    "demo/ekuiper/verify_live.py": "49e6568f1dc11381c4a0f36e2480834b50fc590db247b2dd85ed29cac495f420"
+  },
+  "artifact_sha256": {
+    "ekuiper-result.json": "da18fc178be92ee7130e9d09a114176a7ddf829359a2eb1612549cba86f8c882",
+    "tahu-result.json": "ff43522194676cd167b82b74e902d2b917b9eb4ccf19db55d5fd59b709afda49"
+  }
+}

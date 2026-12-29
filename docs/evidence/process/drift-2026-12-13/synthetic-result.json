@@ -1,0 +1,148 @@
+{
+  "schema": "iaiops.slow-drift/v1",
+  "tag": "temperature",
+  "status": "drift",
+  "baseline": {
+    "status": "ok",
+    "tag": "temperature",
+    "band": {
+      "p1": -1.0,
+      "p99": 1.0,
+      "median": 0.0,
+      "mad": 1.0
+    },
+    "n_samples": 120,
+    "skipped_samples": 0,
+    "window": {
+      "from_ts": "2026-01-01T00:00:00+00:00",
+      "to_ts": "2026-01-02T05:45:00+00:00",
+      "span_s": 107100.0
+    },
+    "segment": {
+      "segmented": false,
+      "changes_considered": 0
+    },
+    "note": "Robust band from the tag's own history (p1/p99 + median/MAD, no ML). Checks flag ONLY sustained excursions beyond the band by a conservative MAD margin, and every flag cites these baseline samples."
+  },
+  "signal": {
+    "direction": "up",
+    "candidate_start_ts": "2026-01-02T22:00:00+00:00",
+    "detected_at": "2026-01-02T22:30:00+00:00",
+    "slope_per_second": 2.777777777777778e-05,
+    "limit": 5.0,
+    "eta_to_limit_s": 72900.0,
+    "eta_scope": "Linear continuation of latest sample-window slope"
+  },
+  "policy": {
+    "max_gap_s": 901.0,
+    "alpha": 0.2,
+    "cusum_k": 0.5,
+    "cusum_h": 5.0,
+    "ewma_limit": 3.0,
+    "min_reference_samples": 100,
+    "min_reference_span_s": 86400.0,
+    "lower": null,
+    "upper": 5.0,
+    "slope_method": "Theil-Sen",
+    "slope_window_samples": 30,
+    "min_monitor_samples": 30,
+    "sustain_samples": 3
+  },
+  "note": "Statistical signal only; no physical cause, health guarantee or calibrated risk.",
+  "continuity_resets": 0,
+  "excluded_samples": 0,
+  "contiguous_samples": 120,
+  "statistics": {
+    "cusum_high": 68.06151355726428,
+    "cusum_low": 0.0,
+    "ewma_z": 1.9391609334954096,
+    "slope_per_second": 2.777777777777778e-05,
+    "scale_mad": 1.4826
+  },
+  "window": {
+    "from_ts": "2026-01-02T06:00:00+00:00",
+    "to_ts": "2026-01-03T11:45:00+00:00"
+  },
+  "samples": [
+    {
+      "ts": "2026-01-03T07:00:00+00:00",
+      "value": 2.5
+    },
+    {
+      "ts": "2026-01-03T07:15:00+00:00",
+      "value": 2.5250000000000004
+    },
+    {
+      "ts": "2026-01-03T07:30:00+00:00",
+      "value": 2.5500000000000003
+    },
+    {
+      "ts": "2026-01-03T07:45:00+00:00",
+      "value": 2.575
+    },
+    {
+      "ts": "2026-01-03T08:00:00+00:00",
+      "value": 2.6
+    },
+    {
+      "ts": "2026-01-03T08:15:00+00:00",
+      "value": 2.625
+    },
+    {
+      "ts": "2026-01-03T08:30:00+00:00",
+      "value": 2.6500000000000004
+    },
+    {
+      "ts": "2026-01-03T08:45:00+00:00",
+      "value": 2.6750000000000003
+    },
+    {
+      "ts": "2026-01-03T09:00:00+00:00",
+      "value": 2.7
+    },
+    {
+      "ts": "2026-01-03T09:15:00+00:00",
+      "value": 2.725
+    },
+    {
+      "ts": "2026-01-03T09:30:00+00:00",
+      "value": 2.75
+    },
+    {
+      "ts": "2026-01-03T09:45:00+00:00",
+      "value": 2.7750000000000004
+    },
+    {
+      "ts": "2026-01-03T10:00:00+00:00",
+      "value": 2.8000000000000003
+    },
+    {
+      "ts": "2026-01-03T10:15:00+00:00",
+      "value": 2.825
+    },
+    {
+      "ts": "2026-01-03T10:30:00+00:00",
+      "value": 2.85
+    },
+    {
+      "ts": "2026-01-03T10:45:00+00:00",
+      "value": 2.875
+    },
+    {
+      "ts": "2026-01-03T11:00:00+00:00",
+      "value": 2.9000000000000004
+    },
+    {
+      "ts": "2026-01-03T11:15:00+00:00",
+      "value": 2.9250000000000003
+    },
+    {
+      "ts": "2026-01-03T11:30:00+00:00",
+      "value": 2.95
+    },
+    {
+      "ts": "2026-01-03T11:45:00+00:00",
+      "value": 2.975
+    }
+  ]
+}

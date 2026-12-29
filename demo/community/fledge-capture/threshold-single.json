@@ -1,0 +1,8 @@
+{
+  "source": "Readings",
+  "asset": "iaiops_lab",
+  "datapoint": "value",
+  "condition": ">",
+  "trigger_value": "80",
+  "evaluation_data": "Single Item"
+}

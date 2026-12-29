@@ -1,0 +1,59 @@
+--- /dev/null
++++ b/roles/deploy_prometheus_exporters/tests/test_lvm_textfile.py
+@@ -0,0 +1,56 @@
++# Copyright (c) 2026 wei <zhouwei008@gmail.com>
++# SPDX-License-Identifier: Apache-2.0
++
++"""Synthetic report failures through the actual LVM collector entry point."""
++import importlib.util
++from pathlib import Path
++import subprocess
++import tempfile
++import unittest
++from unittest import mock
++
++SOURCE = Path(__file__).resolve().parents[1] / "files/lvm_textfile.py"
++SPEC = importlib.util.spec_from_file_location("lvm_textfile", SOURCE)
++collector = importlib.util.module_from_spec(SPEC)
++SPEC.loader.exec_module(collector)
++
++
++def reports(command, fields, key, timeout):
++    row = dict.fromkeys(fields, "1")
++    row.update(vg_name="fixture-vg", pv_name="fixture-pv", lv_name="fixture-lv")
++    if command == "lvs":
++        row.update(lv_health_status="", segtype="linear", origin="", pool_lv="")
++    return [row]
++
++
++class CollectionFailureTests(unittest.TestCase):
++    def test_failed_run_removes_previously_successful_figures(self):
++        failures = [OSError("missing lvm"), subprocess.TimeoutExpired("lvm", 15),
++                    ValueError("malformed report"), KeyError("missing field")]
++        for failure in failures:
++            with self.subTest(type=type(failure).__name__), tempfile.TemporaryDirectory() as root:
++                output = Path(root) / "lvm.prom"
++                with mock.patch.object(collector, "report", side_effect=reports):
++                    self.assertEqual(collector.main(["--output", str(output)]), 0)
++                self.assertIn("seapath_lvm_vg_size_bytes{", output.read_text())
++                with mock.patch.object(collector, "report", side_effect=failure):
++                    self.assertEqual(collector.main(["--output", str(output)]), 1)
++                result = output.read_text()
++                self.assertIn("seapath_lvm_collect_success 0\n", result)
++                self.assertNotIn("seapath_lvm_vg_size_bytes{", result)
++                self.assertNotIn("seapath_lvm_pv_size_bytes{", result)
++                self.assertNotIn("seapath_lvm_lv_info{", result)
++
++    def test_failed_atomic_replace_preserves_previous_file_and_cleans_temporary(self):
++        with tempfile.TemporaryDirectory() as root:
++            output = Path(root) / "lvm.prom"
++            output.write_text("previous receipt\n")
++            with mock.patch.object(collector.os, "replace", side_effect=PermissionError("denied")):
++                with self.assertRaises(PermissionError):
++                    collector.write_atomically(str(output), "new receipt\n")
++            self.assertEqual(output.read_text(), "previous receipt\n")
++            self.assertEqual(list(Path(root).glob(".seapath_lvm.*.tmp")), [])
++
++
++if __name__ == "__main__":
++    unittest.main()
