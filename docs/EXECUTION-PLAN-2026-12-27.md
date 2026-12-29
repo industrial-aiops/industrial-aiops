@@ -7,7 +7,10 @@
 CLI handoff pass. The next external inputs are importer/device/media acceptance.
 IGEL source setup is refreshed to 0.37.0, with fresh macOS/Linux pip walkthroughs,
 a default 90-second demo on each and 39 regressions after a fixture-only timeout
-fix. Final source CI and historical-link synchronization follow review.
+fix. Final full CI 52470592789 passed on #325 `d321e1e`; source merged as `6928942`.
+The historical delivery link is synchronized and a fresh remote clone matches the
+executed hashes. Both scan Drafts also passed their exact-head full CI; their
+recorded main baseline is `2fc8e18`.
 Keep actual API/capture/IGEL/physical/customer work as separate pending tasks.
 [Current worklist](COMMUNITY-WORKLIST.md#scan-drafts-and-igel-refresh--2026-12-29).
 

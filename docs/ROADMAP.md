@@ -6,7 +6,8 @@ Held #281/#284 now contain current main and scoped offline fixes/tests; source
 is still Draft, not a released scan exchange. Importer/device/media gates remain.
 The English IGEL source evaluation now installs metadata 0.37.0, with fresh-pip
 macOS/Linux default-demo evidence and a bounded synthetic endpoint timeout.
-Actual IGEL capture/API/physical acceptance remains open. [Working queue](COMMUNITY-WORKLIST.md#scan-drafts-and-igel-refresh--2026-12-29).
+IGEL #325 passed final full CI 52470592789 and merged as `6928942`; the historical
+shared link is synchronized and remotely clone-checked. Actual IGEL capture/API/physical acceptance remains open. [Working queue](COMMUNITY-WORKLIST.md#scan-drafts-and-igel-refresh--2026-12-29).
 No protocol, model dependency, enterprise feature or new package release.
 
 
