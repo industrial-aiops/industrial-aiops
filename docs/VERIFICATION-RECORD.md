@@ -9,6 +9,7 @@ continuity and recovery with zero fabricated monitor events. 39 relevant
 regressions pass after a fixture-only 0.5s timeout correction; OEE's 50% coverage
 floor and production defaults are unchanged. Repository Ruff/format, Bandit
 Medium+, shell syntax, English text and loopback HTTP report links pass.
+Final #325 full CI [52470592789](https://github.com/industrial-aiops/industrial-aiops/actions/runs/52470592789) passed at `d321e1e`; source merged `6928942`, and the original delivery branch clone matches the evaluated sources.
 This is not a byte-identical PyPI artifact, physical PLC, IGEL or API validation.
 #281/#284 scan candidate evidence remains on the held branches, outside this handoff.
 
