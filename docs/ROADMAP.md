@@ -1,6 +1,6 @@
 # Industrial-AIOps — Roadmap (pending features)
 
-## Scan Draft refresh — 28 December
+## Scan Draft refresh — 29 December
 
 PR #281 now includes main `2fc8e18`; 212 focused cases and changed-source static
 checks pass. The old MQTT retry workaround is superseded by main.

@@ -1,6 +1,6 @@
 # Community worklist
 
-## Scan evidence development refresh — 28 December
+## Scan evidence development refresh — 29 December
 
 - [x] Reconcile #281 with main `2fc8e18` and retain current MQTT readiness behavior.
 - [x] Reproduce and fix four offline-loader boundary failures; 212 related cases pass.

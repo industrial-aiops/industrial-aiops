@@ -1,4 +1,4 @@
-# Scan evidence V1 refresh — 28 December 2026
+# Scan evidence V1 refresh — 29 December 2026
 
 PR #281 remains a Draft and release hold. Its original head was `2d449ab`.
 The branch now contains main `2fc8e18` (package metadata 0.37.0), including the

@@ -1,6 +1,6 @@
 # 验证记录 — what has actually been run, per protocol
 
-## Scan evidence current-main source refresh — 2026-12-28
+## Scan evidence current-main source refresh — 2026-12-29
 
 [Review](SCAN-EVIDENCE-REVIEW-2026-12-28.md): #281 includes main `2fc8e18`; original
 208 related cases pass. Four final loader controls fail on original and all
