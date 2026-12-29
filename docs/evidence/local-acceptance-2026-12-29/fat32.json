@@ -1,16 +1,16 @@
 {
-  "status": "PASS_WITH_DOCUMENTED_INTERRUPTION_LIMIT",
-  "executed_at_utc": "2026-12-29T12:16:41.005024+00:00",
+  "executed_at_utc": "2026-12-29T13:08:00.422321+00:00",
   "checks": [
     {
       "case": "hardlink_probe",
+      "passed": true,
       "unsupported": true,
       "errno": 45
     },
     {
       "case": "export_validate_repeat",
       "passed": true,
-      "subject_sha256": "49170b712cd92ec38090636fa923e0afcee3a0fb4be3529bb060d0357c14b134",
+      "subject_sha256": "be6a54091878ae5f087b7c23cb3a24469253cbc8ed7a12efaaa99d96dd1aedaf",
       "mode": "0o700"
     },
     {
@@ -31,5 +31,11 @@
       "case": "explicit_retry_after_interruption",
       "passed": true
     }
-  ]
+  ],
+  "source_sha256": {
+    "iaiops.core.discovery.scan_contract": "6d362fa46abf41416d14f235d9e3689533e744aa161e0ec5f57a77ee380ab3df",
+    "iaiops.core.discovery.scan_export": "0c30939179aa02e29d8e9e00bfb931e658515071b760d6fcec8d05e84088c832"
+  },
+  "cleanup": true,
+  "status": "PASS_WITH_DOCUMENTED_INTERRUPTION_LIMIT"
 }

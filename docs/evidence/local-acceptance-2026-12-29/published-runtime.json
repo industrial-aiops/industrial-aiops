@@ -1,20 +1,27 @@
 {
-  "status": "PASS",
-  "image": "ghcr.io/industrial-aiops/iaiops@sha256:37543749590665e3897be8235a3e4b05dae3559eb66fa4c89203635bd5f81be4",
+  "executed_at_utc": "2026-12-29T13:08:08.456421+00:00",
   "checks": [
     {
       "case": "immutable_nonroot_audit_write",
-      "passed": true
+      "passed": true,
+      "uid": 10001,
+      "read_only": true,
+      "mode": "0o700",
+      "logged": true
     },
     {
       "case": "mcp_initialize_list_and_tool_call",
       "passed": true,
-      "tool_count": 158
+      "tool_count": 158,
+      "template_count": 14
     },
     {
       "case": "restart_persistent_marker_and_audit_chain",
-      "passed": true
+      "passed": true,
+      "checked_rows": 2
     }
   ],
-  "cleanup": true
+  "image": "ghcr.io/industrial-aiops/iaiops@sha256:37543749590665e3897be8235a3e4b05dae3559eb66fa4c89203635bd5f81be4",
+  "cleanup": true,
+  "status": "PASS"
 }

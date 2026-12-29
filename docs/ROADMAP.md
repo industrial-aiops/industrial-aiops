@@ -2,12 +2,11 @@
 
 ## Local acceptance maintenance — 29 December
 
-Completed scoped FAT32, MQTT TLS/auth/reconnect, published immutable/MCP/state and
-real OTLP Collector checks; a released-source Fledge combination passes 12 cleanup
-cycles. Private enterprise HTTPS/restart regressions also pass. See the
-[executed matrix and remaining gates](community/2026-12-29-local-acceptance.md).
-No product implementation or version change. Scan Draft release holds, full
-Margo/IGEL/equipment and external enterprise acceptance remain open.
+The MQTT driver now checks why a session failed. The published image checks
+verify the default user, a named template response and every batch of health
+metrics. FAT32 and Fledge results are in the [local acceptance record](community/2026-12-29-local-acceptance.md).
+The open-source package remains at 0.37.0. Scan Draft release holds, full
+Margo and IGEL deployment, and external enterprise acceptance remain open.
 
 ## Scan and IGEL maintenance — 29 December
 

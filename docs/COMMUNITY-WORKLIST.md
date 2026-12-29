@@ -4,10 +4,10 @@
 
 - [x] Review OPC #329 bot comment: merged `a425a08`, approved, three successful checks; no `/azp run` or outbound reply needed.
 - [x] Actual mounted FAT32 disk-image export/revalidation/overwrite/interruption probe; preserve zero-byte placeholder/orphan limitation.
-- [x] Eight Mosquitto mTLS/password/reconnect checks on current main source; retain complete Sparkplug TLS/TCK and equipment gates.
-- [x] Published factory 0.37.0 image: immutable/non-root, real audit, MCP and persistence; actual Collector off/on/no-egress checks.
+- [x] Verify all eight Mosquitto transport cases with matching TLS or broker diagnostics. Confirm that valid credentials fail a negative control and that cleanup preserves a separate run.
+- [x] Verify the published 0.37.0 factory image's default UID, read-only filesystem, MCP response, persisted audit rows and each complete Collector export. Both default and no-egress cases finish with zero records.
 - [x] Released-source Fledge core 3.2.0 + notification 3.1.0 + asset 3.1.0: 12 cleanup cycles; not a packaged/historical/soak matrix.
-- [x] Private enterprise real HTTPS/retry/restart/archive acceptance: six new cases, 592 full-suite passes; private evidence stays private.
+- [x] Verify the acceptance drivers, tracker, MQTT, MCP and telemetry with 101 local regressions. Separate enterprise HTTPS and recovery checks pass in the private repository.
 - [ ] exFAT (image creation failed), SMB, physical media and actual importer acceptance; #281/#284 remain Draft.
 - [ ] Full Linux Margo WFM/Target/PR4 and IGEL/API/equipment acceptance; do not substitute local container tests.
 - [ ] Real SIEM/auditor/AD and elapsed long-term retention/custody acceptance remain separate.
@@ -41,7 +41,7 @@ The scan implementation remains on #281/#284 and is not included in this main-ba
 - [x] Reproduce Fledge indirect recursive-make loss: native serial fallback and emulated full-build failure; submit #1758, DCO SUCCESS.
 - [ ] Track Fledge #1758, existing notification-service #111 and core documentation #1748 separately.
 - [x] Reproduce actual OPC multipart failure against private PostgreSQL; identical final test gives original 99/1 vs candidate 100/0; submit #329.
-- [ ] Track OPC #329 maintainer review; current external check list is empty, not a CI pass.
+- [x] Confirm maintainer approval and three successful upstream checks on OPC #329. See the [targeted receipt](evidence/local-acceptance-2026-12-29/opc-329.json).
 - [x] Verify current SEAPATH 835 tests / 99.84% coverage and six actual timer/exporter synthetic cases; retire already-covered old draft.
 - [ ] Keep Galaxy/Molecule/target deployment and real LVM/equipment/customer validation NOT RUN.
 - [x] Observe first actual scheduled full CI 52269929517 and first dependency-update cycle.

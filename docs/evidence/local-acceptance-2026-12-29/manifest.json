@@ -5,9 +5,19 @@
   "mqtt_scope": "Main source, Paho 2.1.0, ordinary numeric MQTT payload over connector transport; not complete Sparkplug payload/TCK TLS validation",
   "scan_candidate": "799667f4431204d6c498bc61a246059c9f064531 (#284, held Draft)",
   "public_targeted_regression": {
-    "passed": 43,
+    "passed": 101,
     "skipped": 0,
-    "warning": "Installed AnyIO pytest plugin uses deprecated pytest CallSpec2 alias"
+    "warning": "Installed AnyIO pytest plugin uses deprecated pytest CallSpec2 alias",
+    "test_paths": [
+      "tests/test_local_acceptance.py",
+      "tests/test_community_review_tools.py",
+      "tests/test_contribution_tracker.py",
+      "tests/test_mqtt_subscription_ready.py",
+      "tests/test_sparkplug_historical_cache.py",
+      "tests/test_sparkplug_parent_death.py",
+      "tests/test_mcp_stdio_live.py",
+      "tests/test_margo_telemetry.py"
+    ]
   },
   "not_run": [
     "exFAT export: image creation failed; no export exercised",
@@ -17,19 +27,38 @@
     "IGEL hardware/API acceptance"
   ],
   "artifacts": {
-    "fat32.json": "795db87ca5867fb80a20867c7901d8585cac51b7cdf5cbb01bee494b09f91d02",
+    "fat32.json": "bd7b980654b4270c5185081d636ef673f71f7cb85c758846016bd7fb5fdf86ba",
     "fledge-release-cycles.json": "468f3d5e813e569962c1d8981c171b0cd706c05bb0cc6ddddbe930938454e8f2",
     "fledge-release-summary.json": "eb58c249c9c56f01fc2656509560f42c752fdf67e482d5789e3b0e4acc635280",
-    "mqtt-tls.json": "e9c9b3b08fac48fc4cedd693c16b2d5faefd1b75b68b0209ebd35e843fd72784",
+    "mqtt-tls.json": "34aca8ddaededc7d825d28d75c5a8f1422ccea7bd7f2f1c1ca3f97cc3ba3a6a3",
     "opc-329.json": "3f9e761ef68b36169fa774a57f9042b5d5a924837563dd3afca6e1043adee14b",
-    "published-otlp.json": "dc5831b86baaaa3bfa80d8fb24b8f5a3590802707009b329e28c49ccef312603",
-    "published-runtime.json": "07848017651b1484507858a23f1077beede299fce4056268351e529591156067"
+    "published-otlp.json": "3551af408d16149e05b3a178acd5d2e3027104463a8d7c74bb74b44fecf47dc0",
+    "published-runtime.json": "a7f3146b1e5371f4666aa45ec2d9e526e562961e245054c3c723b9c57e032a4c"
   },
   "harness_sha256": {
-    "mqtt_tls_lab.py": "3e401fbd0635a8b134e59f1478ccc7dc53123e4a78565f12186b623b66972182",
-    "local_pki_fixture.py": "49ee8f4775e25f1d90fcbc67f6924a39d0d12eb64ace0b89836c8109e5bbc74a",
-    "published_otlp_lab.py": "d3e7388f713df72734f2d13383491d6a8f034e4edec4fa81f6aeece2da34c699",
-    "published_container_lab.py": "950de0114c2ef2a0018a5db6906c1b7248d72c24a229479acd03de58fb8994fa",
-    "scan_filesystem_lab.py": "6b5c8ed677c252145e1b472a8db99460324de9d4a471805c88d8324ecf6e2115"
+    "local_lab.py": "44dc2d15f69fd77f07849418b689f03c108184c77fc7f2ac56e6686f33b27409",
+    "local_pki_fixture.py": "4f1fde448b05cf89bf2e3167736df59a8ec4b5d6e8f0c9a3a51f7ccdf17e4630",
+    "mqtt_tls_lab.py": "78e8cf03cf96e0efcf814fe8044655bb4fc251e2c07148e932c9914966189470",
+    "published_container_lab.py": "b3213c5ed1b515f8707d4bf1e993e9ec75c6642f073182b1c890455cbf707405",
+    "published_otlp_lab.py": "4f1e10f411b740cf742681cbf8e254742d118fead447722ab2f16e2d84826822",
+    "scan_filesystem_lab.py": "8ce761e111414bab9a5154f29597b105fecaf5387a2ba7a5929509965f0df937"
+  },
+  "review_control": {
+    "baseline": "64afe8af97ef0b6ee3b5a76dfda0811e707bfbcc",
+    "scenario": "Valid mTLS credentials deliberately supplied to a rejection check",
+    "before": "Successful connection counted as a refusal",
+    "after": "The check failed as expected, including with python -O",
+    "expected_failure_receipt": {
+      "executed_at_utc": "2026-12-29T13:09:23.039500+00:00",
+      "checks": [],
+      "cleanup": true,
+      "error_type": "RuntimeError",
+      "status": "ERROR"
+    },
+    "anonymous_volumes_removed": 2,
+    "independent_volume_preserved": true
+  },
+  "test_sha256": {
+    "tests/test_local_acceptance.py": "fb95bf662de3afff22dadca50dd0a8829b8a68eda669089fa101ab895d809aa5"
   }
 }

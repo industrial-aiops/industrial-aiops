@@ -13,24 +13,25 @@ from cryptography.x509.oid import ExtendedKeyUsageOID, NameOID
 
 
 def create(root: Path) -> dict[str, Path]:
-    root.mkdir(mode=0o700, parents=True, exist_ok=True)
+    root.mkdir(mode=0o700, parents=True)
     now = datetime.now(UTC)
     paths = {}
 
-    def save(name, key, cert):
-        key_path = root / (name + ".key")
-        key_path.write_bytes(
-            key.private_bytes(
-                serialization.Encoding.PEM,
-                serialization.PrivateFormat.PKCS8,
-                serialization.NoEncryption(),
-            )
-        )
-        key_path.chmod(0o600)
+    def save(name, cert, key=None):
         cert_path = root / (name + ".crt")
         cert_path.write_bytes(cert.public_bytes(serialization.Encoding.PEM))
-        paths[name + "_key"] = key_path
         paths[name + "_cert"] = cert_path
+        if key is not None:
+            key_path = root / (name + ".key")
+            key_path.touch(mode=0o600, exist_ok=False)
+            key_path.write_bytes(
+                key.private_bytes(
+                    serialization.Encoding.PEM,
+                    serialization.PrivateFormat.PKCS8,
+                    serialization.NoEncryption(),
+                )
+            )
+            paths[name + "_key"] = key_path
 
     def ca(name):
         key = rsa.generate_private_key(public_exponent=65537, key_size=2048)
@@ -44,9 +45,24 @@ def create(root: Path) -> dict[str, Path]:
             .not_valid_before(now - timedelta(days=1))
             .not_valid_after(now + timedelta(days=2))
             .add_extension(x509.BasicConstraints(ca=True, path_length=0), critical=True)
+            .add_extension(x509.SubjectKeyIdentifier.from_public_key(key.public_key()), False)
+            .add_extension(
+                x509.KeyUsage(
+                    digital_signature=False,
+                    content_commitment=False,
+                    key_encipherment=False,
+                    data_encipherment=False,
+                    key_agreement=False,
+                    key_cert_sign=True,
+                    crl_sign=True,
+                    encipher_only=None,
+                    decipher_only=None,
+                ),
+                critical=True,
+            )
             .sign(key, hashes.SHA256())
         )
-        save(name, key, cert)
+        save(name, cert)  # Keep the signing key in memory.
         return key, cert
 
     issuer_key, issuer = ca("lab-ca")
@@ -82,5 +98,8 @@ def create(root: Path) -> dict[str, Path]:
                 else [x509.DNSName("localhost"), x509.IPAddress(ipaddress.ip_address("127.0.0.1"))]
             )
             builder = builder.add_extension(x509.SubjectAlternativeName(names), critical=False)
-        save(name, key, builder.sign(issuer_key, hashes.SHA256()))
+        builder = builder.add_extension(
+            x509.AuthorityKeyIdentifier.from_issuer_public_key(issuer.public_key()), False
+        )
+        save(name, builder.sign(issuer_key, hashes.SHA256()), key)
     return paths

@@ -1,25 +1,38 @@
 # Local acceptance follow-up — 29 December 2026
 
-Source baseline: main `7076b58`, package metadata **0.37.0**. These are new local
-test results, not a package release. Main source, published artifacts and held
-scan candidates are identified separately below. Full receipts and digests:
-[manifest](../evidence/local-acceptance-2026-12-29/manifest.json).
+The open-source baseline is main `7076b58` with package metadata **0.37.0**.
+The [manifest](../evidence/local-acceptance-2026-12-29/manifest.json) identifies
+the tested sources, release artifacts and driver digests.
 
 | Scope | Executed result | Remaining acceptance |
 | --- | --- | --- |
-| #281/#284 scan export | Actual macOS FAT32 driver over a disposable 64 MiB disk image; export/revalidate, repeat subject digest, refusal to overwrite, explicit overwrite and interrupted-process recovery pass | No physical USB, exFAT, SMB or actual receiving importer; both PRs remain Draft |
-| MQTT/Sparkplug transport | Eight actual Mosquitto mTLS/password/reconnect checks pass on current main source, Paho 2.1.0 | Numeric MQTT payload; not the full Sparkplug TLS payload/state/TCK matrix or physical EoN |
-| Published factory 0.37.0 | Pinned GHCR image: non-root, read-only rootfs, real audit write, MCP initialization/list/one tool call (158 tools), persistent marker and valid audit chain after container recreation pass | IGEL hardware/API, production PLC and gateway acceptance remain pending |
-| Published image OTLP | Actual OTel Collector 0.147.0 on an internal Docker network: default off, enabled health-only export and no-egress suppression pass | Component-level only; no WFM, Target or PR4 interoperability acceptance |
-| Fledge released-source combination | Core 3.2.0 + notification 3.1.0 + asset delivery 3.1.0: 12 synthetic enable/disable/delete cycles return an empty notification list | Not packaged DEBs, historical versions, load/soak, equipment or proof that #111 is released |
-| Private enterprise E6/E2 | Real local HTTPS, three certificate rejection cases, 503/lost-ACK retry, fresh-process cursor and archive recovery; six new cases and all 592 private regressions pass | Real SIEM, auditor, AD, off-box custody and elapsed six-month retention remain pending |
+| #281/#284 scan export | A 64 MiB FAT32 image exercised export, repeat validation, overwrite refusal and recovery with an unchanged subject digest | Physical USB, exFAT, SMB and the receiving importer remain open. Both PRs are Drafts. |
+| MQTT/Sparkplug transport | Eight Mosquitto tests passed with Paho 2.1.0 on main source using numeric MQTT payloads | Sparkplug frame and lifecycle coverage over TLS, TCK and physical EoN |
+| Published factory 0.37.0 | Default UID 10001, read-only root filesystem, 158 tools, 14 named templates and two verified audit rows after recreation | IGEL hardware and API, production PLC and gateway |
+| Published image OTLP | Collector 0.147.0 received zero records by default, two exports when enabled and zero under no-egress | WFM, Target and PR4 interoperability |
+| Fledge release sources | Core 3.2.0, notification 3.1.0 and asset 3.1.0 completed 12 synthetic cleanup cycles | Official packages, historical combinations, prolonged load and equipment |
 
-Public MQTT/cache/MCP/telemetry regressions: **43 passed**, zero skips after
-installing the declared telemetry extra. The installed AnyIO pytest plugin emits
-one deprecation warning; no product assertion fails. Repository Ruff check and
-format pass. Bandit Medium+ reports zero findings for product code and new
-drivers. No product implementation, model dependency or package version changes.
-Private test implementation and detailed evidence stay in the private repo.
+All **101 targeted tests passed** with zero skips. The AnyIO pytest plugin
+emitted one deprecation warning. Ruff and Bandit Medium+ passed. The private
+enterprise repository tracks its own HTTPS and archive verification.
+
+## What changed after review
+
+At `64afe8a` a valid MQTT connection passed a negative test. The session wrapper
+translated an assertion raised inside the session into a connection error.
+The revised driver evaluates success after the session exits. It requires the
+expected TLS verification code or a new matching broker diagnostic for each
+refusal. A timeout by itself cannot pass. A live control with valid credentials
+now produces an error receipt, including under optimized Python. Both anonymous
+broker volumes were removed and an independent run's volume remained available.
+
+The published image now chooses its own user. The runtime probe checks the
+root mount flag, the actual template names and a nonempty, intact audit chain.
+Every telemetry case uses its own receiver output and waits for clean shutdown.
+The default case leaves the exporter setting unset. Each enabled export must
+carry all four gauges, the expected audit counts and no extra point attributes.
+Each driver reserves its output before taking action. An incomplete check or
+failed cleanup marks the run as an error.
 
 ## FAT32 findings and release hold
 
@@ -55,42 +68,47 @@ docker pull otel/opentelemetry-collector-contrib@sha256:e7c92c715f28ff142f3bcacc
 uv run --no-sync python scripts/community/mqtt_tls_lab.py --execute --lab-ack --out /tmp/iaiops-mqtt-tls-new.json
 uv run --no-sync python scripts/community/published_container_lab.py --execute --lab-ack --out /tmp/iaiops-runtime-new.json
 uv run --no-sync python scripts/community/published_otlp_lab.py --execute --lab-ack --out /tmp/iaiops-otlp-new.json
-uv run --no-sync pytest -q tests/test_mqtt_subscription_ready.py tests/test_sparkplug_historical_cache.py tests/test_sparkplug_parent_death.py tests/test_mcp_stdio_live.py tests/test_margo_telemetry.py
+uv run --no-sync python -m pytest -q -rs tests/test_local_acceptance.py tests/test_community_review_tools.py tests/test_contribution_tracker.py tests/test_mqtt_subscription_ready.py tests/test_sparkplug_historical_cache.py tests/test_sparkplug_parent_death.py tests/test_mcp_stdio_live.py tests/test_margo_telemetry.py
 ```
 
-The MQTT driver generates disposable CAs and client/server certificates, uses the
-actual encrypted credential store, and checks wrong CA, missing client certificate,
-wrong password, wrong hostname, expired server certificate, successful read,
-disconnection invalidation and SUBACK/fresh-read recovery. It runs **main source**;
-the source reconnect fix is not claimed to be in the published 0.37.0 image.
-The other two drivers run the unmodified, digest-pinned published image.
-The OTLP driver uses a private bind directory and a collector running as the
-invoking host UID; it asserts all four metric names, the sole service resource
-attribute and absence of datapoint attributes. It does not connect through a WFM.
-All owned containers, runtime volumes and internal networks are removed.
+The MQTT driver generates temporary CAs and client and server certificates.
+It uses an isolated encrypted credential store. It checks the wrong CA, missing
+client certificate, wrong password, wrong hostname, expired certificate,
+successful read, disconnect invalidation and a fresh read after resubscription.
+The reconnect fix is on main and remains unreleased. The other Docker drivers
+use the unmodified published image. The Collector runs with the host UID and
+writes into a private bind directory. Resources carry a unique label per run.
 
 ## Reproduce the held-candidate filesystem probe
 
-Install commit `799667f4431204d6c498bc61a246059c9f064531` in a separate environment;
-the scan implementation is absent from released main. On macOS:
+Install the exact #284 commit in a separate environment. This keeps the
+candidate out of the main checkout. Run the block from the repository root
+on macOS with the upstream repository configured as `origin`. If the pinned
+commit is unavailable, stop and check the candidate revision.
 
 ```sh
+(
+set -eu
 LAB=$(mktemp -d /tmp/iaiops-fat-lab.XXXXXX)
+echo "Lab results in $LAB"
+git fetch origin refs/pull/284/head
+git archive --format=tar --output="$LAB/candidate.tar" 799667f4431204d6c498bc61a246059c9f064531
+mkdir "$LAB/candidate"
+tar -xf "$LAB/candidate.tar" -C "$LAB/candidate"
+uv venv "$LAB/venv"
+uv pip install --python "$LAB/venv/bin/python" "$LAB/candidate"
 hdiutil create -size 64m -type UDIF -fs 'MS-DOS FAT32' -volname IAIOPS_FAT32 "$LAB/fat32.dmg"
 mkdir "$LAB/mount"
 hdiutil attach -nobrowse -mountpoint "$LAB/mount" -plist "$LAB/fat32.dmg" > "$LAB/attach.plist"
-git worktree add --detach ../iaiops-scan-fs-candidate 799667f4431204d6c498bc61a246059c9f064531
-uv venv "$LAB/venv"
-uv pip install --python "$LAB/venv/bin/python" ../iaiops-scan-fs-candidate
+trap 'hdiutil detach "$LAB/mount"' EXIT
 "$LAB/venv/bin/python" scripts/community/scan_filesystem_lab.py --execute --lab-ack --mountpoint "$LAB/mount" --out "$LAB/result.json"
-hdiutil detach "$LAB/mount"
-git worktree remove ../iaiops-scan-fs-candidate
+)
 ```
 
 The driver never formats or mounts a device. It creates and removes its own
 directory within the explicitly supplied mount and uses synthetic stored scan
-rows only; it does not discover or scan a network. Detach the owned mount even
-if a probe fails. Keep the receipt before removing the disposable image.
+rows only. The shell detaches the owned mount on exit. Confirm detachment
+and keep the receipt before removing the disposable image.
 
 ## Fledge source provenance and bounded replay
 
