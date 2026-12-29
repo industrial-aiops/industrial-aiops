@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Refresh the English IGEL source evaluation to package metadata 0.37.0 and
+  bound the synthetic joint demo request timeout so recent pymodbus retry
+  behavior does not consume its short observation window. Product defaults and
+  OEE coverage/refusal thresholds are unchanged; IGEL/API acceptance remains open.
+
 - Restore MQTT tap subscriptions after broker reconnect, invalidate cached values
   and Sparkplug aliases on disconnect, and refuse reads until matching successful
   SUBACK and fresh observations. Add a real broker/Last Will regression lab.

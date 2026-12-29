@@ -251,6 +251,10 @@ def collect(args: argparse.Namespace) -> None:
                 "host": args.host,
                 "port": args.port,
                 "unit_id": 1,
+                # This short synthetic scenario needs bounded reconnect attempts.
+                # The normal 10-second endpoint timeout can consume most of the
+                # fixture window when a newer pymodbus retries a cut connection.
+                "timeout_s": 0.5,
                 "ideal_cycle_time_s": 0.1,
                 "stale_after_s": 1.5,
                 "tags": [

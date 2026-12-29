@@ -1,5 +1,17 @@
 # Execution plan: 28 December 2026 – 10 January 2027
 
+## Scan and IGEL execution update — 29 December
+
+#281/#284 are synchronized with current main and retain Draft/release hold.
+212 V1 / 231 stacked CLI regressions and a separately installed unpublished-wheel
+CLI handoff pass. The next external inputs are importer/device/media acceptance.
+IGEL source setup is refreshed to 0.37.0, with fresh macOS/Linux pip walkthroughs,
+a default 90-second demo on each and 39 regressions after a fixture-only timeout
+fix. Final source CI and historical-link synchronization follow review.
+Keep actual API/capture/IGEL/physical/customer work as separate pending tasks.
+[Current worklist](COMMUNITY-WORKLIST.md#scan-drafts-and-igel-refresh--2026-12-29).
+
+
 ## Four-direction execution update — 28 December
 
 User authorized independent tasks to run concurrently in isolated worktrees.

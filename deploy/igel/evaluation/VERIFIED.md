@@ -1,4 +1,65 @@
-# Handoff verification — 2026-11-13
+# IGEL handoff verification
+
+## Current source evaluation — 2026-12-29
+
+Source baseline: main `2fc8e18`; package metadata **iaiops 0.37.0**. This update
+includes an English setup guide and a short-timeout configuration for the
+synthetic joint demo. It does not publish a new package or certify an IGEL image.
+
+The exact README venv/pip installation and default 90-second launcher were run
+in fresh environments, with normal source installations (not editable installs):
+
+| Environment | Python / pymodbus | Samples | Observed stopped | Unobserved |
+|---|---|---:|---:|---:|
+| macOS | 3.14.6 / 3.17.0 | 1,053 | 13.5 s | 20.1 s |
+| Digest-pinned official Python Linux container | 3.12.13 / 3.17.0 | 1,032 | 13.6 s | 20.3 s |
+
+Both default runs exit 0, record a collection gap, show fixture counters continuing
+through the relay cutoff, observe recovery and import **zero** monitor events.
+Counts/timings are observations, not acceptance thresholds or plant performance.
+The [machine-readable receipt](../../../docs/evidence/igel-evaluation-2026-12-29/walkthrough.json)
+records executed source hashes and installed Modbus transport provenance.
+
+- A current-pip control exposed long retry delays with the normal ten-second
+  endpoint timeout. The short 20-second test correctly refused OEE reporting for
+  insufficient coverage (31 cases passed, eight fixture errors). Only the authored
+  synthetic endpoint now declares `timeout_s: 0.5`; product defaults, the 50%
+  coverage floor, semantics and gap refusal are unchanged.
+- All **39** joint-demo/script/profile regressions then pass, including actual
+  fixture sockets, network-write refusal, stop/gap/recovery, imported-event
+  provenance, clock/identity checks, escaping, no-clobber output and isolation from
+  inherited configuration. Separate locked QA dependencies run the tests; the
+  actual demo subprocess uses the fresh pip environment with pymodbus 3.17.0.
+- Repository Ruff check/format (865 Python files), Bash syntax and Bandit Medium+
+  over product/MCP/joint-demo code pass. English-only Markdown and IGEL naming
+  checks pass. Existing pymodbus fixture deprecations remain visible.
+- The documented loopback HTTP server serves the HTML report, OEE detail, samples
+  CSV and timeline CSV successfully and is then stopped.
+- The published `0.37.0-factory` image manifest resolves; this is a metadata check,
+  not an image-runtime or IGEL deployment pass.
+
+The delivery branch name `delivery/igel-evaluation-033` is retained for the old
+shared link and synchronized only after source review. Its historical name does
+not identify the evaluated package version. Current source installs can include
+unreleased main fixes and are not asserted byte-identical to the PyPI wheel.
+Historical results below keep their original versions and dates.
+
+### Remaining joint-lab acceptance — NOT RUN
+
+- [ ] Actual IGEL OS / UMS / IMH / IMC route, versions, networking and deployment.
+- [ ] Two-host traffic visibility and actual timestamped monitor CSV export.
+- [ ] Versioned AGNES API documentation, redacted event sample, authentication
+  method and authoritative host/workload identity mapping; no credentials.
+- [ ] Actual cross-host clock basis and authorized physical PLC/customer evidence.
+- [ ] Independent-vendor PKI and any agreed OTLP/platform interoperability exercise.
+
+A local application relay cutoff is not firewall packet loss or a monitor finding.
+No IGEL/UMS account, AGNES API, proprietary SDK, customer data or physical PLC was
+used. The shared Mermaid diagram remains a proposed lab topology in English.
+
+## Historical records
+
+### Handoff verification — 2026-11-13
 
 Baseline: release commit `513951e`; package reports `iaiops 0.33.0`.
 Changes in this handoff are documentation and a demo launcher only.

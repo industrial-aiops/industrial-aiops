@@ -2,6 +2,9 @@
 
 Source handoff for an Industrial-AIOps / traffic-monitoring lab exercise.
 No physical PLC, GPU, LLM, UMS API or proprietary monitor SDK is required.
+The current evaluation uses package metadata 0.37.0. The synthetic endpoint has
+an explicit 0.5-second request timeout to keep retry delays bounded within the
+short scenario; product endpoint defaults and the OEE coverage floor are unchanged.
 IGEL compatibility and the capabilities of the IGEL lab monitor remain **not yet verified**.
 
 ## What the audience sees

@@ -1,0 +1,86 @@
+{
+  "executed_at_utc": "2026-12-29T07:09:37.440652+00:00",
+  "main_baseline": "2fc8e18170d530dcbf709aa639234f6bc1fa39cd",
+  "source_sha256": {
+    "demo/joint-traffic/joint_demo.py": "85923c64f80f8c322c5e04c3d9930c5c2f8bbf2f22f58a23d63ece3ac41f9ab8",
+    "demo/oee-line/simulate_line.py": "a5403b30f6266c31628b9f8023e12a61908554888302d971d7a7ea6efb11583f",
+    "deploy/igel/evaluation/run-demo.sh": "fc3a80302fae34aa134e14334ffed689af72dee10a15e6d1171bed4df3a6c085",
+    "iaiops/connectors/modbus/transport.py": "de89aad5d679ae7ce173b89036721fe839ce4e142403a65ff1d9fe4d1900fb6d"
+  },
+  "scope": "Fresh pip source installations, real local sockets and synthetic Modbus fixtures only",
+  "runs": [
+    {
+      "platform": "macOS",
+      "install": {
+        "python": "3.14.6",
+        "iaiops": "0.37.0",
+        "pymodbus": "3.17.0",
+        "module": "site-packages/iaiops/__init__.py",
+        "transport_sha256": "de89aad5d679ae7ce173b89036721fe839ce4e142403a65ff1d9fe4d1900fb6d"
+      },
+      "request_timeout_s": 0.5,
+      "duration_s": 90,
+      "samples": 1053,
+      "gaps": 1,
+      "observed_stopped_s": 13.5,
+      "unknown_s": 20.1,
+      "observed_time_coverage_pct": 78.35,
+      "checks": {
+        "stop_observed": true,
+        "gap_recorded": true,
+        "fixture_counts_continue": true,
+        "recovery_observed": true,
+        "zero_fabricated_monitor_events": true
+      }
+    },
+    {
+      "platform": "Linux container",
+      "install": {
+        "python": "3.12.13",
+        "iaiops": "0.37.0",
+        "pymodbus": "3.17.0",
+        "module": "site-packages/iaiops/__init__.py",
+        "transport_sha256": "de89aad5d679ae7ce173b89036721fe839ce4e142403a65ff1d9fe4d1900fb6d"
+      },
+      "request_timeout_s": 0.5,
+      "duration_s": 90,
+      "samples": 1032,
+      "gaps": 1,
+      "observed_stopped_s": 13.6,
+      "unknown_s": 20.3,
+      "observed_time_coverage_pct": 78.19,
+      "checks": {
+        "stop_observed": true,
+        "gap_recorded": true,
+        "fixture_counts_continue": true,
+        "recovery_observed": true,
+        "zero_fabricated_monitor_events": true
+      }
+    }
+  ],
+  "http_report": {
+    "status": "PASS",
+    "bind": "127.0.0.1",
+    "port": 8000,
+    "paths": [
+      "joint-report.html",
+      "oee.html",
+      "samples.csv",
+      "timeline.csv"
+    ]
+  },
+  "regressions": {
+    "passed": 39,
+    "failed": 0,
+    "note": "Latest-pip 3.17.0 demo path; test runner uses separate locked QA dependencies"
+  },
+  "limits": [
+    "not an IGEL OS/UMS/IMH/IMC runtime test",
+    "no AGNES API or actual monitor export",
+    "no physical PLC or customer data",
+    "source installs are not asserted byte-identical to PyPI wheel",
+    "container image manifest checked, no factory-image runtime test"
+  ],
+  "linux_container_image": "python@sha256:57cd7c3a7a273101a6485ba99423ee568157882804b1124b4dd04266317710de",
+  "published_factory_manifest_sha256": "539db1bb2b8a76c872f25181e6cf7540244218b559fb82983b7dbe4f52eccb61"
+}
