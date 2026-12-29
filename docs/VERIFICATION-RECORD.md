@@ -1,5 +1,15 @@
 # 验证记录 — what has actually been run, per protocol
 
+## Stacked scan CLI source/installed-wheel refresh — 2026-12-28
+
+#284 includes refreshed #281; 231 related scan/CLI/storage/evidence cases and
+repository Ruff/format plus changed-source Bandit Medium+ pass. An independently
+installed unpublished candidate wheel passes actual offline validate/export/repeat/
+existing-output checks with matching contract source hash.
+[Receipt and gates](SCAN-EVIDENCE-REVIEW-2026-12-28.md#stacked-cli-follow-on-284).
+Neither Draft is merged or released; receiving importer/device/media acceptance stays open.
+
+
 ## Scan evidence current-main source refresh — 2026-12-28
 
 [Review](SCAN-EVIDENCE-REVIEW-2026-12-28.md): #281 includes main `2fc8e18`; original

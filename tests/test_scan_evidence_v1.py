@@ -368,6 +368,8 @@ def test_cli_export_is_offline_and_requires_exact_id(tmp_path, monkeypatch):
 
 
 def test_cli_validate_checks_file_without_network_or_store(tmp_path, monkeypatch):
+    from iaiops.core.sink import scan_store
+
     db = tmp_path / "scan.db"
     scan_id = save_scan(_result(), db)
     out = tmp_path / "evidence.json"
@@ -377,6 +379,7 @@ def test_cli_validate_checks_file_without_network_or_store(tmp_path, monkeypatch
         raise AssertionError("scan validate opened a network connection")
 
     monkeypatch.setattr(socket, "create_connection", no_packets)
+    monkeypatch.setattr(scan_store, "_connect", no_packets)
     runner = CliRunner()
     result = runner.invoke(scan_app, ["validate", str(out)])
     assert result.exit_code == 0, result.output
@@ -407,12 +410,48 @@ def test_cli_run_export_reuses_stored_scan_and_preflights_output(tmp_path, monke
     assert exported["truncated"] is False
     assert len(list_scans(db)) == 1
 
+    attempted = []
+
     def no_scan(_plan):
+        attempted.append(_plan)
         raise AssertionError("scan ran despite invalid export options")
 
     monkeypatch.setattr(scan_runner, "run_scan", no_scan)
     assert runner.invoke(scan_app, [*args, "--no-store"]).exit_code == 1
     assert runner.invoke(scan_app, args).exit_code == 1  # existing output, no overwrite
+    assert not attempted
+
+
+@pytest.mark.parametrize("case", ["suffix", "directory", "traversal", "symlink", "overwrite"])
+def test_invalid_export_preflight_never_scans_or_creates_store(tmp_path, monkeypatch, case):
+    from iaiops.core.discovery import runner as scan_runner
+
+    monkeypatch.setenv("IAIOPS_HOME", str(tmp_path / "home"))
+    attempted = []
+
+    def no_scan(plan):
+        attempted.append(plan)
+        raise AssertionError("invalid export options reached the network scanner")
+
+    monkeypatch.setattr(scan_runner, "run_scan", no_scan)
+    out = tmp_path / "out.json"
+    if case == "suffix":
+        out = tmp_path / "missing-parent" / "out.txt"
+    elif case == "directory":
+        out.mkdir()
+    elif case == "traversal":
+        out = tmp_path / ".." / "out.json"
+    elif case == "symlink":
+        out.symlink_to(tmp_path / "missing.json")
+    args = ["run", "--targets", "10.2.0.4", "--yes", "--db", str(tmp_path / "scan.db")]
+    args += ["--export-overwrite"] if case == "overwrite" else ["--export", str(out)]
+    result = CliRunner().invoke(scan_app, args)
+    assert result.exit_code == 1, result.output
+    assert not attempted
+    assert not (tmp_path / "scan.db").exists()
+    assert not (tmp_path / "missing-parent").exists()
+    if case == "symlink":
+        assert out.is_symlink() and not (tmp_path / "missing.json").exists()
 
 
 def test_run_export_preflight_does_not_create_parent(tmp_path, monkeypatch):
