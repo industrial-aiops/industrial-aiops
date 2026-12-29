@@ -30,6 +30,38 @@
   scope/documentation failures. Add nightly/manual full runs, slow-test/JUnit
   summaries, 14-day artifacts and bounded weekly dependency-update batches.
 
+### Scan evidence exchange V1
+
+- Refresh the held Draft to current main and bound actual offline input reads;
+  reject non-regular files and translate parser recursion errors without device I/O.
+
+- Add the offline `iaiops scan export <scan-id> --out scan.json` command and a
+  standard-library-only validator for `iaiops.scan-evidence` 1.0. The public
+  projection excludes raw errors, authorization details and internal store
+  dictionaries; output is validated before an atomic, permission-restricted
+  write. It does not scan or upload.
+- Persist source UUID, stage execution evidence and a scan-body fingerprint for
+  new scans. An identical save is idempotent; the legacy 16-character scan ID
+  naming a different body now raises a conflict instead of replacing hosts.
+  New scans report `truncated: false` because scope and output limits refuse
+  rather than cut evidence; older rows export this and other missing metadata
+  as unknown and are not backfilled.
+- Stop before L2 when L1 aborts on an unhealthy segment. Preserve all swept
+  hosts and mark the run aborted when L2 itself aborts, including on its final
+  host.
+- Separate physical serial, source device ID, hardware/software versions and
+  protocol-reported revision in the exchange format. Keep legacy flat identity
+  aliases, including OPC UA model, EIP revision and S7/IO-Link hardware fallbacks,
+  for existing callers; label the HTML report's ambiguous legacy columns.
+  Explicit provenance prevents those fallbacks from claiming firmware in the
+  exchange format. Fall back to exclusive create plus atomic replace on media
+  that cannot hard-link, including FAT/exFAT and some SMB shares; physical USB
+  verification remains pending.
+  Preserve IO-Link vendor, model and name provenance, including the actual
+  product-code/device-family fallback; likewise identify the chosen S7 model
+  field.
+  No platform import or physical-device validation has been claimed.
+
 ## 0.37.0 — 2026-12-13
 
 - Add frozen single-channel drift evaluation with abstention/episode/delay metrics,

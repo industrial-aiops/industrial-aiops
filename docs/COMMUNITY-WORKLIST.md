@@ -1,5 +1,15 @@
 # Community worklist
 
+## Scan evidence development refresh — 29 December
+
+- [x] Reconcile #281 with main `2fc8e18` and retain current MQTT readiness behavior.
+- [x] Reproduce and fix four offline-loader boundary failures; 212 related cases pass.
+- [ ] Refresh stacked #284 and run its current-head checks.
+- [ ] Keep IA-06 actual importer, authorized device sample and FAT/exFAT/SMB acceptance pending; both PRs stay Draft.
+
+[Current review](SCAN-EVIDENCE-REVIEW-2026-12-28.md); local tests do not close field gates.
+
+
 ## Four-direction execution — 2026-12-28
 
 - [x] Review and merge dependency #313–#316 after exact-head CI, combined regressions and nonpublishing cache/Buildx smoke.
