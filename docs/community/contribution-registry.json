@@ -290,7 +290,7 @@
       "kind": "pr",
       "role": "author",
       "summary": "Serialize notification deletion and queued reconfiguration; exact-source synthetic cleanup regression",
-      "next_action": "d0c29ee；DCO SUCCESS、REVIEW_REQUIRED，无新评论/review/行内请求；等待维护者审核，发布版本矩阵和真实设备仍单列。"
+      "next_action": "d0c29ee awaits maintainer review; 12 local cleanup cycles pass on released-source core 3.2.0 + notification 3.1.0 + asset 3.1.0. Keep packaged versions, soak and real equipment separate."
     },
     {
       "repo": "OPCFoundation/UA-CloudLibrary",
@@ -298,7 +298,7 @@
       "kind": "pr",
       "role": "author",
       "summary": "Fix multipart MemoryStream capacity decoding; actual authorized PostgreSQL original/fixed 99+1 vs 100 pass",
-      "next_action": "Merged upstream a425a08 after maintainer approval; await upstream release/adoption, no duplicate PR"
+      "next_action": "Merged upstream a425a08; barnstee APPROVED; dotnet-format and both build checks SUCCESS. Azure bot comment needs no action; await upstream release/adoption."
     },
     {
       "repo": "fledge-iot/fledge",

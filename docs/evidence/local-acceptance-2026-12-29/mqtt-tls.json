@@ -1,0 +1,48 @@
+{
+  "executed_at_utc": "2026-12-29T13:07:59.346168+00:00",
+  "checks": [
+    {
+      "case": "wrong_ca",
+      "passed": true,
+      "tls_verify_code": 19
+    },
+    {
+      "case": "missing_client_certificate",
+      "passed": true,
+      "broker_refusal": "peer did not return a certificate"
+    },
+    {
+      "case": "wrong_password",
+      "passed": true,
+      "broker_refusal": "not authorised"
+    },
+    {
+      "case": "hostname_mismatch",
+      "passed": true,
+      "tls_verify_code": 64
+    },
+    {
+      "case": "expired_server_certificate",
+      "passed": true,
+      "tls_verify_code": 10
+    },
+    {
+      "case": "trusted_mtls_and_password_read",
+      "passed": true
+    },
+    {
+      "case": "tls_disconnect_invalidates_cache",
+      "passed": true
+    },
+    {
+      "case": "tls_reconnect_suback_and_fresh_read",
+      "passed": true
+    }
+  ],
+  "broker_image": "eclipse-mosquitto@sha256:75d6662dee52c947dc9dd9c29f1d8d7ffef78ddaf38001caa09755681e8bbc98",
+  "cleanup": true,
+  "iaiops": "0.37.0",
+  "paho_mqtt": "2.1.0",
+  "transport_sha256": "e3c84aae4433453af0d92cb675cf6194ee64860e9f963e959b4ef0ab478f34af",
+  "status": "PASS"
+}

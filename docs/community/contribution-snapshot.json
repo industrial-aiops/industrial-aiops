@@ -514,7 +514,7 @@
       "kind": "pr",
       "role": "author",
       "summary": "Serialize notification deletion and queued reconfiguration; exact-source synthetic cleanup regression",
-      "next_action": "d0c29ee；DCO SUCCESS、REVIEW_REQUIRED，无新评论/review/行内请求；等待维护者审核，发布版本矩阵和真实设备仍单列。",
+      "next_action": "d0c29ee awaits maintainer review; 12 local cleanup cycles pass on released-source core 3.2.0 + notification 3.1.0 + asset 3.1.0. Keep packaged versions, soak and real equipment separate.",
       "status": "open",
       "url": "https://github.com/fledge-iot/fledge-service-notification/pull/111",
       "actual_author": "zw008",
@@ -530,7 +530,7 @@
       "kind": "pr",
       "role": "author",
       "summary": "Fix multipart MemoryStream capacity decoding; actual authorized PostgreSQL original/fixed 99+1 vs 100 pass",
-      "next_action": "Merged upstream a425a08 after maintainer approval; await upstream release/adoption, no duplicate PR",
+      "next_action": "Merged upstream a425a08; barnstee APPROVED; dotnet-format and both build checks SUCCESS. Azure bot comment needs no action; await upstream release/adoption.",
       "status": "merged",
       "url": "https://github.com/OPCFoundation/UA-CloudLibrary/pull/329",
       "actual_author": "zw008",
@@ -539,7 +539,43 @@
       "comments": 1,
       "head_sha": "4a16773eaac90c28f6630b469586770449574be7",
       "checked_at_utc": "2026-12-29T07:10:49.382301+00:00",
-      "merge_commit": "a425a08a66622a90c227c8d486181247aa5467fe"
+      "merge_commit": "a425a08a66622a90c227c8d486181247aa5467fe",
+      "targeted_review": {
+        "checked_at_utc": "2026-12-29T12:23:56.842549+00:00",
+        "comment": {
+          "url": "https://github.com/OPCFoundation/UA-CloudLibrary/pull/329#issuecomment-8154267772",
+          "author": "azure-pipelines[bot]",
+          "created_at": "2026-12-28T14:56:13Z",
+          "updated_at": "2026-12-28T14:56:13Z"
+        },
+        "state": "MERGED",
+        "merged_at": "2026-12-28T19:30:58Z",
+        "merge_commit": "a425a08a66622a90c227c8d486181247aa5467fe",
+        "reviews": [
+          {
+            "author": "barnstee",
+            "state": "APPROVED"
+          }
+        ],
+        "checks": [
+          {
+            "name": "dotnet-format",
+            "status": "COMPLETED",
+            "conclusion": "SUCCESS"
+          },
+          {
+            "name": "build",
+            "status": "COMPLETED",
+            "conclusion": "SUCCESS"
+          },
+          {
+            "name": "build",
+            "status": "COMPLETED",
+            "conclusion": "SUCCESS"
+          }
+        ],
+        "action": "No /azp run or duplicate PR needed; observe upstream release separately"
+      }
     },
     {
       "repo": "fledge-iot/fledge",

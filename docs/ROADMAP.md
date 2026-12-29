@@ -1,5 +1,13 @@
 # Industrial-AIOps — Roadmap (pending features)
 
+## Local acceptance maintenance — 29 December
+
+The MQTT driver now checks why a session failed. The published image checks
+verify the default user, a named template response and every batch of health
+metrics. FAT32 and Fledge results are in the [local acceptance record](community/2026-12-29-local-acceptance.md).
+The open-source package remains at 0.37.0. Scan Draft release holds, full
+Margo and IGEL deployment, and external enterprise acceptance remain open.
+
 ## Scan and IGEL maintenance — 29 December
 
 Held #281/#284 now contain current main and scoped offline fixes/tests; source
