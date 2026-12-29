@@ -1,5 +1,14 @@
 # 验证记录 — what has actually been run, per protocol
 
+## Scan evidence current-main source refresh — 2026-12-28
+
+[Review](SCAN-EVIDENCE-REVIEW-2026-12-28.md): #281 includes main `2fc8e18`; original
+208 related cases pass. Four final loader controls fail on original and all
+212 related cases pass after bounded regular-file/nesting handling. Whole-repo
+Ruff/format and changed-production Bandit Medium+ pass. IA-06, physical device,
+actual media and full PR CI are separate; keep Draft/release hold.
+
+
 ## Additional community runtime controls — 2026-12-28
 
 [Four-direction results](community/2026-12-28-four-directions.md): native Fledge reduced CMake control reproduces serial fallback;

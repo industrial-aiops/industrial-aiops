@@ -267,6 +267,86 @@ def test_shared_fixture_contract():
         load_and_validate(root / "duplicate_identity.invalid.json")
 
 
+def test_loader_limits_bytes_read_even_when_file_size_is_stale(tmp_path, monkeypatch):
+    import os
+
+    from iaiops.core.discovery import scan_contract
+
+    source = tmp_path / "growing.json"
+    source.write_bytes((Path(__file__).parent / "data/scan_evidence_v1/valid.json").read_bytes())
+    original_stat, original_fstat = Path.stat, os.fstat
+
+    def stale_size(result):
+        fields = list(result)
+        fields[6] = 0
+        return os.stat_result(fields)
+
+    def path_stat(path, *args, **kwargs):
+        result = original_stat(path, *args, **kwargs)
+        return stale_size(result) if path == source else result
+
+    monkeypatch.setattr(scan_contract, "MAX_BYTES", 64)
+    monkeypatch.setattr(Path, "stat", path_stat)
+    monkeypatch.setattr(os, "fstat", lambda fd: stale_size(original_fstat(fd)))
+    with pytest.raises(ScanContractError, match="file: exceeds"):
+        load_and_validate(source)
+
+
+def test_loader_refuses_directory_with_contract_error(tmp_path):
+    with pytest.raises(ScanContractError, match="regular file"):
+        load_and_validate(tmp_path)
+
+
+def test_loader_refuses_excessive_json_nesting_with_contract_error(tmp_path):
+    import subprocess
+    import sys
+
+    source = tmp_path / "deep.json"
+    source.write_text("[" * 10000 + "0" + "]" * 10000)
+    # Exercise the interpreter parser limit in an independent CLI process.
+    result = subprocess.run(
+        [
+            sys.executable,
+            "-c",
+            "import sys\n"
+            "from iaiops.core.discovery.scan_contract import load_and_validate, ScanContractError\n"
+            "try: load_and_validate(sys.argv[1])\n"
+            "except ScanContractError as exc: print(str(exc))\n",
+            str(source),
+        ],
+        capture_output=True,
+        text=True,
+        timeout=3,
+    )
+    assert result.returncode == 0, result.stderr
+    assert "nesting" in result.stdout
+
+
+def test_loader_refuses_fifo_without_waiting_for_writer(tmp_path):
+    import os
+    import subprocess
+    import sys
+
+    if not hasattr(os, "mkfifo"):
+        pytest.skip("named-pipe fixture requires POSIX")
+    source = tmp_path / "input.fifo"
+    os.mkfifo(source)
+    result = subprocess.run(
+        [
+            sys.executable,
+            "-c",
+            "from iaiops.core.discovery.scan_contract import load_and_validate; "
+            "import sys; load_and_validate(sys.argv[1])",
+            str(source),
+        ],
+        capture_output=True,
+        text=True,
+        timeout=3,
+    )
+    assert result.returncode != 0
+    assert "ScanContractError: file: expected regular file" in result.stderr
+
+
 def test_cli_export_is_offline_and_requires_exact_id(tmp_path, monkeypatch):
     db = tmp_path / "scan.db"
     scan_id = save_scan(_result(), db)

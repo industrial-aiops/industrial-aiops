@@ -32,6 +32,9 @@
 
 ### Scan evidence exchange V1
 
+- Refresh the held Draft to current main and bound actual offline input reads;
+  reject non-regular files and translate parser recursion errors without device I/O.
+
 - Add the offline `iaiops scan export <scan-id> --out scan.json` command and a
   standard-library-only validator for `iaiops.scan-evidence` 1.0. The public
   projection excludes raw errors, authorization details and internal store

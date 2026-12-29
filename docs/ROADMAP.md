@@ -1,5 +1,13 @@
 # Industrial-AIOps — Roadmap (pending features)
 
+## Scan Draft refresh — 28 December
+
+PR #281 now includes main `2fc8e18`; 212 focused cases and changed-source static
+checks pass. The old MQTT retry workaround is superseded by main.
+[Review, exact scope and acceptance gaps](SCAN-EVIDENCE-REVIEW-2026-12-28.md).
+IA-06 importer/device/no-hard-link media gates remain open; no release or merge.
+
+
 ## Four-direction execution — 28 December
 
 [Four-direction results](community/2026-12-28-four-directions.md): dependency #313–#316 merged, #317 held for EtherCAT;

@@ -8,7 +8,9 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import re
+import stat
 import uuid
 from datetime import datetime, timedelta
 from pathlib import Path
@@ -307,14 +309,34 @@ def _unique_pairs(pairs: list[tuple[str, Any]]) -> dict:
 
 def load_and_validate(path: str | Path) -> dict:
     source = Path(path)
-    if source.stat().st_size > MAX_BYTES:
+    # A path-size check alone does not bound a file that grows before read().
+    # Nonblocking open also lets us reject a FIFO without waiting for a writer.
+    try:
+        fd = os.open(source, os.O_RDONLY | getattr(os, "O_NONBLOCK", 0))
+    except IsADirectoryError as exc:
+        raise ScanContractError("file: expected regular file") from exc
+    try:
+        info = os.fstat(fd)
+        if not stat.S_ISREG(info.st_mode):
+            _fail("file", "expected regular file")
+        if info.st_size > MAX_BYTES:
+            _fail("file", "exceeds 64 MiB")
+        with os.fdopen(fd, "rb") as stream:
+            fd = -1  # stream now owns the descriptor, including on read failure
+            raw = stream.read(MAX_BYTES + 1)
+    finally:
+        if fd != -1:
+            os.close(fd)
+    if len(raw) > MAX_BYTES:
         _fail("file", "exceeds 64 MiB")
     try:
         doc = json.loads(
-            source.read_text(encoding="utf-8"),
+            raw.decode("utf-8"),
             object_pairs_hook=_unique_pairs,
             parse_constant=lambda value: _fail("JSON", f"invalid {value}"),
         )
+        return validate_scan_evidence(doc)
     except (UnicodeError, json.JSONDecodeError) as exc:
         raise ScanContractError("file: invalid UTF-8 JSON") from exc
-    return validate_scan_evidence(doc)
+    except RecursionError as exc:
+        raise ScanContractError("file: JSON nesting exceeds parser limits") from exc
