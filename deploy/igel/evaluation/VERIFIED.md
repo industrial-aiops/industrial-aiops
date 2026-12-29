@@ -42,11 +42,6 @@ The delivery branch name `delivery/igel-evaluation-033` is retained for the old
 shared link and synchronized only after source review. Its historical name does
 not identify the evaluated package version. Current source installs can include
 unreleased main fixes and are not asserted byte-identical to the PyPI wheel.
-Final full CI [52470592789](https://github.com/industrial-aiops/industrial-aiops/actions/runs/52470592789)
-passed at #325 head `d321e1e`; source merged as `6928942`. The original shared
-`delivery/igel-evaluation-033` branch was fast-forwarded to that main head. A
-fresh clone using its documented branch name matches all executed source hashes
-and installs package metadata 0.37.0; held scan Draft code is absent.
 Historical results below keep their original versions and dates.
 
 ### Remaining joint-lab acceptance — NOT RUN
