@@ -2,9 +2,13 @@
 
 ## Scan and IGEL execution update — 29 December
 
-#281/#284 are synchronized with current main and retain Draft/release hold.
-212 V1 / 231 stacked CLI regressions and a separately installed unpublished-wheel
-CLI handoff pass. The next external inputs are importer/device/media acceptance.
+[#327](https://github.com/industrial-aiops/industrial-aiops/pull/327) merged the local acceptance drivers
+and [reproduction steps](community/2026-12-29-local-acceptance.md) at `56cc8bbb`.
+The FAT32 disk image reproduced an empty placeholder and an orphan temporary
+file after interruption. Keep #281 and #284 in Draft until the receiving
+importer, authorized equipment and physical media have been checked.
+The two candidates passed 212 and 231 regressions respectively. The CLI handoff
+also passed with the unpublished wheel installed separately.
 IGEL source setup is refreshed to 0.37.0, with fresh macOS/Linux pip walkthroughs,
 a default 90-second demo on each and 39 regressions after a fixture-only timeout
 fix. Final full CI 52470592789 passed on #325 `d321e1e`; source merged as `6928942`.
@@ -21,7 +25,8 @@ User authorized independent tasks to run concurrently in isolated worktrees.
 Dependency #313–#316 are merged; hold #317 for actual EtherCAT acceptance.
 Sparkplug #323 has 121 local passes and 11 candidate-wheel lifecycle passes;
 full CI 52319586733 passes and main integration is `3120ca5`. Queue 50 passes; Fledge jobserver #1758 is submitted.
-OPC #329 is submitted after private actual HTTP/storage original/fixed controls.
+[OPC #329](https://github.com/OPCFoundation/UA-CloudLibrary/pull/329) merged
+upstream as `a425a08` after the local HTTP and storage comparisons.
 SEAPATH 835 unit cases and six real timer/exporter synthetic cases pass; retire the
 old duplicate draft. Galaxy/Molecule/target and real-customer gates remain open.
 Scheduled CI 52269929517 and the first dependency cycle are observed successes.

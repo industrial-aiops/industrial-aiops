@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Add [local acceptance checks](docs/community/2026-12-29-local-acceptance.md)
+  for MQTT authentication and reconnect, the published factory image and
+  OTLP health metrics. The FAT32 probe requires the separate #284 candidate.
+  [#327](https://github.com/industrial-aiops/industrial-aiops/pull/327) changes test tooling and documentation only.
+
 - Refresh the English IGEL source evaluation to package metadata 0.37.0 and
   bound the synthetic joint demo request timeout so recent pymodbus retry
   behavior does not consume its short observation window. Product defaults and
