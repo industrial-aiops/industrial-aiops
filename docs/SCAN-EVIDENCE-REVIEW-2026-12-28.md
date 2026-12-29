@@ -66,3 +66,24 @@ run/export shortcut on top of this branch; it is not included in PR #281 itself.
 The exporter/validator does not implement permanent asset IDs, cross-observation
 asset merging, organization permissions, scientific semantics or a signed source
 identity. Existing scan authorization, pacing and device-write boundaries remain.
+
+## Stacked CLI follow-on #284
+
+#284 now contains refreshed #281 `a368fa2` and the same main baseline. Keep the
+parent/child PR dependency; do not flatten the held scan features into main.
+231 focused scan/CLI/storage/evidence regressions pass. Additional CLI checks
+cover invalid suffix, directory, traversal, dangling symlink and overwrite options
+before the scanner runs or a database is created. The offline validate test now
+explicitly forbids both network connections and opening the SQLite store.
+The shared output-path helper's default behavior is covered by the existing
+evidence-bundle suite. Whole-repository Ruff/format (870 files) and changed-source
+Bandit Medium+ pass.
+
+A separate environment installed a newly built **unpublished** candidate wheel
+with 0.37.0 metadata. Actual installed CLI validates valid/partial/aborted/empty
+self-built files, refuses a duplicate-identity fixture, exports a synthetic stored
+scan twice with the same subject digest, revalidates it and preserves an existing
+output on refusal. Imported sources resolve to site-packages and the actual
+contract hash matches this branch. [Install receipt](evidence/scan-refresh-2026-12-28/installed-candidate.json).
+This wheel is not the PyPI release and this is not a receiving-platform importer
+or physical/no-hard-link media acceptance. All three external gates above remain.

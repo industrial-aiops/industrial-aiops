@@ -4,7 +4,7 @@
 
 - [x] Reconcile #281 with main `2fc8e18` and retain current MQTT readiness behavior.
 - [x] Reproduce and fix four offline-loader boundary failures; 212 related cases pass.
-- [ ] Refresh stacked #284 and run its current-head checks.
+- [x] Refresh stacked #284 from #281 `a368fa2`; 231 focused cases and independently installed candidate CLI checks pass. Full CI remains tracked on each final PR head.
 - [ ] Keep IA-06 actual importer, authorized device sample and FAT/exFAT/SMB acceptance pending; both PRs stay Draft.
 
 [Current review](SCAN-EVIDENCE-REVIEW-2026-12-28.md); local tests do not close field gates.

@@ -1,0 +1,46 @@
+{
+  "status": "PASS",
+  "scope": "Independently installed unpublished wheel; synthetic local store/files only",
+  "checks": [
+    {
+      "case": "valid",
+      "exit_code": 0
+    },
+    {
+      "case": "partial",
+      "exit_code": 0
+    },
+    {
+      "case": "aborted",
+      "exit_code": 0
+    },
+    {
+      "case": "empty",
+      "exit_code": 0
+    },
+    {
+      "case": "duplicate_identity.invalid",
+      "exit_code": 1
+    },
+    {
+      "case": "actual stored scan export/revalidate/repeat",
+      "scan_id": "4d233582ea8a54b3",
+      "subject": "309040f865d09c5238e60b59061229f8be35be24784bd1a2e490df3043deb3f2"
+    },
+    {
+      "case": "existing output preserved",
+      "passed": true
+    }
+  ],
+  "install": {
+    "module": "/tmp/iaiops-scan-candidate-venv/lib/python3.13/site-packages/iaiops/__init__.py",
+    "version": "0.37.0",
+    "contract_sha256": "6d362fa46abf41416d14f235d9e3689533e744aa161e0ec5f57a77ee380ab3df"
+  },
+  "wheel_sha256": "4c5f61b945d5e988f03ad0bd86d37b0673a4f5e08b8819a3c0bf56d1f9e7a657",
+  "limits": [
+    "not a platform importer",
+    "no physical sample",
+    "no FAT/exFAT/SMB medium"
+  ]
+}
