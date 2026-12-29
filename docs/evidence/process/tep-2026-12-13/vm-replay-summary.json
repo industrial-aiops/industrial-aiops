@@ -1,0 +1,48 @@
+{
+  "schema": "iaiops.tep-vm-replay/v1",
+  "client_date": "2026-12-13",
+  "source_commit": "8f2ec474b3c725f71b1b7d4a422743784a546db9",
+  "source_worktree_clean": true,
+  "source_checkout": "Original commit, single-commit shallow checkout from offline bundle",
+  "package_metadata_version": "0.36.0",
+  "released_build": false,
+  "python": "3.12.3",
+  "platform": "Linux x86_64",
+  "vcpus": 2,
+  "vm_memory_kib": 32867700,
+  "pytest": "226 passed",
+  "ruff": "lint and format passed",
+  "bandit_medium_or_higher": 0,
+  "native_input_matches_mac_sha256": true,
+  "metrics_match_mac": true,
+  "html_reproduces": true,
+  "audit_chain": {
+    "ok": true,
+    "checked": 6,
+    "unhashed": 0
+  },
+  "metrics": {
+    "abstained": 4,
+    "assessment_coverage": 0.9791666666666666,
+    "assessments": 192,
+    "detected_events": 1,
+    "detection_delays_s": [
+      34020
+    ],
+    "event_recall": 1.0,
+    "false_alert_episodes": 0,
+    "false_alerts_per_scored_normal_hour": 0.0,
+    "physical_predictive_lead_s": null,
+    "scored_normal_hours": 54.05,
+    "simulated_events": 1
+  },
+  "scope": "Single-variable/run simulation replay; not factory/device accuracy or predictive lead",
+  "conversion_resources": {
+    "exit_code": 0,
+    "elapsed_s": 19.370793902955484,
+    "max_rss_kib": 8198920,
+    "user_cpu_s": 16.146483,
+    "system_cpu_s": 3.218099,
+    "scope": "Linux child-process high water RSS"
+  }
+}

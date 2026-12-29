@@ -1,0 +1,45 @@
+{
+  "notification": "iaiops-lab",
+  "cases": [
+    {
+      "name": "first-trigger",
+      "reason": "triggered",
+      "value_path": [
+        "data",
+        "iaiops_lab",
+        "value"
+      ],
+      "value": 87.3
+    },
+    {
+      "name": "first-clear",
+      "reason": "cleared",
+      "value_path": [
+        "data",
+        "iaiops_lab",
+        "value"
+      ],
+      "value": 50.0
+    },
+    {
+      "name": "second-trigger",
+      "reason": "triggered",
+      "value_path": [
+        "data",
+        "iaiops_lab",
+        "value"
+      ],
+      "value": 91.7
+    },
+    {
+      "name": "second-clear",
+      "reason": "cleared",
+      "value_path": [
+        "data",
+        "iaiops_lab",
+        "value"
+      ],
+      "value": 50.0
+    }
+  ]
+}

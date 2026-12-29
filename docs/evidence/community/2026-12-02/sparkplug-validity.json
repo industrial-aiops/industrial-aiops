@@ -1,0 +1,63 @@
+{
+  "scope": "Synthetic offline protobuf replay with controlled monotonic clock",
+  "stale_after_s": 10,
+  "site_semantics": "unconfirmed; refusal means no usable observation, not device failure",
+  "cases": [
+    {
+      "case": "birth-current",
+      "reference": "lab/node/device:Temperature",
+      "state": "readable",
+      "value": 22.0,
+      "reason": ""
+    },
+    {
+      "case": "historical-does-not-replace-live",
+      "reference": "lab/node/device:Temperature",
+      "state": "readable",
+      "value": 22.0,
+      "reason": ""
+    },
+    {
+      "case": "historical-does-not-refresh-expiry",
+      "reference": "lab/node/device:Temperature",
+      "state": "refused",
+      "value": null,
+      "reason": "'lab/node/device:Temperature' was last published 11.0s ago, past this endpoint's stale_after_s of 10.0s. Returning the cached value would be indistinguishable from a live reading."
+    },
+    {
+      "case": "new-live-sample",
+      "reference": "lab/node/device:Temperature",
+      "state": "readable",
+      "value": 24.0,
+      "reason": ""
+    },
+    {
+      "case": "parent-death-invalidates-child",
+      "reference": "lab/node/device:Temperature",
+      "state": "refused",
+      "value": null,
+      "reason": "'lab/node/device:Temperature' belongs to Sparkplug node 'lab/node/device', which is DEAD: NDEATH received \u2014 the broker published this node's Last Will. Its last value is still in the cache and is deliberately not returned \u2014 serving it is how a stopped line reads as running."
+    },
+    {
+      "case": "node-rebirth-does-not-revive-old-child-cache",
+      "reference": "lab/node/device:Temperature",
+      "state": "refused",
+      "value": null,
+      "reason": "Nothing has been published on 'lab/node/device:Temperature' since this run subscribed (0 other point(s) have arrived). Never-published is not zero. Check the ref against `iaiops mqtt live-schema` (Sparkplug) or `iaiops mqtt browse` (plain MQTT)."
+    },
+    {
+      "case": "removed-metric-is-not-current",
+      "reference": "lab/node/device:Temperature",
+      "state": "refused",
+      "value": null,
+      "reason": "Nothing has been published on 'lab/node/device:Temperature' since this run subscribed (1 other point(s) have arrived). Never-published is not zero. Check the ref against `iaiops mqtt live-schema` (Sparkplug) or `iaiops mqtt browse` (plain MQTT)."
+    },
+    {
+      "case": "new-metric-after-rebirth",
+      "reference": "lab/node/device:Pressure",
+      "state": "readable",
+      "value": 30.0,
+      "reason": ""
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+[
+  {
+    "layout": "component-oci",
+    "exit": 0,
+    "downloaded_file": "iaiops-pr4-eval.tar.gz",
+    "sha256": "5984a91ac90da60e0f9b64631b7890fbf5eb5acd2c336158bb5bdd2a2a0c36b9",
+    "matches_prepared_bytes": true
+  },
+  {
+    "layout": "application-oci",
+    "exit": 0,
+    "downloaded_file": "margo.yaml",
+    "sha256": "0a42977b1b7c2a8ebea276df5b20cf3583cbbb1c6322b75f74dd3f607e99701c",
+    "matches_prepared_bytes": true
+  }
+]

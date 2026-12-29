@@ -1,0 +1,7 @@
+{
+  "status": "expected-four-case-review-failed",
+  "actual_callbacks": 2,
+  "unmatched_case": "second-trigger",
+  "configured_retrigger_time": "60.0",
+  "finding": "The undeclared default suppresses the second rapid trigger; not a service defect. Original capture retained unchanged."
+}

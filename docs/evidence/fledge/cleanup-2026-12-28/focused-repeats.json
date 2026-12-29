@@ -1,0 +1,7 @@
+{
+  "tests": 2,
+  "repetitions": 50,
+  "passing_iterations": 50,
+  "raw_log_sha256": "348fd364c20b359117fab12c02c05c5d6b9281449060abfcd46ebd2f16c79401",
+  "raw_log_local": "testdata/community-validation-2026-12-28/fledge-cleanup-001/final/cleanup-final-source-focused.log"
+}

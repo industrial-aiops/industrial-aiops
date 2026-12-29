@@ -1,0 +1,38 @@
+{
+  "files": [
+    {
+      "repository": "margo/specification",
+      "commit": "21f612936f8a62517acd8bfcab96b98ae95df82d",
+      "path": "src/specification/applications/application-description.linkml.yaml",
+      "local": "application-description.linkml.yaml",
+      "sha256": "a6d5d04f822195f83777f7ba0590b388152e1b7e4df812b3a0368ae8829c7430"
+    },
+    {
+      "repository": "margo/specification",
+      "commit": "21f612936f8a62517acd8bfcab96b98ae95df82d",
+      "path": "src/specification/applications/resources/examples/valid/ApplicationDescription-001.yaml",
+      "local": "controls/valid-001.yaml",
+      "sha256": "e734bfe9dc4073f7ecbc6a98824745cc7983ddea9f9f45bb795571a992576c40"
+    },
+    {
+      "repository": "margo/specification",
+      "commit": "21f612936f8a62517acd8bfcab96b98ae95df82d",
+      "path": "src/specification/applications/resources/examples/invalid/ApplicationDescription-001.yaml",
+      "local": "controls/invalid-001.yaml",
+      "sha256": "731ff7884435849e6dd75af057d43e03e46a4db9c02adbb252e34bd90ed11e74"
+    },
+    {
+      "repository": "margo/specification",
+      "commit": "21f612936f8a62517acd8bfcab96b98ae95df82d",
+      "path": "LICENSE",
+      "local": "LICENSE",
+      "sha256": "2ee47d6cdfe717523ee0287c66e4b2da9605a9bfcd0691bbc3c519b8b546d870"
+    }
+  ],
+  "compose_spec": {
+    "repository": "margo/deployment-specification-compose",
+    "tag": "v1.0.0-rc.4",
+    "commit": "ae73f79bc459bede7393268164b61148fea81513"
+  },
+  "core_tag": "v1.0.0-rc.4"
+}

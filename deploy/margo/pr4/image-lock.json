@@ -1,0 +1,18 @@
+{
+  "reference": "ghcr.io/industrial-aiops/iaiops@sha256:37543749590665e3897be8235a3e4b05dae3559eb66fa4c89203635bd5f81be4",
+  "tag_observed": "0.37.0-factory",
+  "version": "0.37.0",
+  "mediaType": "application/vnd.oci.image.index.v1+json",
+  "platforms": [
+    {
+      "architecture": "amd64",
+      "os": "linux"
+    },
+    {
+      "architecture": "arm64",
+      "os": "linux"
+    }
+  ],
+  "verification": "Cosign verification with deploy/margo/cosign.pub and default verification options passed; runtime acceptance is a separate gate",
+  "public_key_sha256": "0dfda21aa3a1d0d1d73ac2e3dc106fae3a40f1dc74a83f45d89460e8887bcb4d"
+}

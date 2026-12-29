@@ -1,6 +1,6 @@
 <!-- Ready-to-paste answers for the IGEL Ready Guided App Submission Workflow. Filled to the
      extent possible without an IGEL Ready account; the account/submission itself is email-gated
-     (needs a business-domain email or a warm intro — see §4). Same 待核实 discipline as the repo. -->
+     (needs a business-domain email or a warm intro — see §4). Same not yet verified discipline as the repo. -->
 
 # IGEL Ready — submission answer sheet (Managed Container)
 
@@ -16,15 +16,15 @@ Python container workload. Identity throughout: **wei `<zhouwei008@gmail.com>`**
 | Tagline | Governed, vendor-neutral OT read tap + cross-protocol RCA, as MCP tools |
 | Category | Industrial / IoT / Edge diagnostics |
 | Vendor | Industrial-AIOps (independent) |
-| Version | 0.34.0 (SemVer; `public_version` absent until IGEL assigns one) |
+| Version | 0.37.0 (SemVer; `public_version` absent until IGEL assigns one) |
 | License | MIT (core); optional proprietary `iaiops-enterprise` layer |
 | Homepage | https://github.com/industrial-aiops/industrial-aiops |
-| Container image | `ghcr.io/industrial-aiops/iaiops:0.34.0-<profile>` (public GHCR, multi-arch amd64/arm64) |
+| Container image | `ghcr.io/industrial-aiops/iaiops:0.37.0-<profile>` (public GHCR, multi-arch amd64/arm64) |
 | Image signature | cosign-signed; verify key `deploy/margo/cosign.pub` |
 
 ## 2. Deployment (Managed Container)
 
-- **Image**: `ghcr.io/industrial-aiops/iaiops:0.34.0-factory` (or `fab`/`process`/`building`/`water`).
+- **Image**: `ghcr.io/industrial-aiops/iaiops:0.37.0-factory` (or `fab`/`process`/`building`/`water`).
 - **Runtime posture**: non-root (uid 10001), read-only rootfs, `cap_drop: ALL`, no-new-privileges,
   one loopback-published MCP port (8000). No inbound OT listeners — the OT side is strictly
   **outbound** to the operator-configured endpoints.
@@ -51,16 +51,15 @@ Python container workload. Identity throughout: **wei `<zhouwei008@gmail.com>`**
 | Supply-chain integrity? | Image cosign-signed; wheels on PyPI; CI gate (pytest + ruff + bandit 0 Medium+). |
 | Secrets handling? | Encrypted on-device store; injected by reference, never embedded in manifests. |
 
-## 4. Account / submission status (待核实 — needs user action)
+## 4. Account / submission status (not yet verified — needs user action)
 
 - IGEL Ready membership + the App Creator Portal are **email-gated**: the contact form rejects
   consumer email (gmail). Two ways in: a **business-domain email**, or a **warm intro from an IGEL
-  contact** (Raymond Lucassen, IGEL presales — the emerging validation partner; his personal domain
-  is `edge2go.group`). Until one is in place, this sheet is submission-ready but cannot be filed.
-- Terms/fees of IGEL Ready: `待核实`.
+  contact**. Until one is in place, this sheet is submission-ready but cannot be filed.
+- Terms/fees of IGEL Ready: `not yet verified`.
 - On a real IGEL OS 12 box, validate: Managed-Container config surface, secret-injection mechanism,
   registry reachability, and the `rw_partition` size in `app-recipe/app.json` — each a
-  `待核实 → verified` row.
+  `not yet verified → verified` row.
 
 ## 5. Grass-roots alternative (no account needed)
 

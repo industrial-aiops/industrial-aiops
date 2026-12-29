@@ -1,0 +1,22 @@
+{
+  "name": "iaiops-lab-serial",
+  "description": "Synthetic iaiops single-item callback validation",
+  "rule": "Threshold",
+  "channel": "iaiops_capture",
+  "notification_type": "toggled",
+  "enabled": false,
+  "retrigger_time": "0",
+  "rule_config": {
+    "source": "Readings",
+    "asset": "iaiops_lab",
+    "datapoint": "value",
+    "condition": ">",
+    "trigger_value": "80",
+    "evaluation_data": "Single Item"
+  },
+  "delivery_config": {
+    "enable": "true",
+    "path": "/var/tmp/iaiops-fledge-capture/single-serial.jsonl",
+    "notification": "iaiops-lab-serial"
+  }
+}

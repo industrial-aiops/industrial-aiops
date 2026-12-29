@@ -1,0 +1,40 @@
+{
+  "schema": "iaiops.pr4-evaluation/v1",
+  "runtime_version": "0.37.0",
+  "scope": "Synthetic offline data and scripted reviewer; no plant or human validation",
+  "result": {
+    "scenario": "synthetic, scripted reviewer, no real human/plant claim",
+    "case_id": "synthetic-motor-detected-20261120T000000",
+    "pending_then_confirmed": true,
+    "premature_confirmation_refused": true,
+    "metrics": {
+      "abstained": 1,
+      "coverage": 0.8,
+      "event_recall": 0.3333333333333333,
+      "false_alarms_per_scored_hour": 0.5,
+      "fn": 1,
+      "fp": 1,
+      "labelled_events": 3,
+      "lifetime_interval_coverage": null,
+      "mean_matched_lead_s": 600.0,
+      "precision": 0.5,
+      "scored_observation_hours": 2.0,
+      "scored_time_coverage": 0.8,
+      "scored_windows": 4,
+      "threshold_eta_mae_s": 0.0,
+      "tn": 1,
+      "total_observation_hours": 2.5,
+      "total_windows": 5,
+      "tp": 1,
+      "unscored_events": 1
+    },
+    "updates_applied": []
+  },
+  "sha256": {
+    "evidence/evaluation.zip": "5890912201397fe7790c07698abd910084567a2b21f071196e4d9582b889dee4",
+    "evidence/pending.zip": "1f194520418169b4ab63e8a3d42bb3bc78760af1a23448fb489e20abf94c4ecf",
+    "evidence/confirmed.zip": "3baa98c433f19f13753a1c119f5382791efc5626e5472e9fe4580f3a33c825b4",
+    "run_demo.py": "2cd99d79fe52e3ede3cca94d9a8b1fd2fab54f7bb56302a1e08fd24b7b87e0ca",
+    "dataset.json": "5de0aac359fb89a6173cb584bc62f2a521d3d8430d1a38ff34f67d3eb043ba75"
+  }
+}

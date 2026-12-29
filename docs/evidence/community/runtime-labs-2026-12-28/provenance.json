@@ -1,0 +1,9 @@
+{
+  "ci_run": "https://github.com/industrial-aiops/industrial-aiops/actions/runs/52319854087",
+  "ci_head": "975b472c18df4007fb44a3535d621996b214f9c4",
+  "files": {
+    "scripts/community/seapath_service_lab.py": "cca8ae6094e66148ae7850b2cae5d94df348b4935a455aeef920aad26d941f8b",
+    "scripts/community/fledge_jobserver_probe.py": "93403cbad2bdfbdb4d746d2ef5b5c56f851c84c3e973ad531aad33d4c6824965",
+    ".github/workflows/community-runtime-lab.yml": "028df2ec5d6beff73178f663fe22ee457bee0af3c98365850842d850cebfdd4b"
+  }
+}

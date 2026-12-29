@@ -1,0 +1,190 @@
+{
+  "reports": 1,
+  "tests": 91,
+  "passed": 91,
+  "failed": 0,
+  "skipped": 0,
+  "test_seconds": 3.767,
+  "slowest": [
+    {
+      "name": "tests.test_readme_commands_exist.TestTheStatedToolCountsAreTrue::test_the_total_matches_what_both_readmes_say",
+      "seconds": 1.033,
+      "state": "passed",
+      "report": "docs.xml"
+    },
+    {
+      "name": "tests.test_ci_policy::test_code_configuration_evidence_and_unknown_paths_are_full[tests/fixture.md]",
+      "seconds": 0.341,
+      "state": "passed",
+      "report": "docs.xml"
+    },
+    {
+      "name": "tests.test_readme_commands_exist::test_every_documented_command_exists",
+      "seconds": 0.301,
+      "state": "passed",
+      "report": "docs.xml"
+    },
+    {
+      "name": "tests.test_ci_policy::test_only_allowlisted_prose_gets_fast_route[docs/nested/guide.md]",
+      "seconds": 0.29,
+      "state": "passed",
+      "report": "docs.xml"
+    },
+    {
+      "name": "tests.test_ci_policy::test_code_configuration_evidence_and_unknown_paths_are_full[iaiops/core/change.py]",
+      "seconds": 0.218,
+      "state": "passed",
+      "report": "docs.xml"
+    },
+    {
+      "name": "tests.test_brand_isolation.TestNoITBrandLeaksIntoTheOTRepo::test_the_tree_is_clean",
+      "seconds": 0.196,
+      "state": "passed",
+      "report": "docs.xml"
+    },
+    {
+      "name": "tests.test_ci_policy::test_only_allowlisted_prose_gets_fast_route[CONTRIBUTING.md]",
+      "seconds": 0.139,
+      "state": "passed",
+      "report": "docs.xml"
+    },
+    {
+      "name": "tests.test_ci_policy::test_only_allowlisted_prose_gets_fast_route[README.md]",
+      "seconds": 0.137,
+      "state": "passed",
+      "report": "docs.xml"
+    },
+    {
+      "name": "tests.test_ci_policy::test_only_allowlisted_prose_gets_fast_route[README.zh-CN.md]",
+      "seconds": 0.097,
+      "state": "passed",
+      "report": "docs.xml"
+    },
+    {
+      "name": "tests.test_ci_policy::test_plan_command_outputs_only_fixed_mode_to_github_output",
+      "seconds": 0.063,
+      "state": "passed",
+      "report": "docs.xml"
+    },
+    {
+      "name": "tests.test_ci_policy::test_only_allowlisted_prose_gets_fast_route[CHANGELOG.md]",
+      "seconds": 0.06,
+      "state": "passed",
+      "report": "docs.xml"
+    },
+    {
+      "name": "tests.test_ci_policy::test_docs_check_new_links_without_network_and_leaves_legacy_links",
+      "seconds": 0.058,
+      "state": "passed",
+      "report": "docs.xml"
+    },
+    {
+      "name": "tests.test_ci_policy::test_merge_base_excludes_unrelated_changes_on_newer_base",
+      "seconds": 0.055,
+      "state": "passed",
+      "report": "docs.xml"
+    },
+    {
+      "name": "tests.test_ci_policy::test_code_configuration_evidence_and_unknown_paths_are_full[docs/schema.json]",
+      "seconds": 0.05,
+      "state": "passed",
+      "report": "docs.xml"
+    },
+    {
+      "name": "tests.test_ci_policy::test_doc_checks_encoding_merge_markers_fences_reference_and_repo_bounds",
+      "seconds": 0.049,
+      "state": "passed",
+      "report": "docs.xml"
+    },
+    {
+      "name": "tests.test_ci_policy::test_code_configuration_evidence_and_unknown_paths_are_full[docs/evidence/receipt.md]",
+      "seconds": 0.046,
+      "state": "passed",
+      "report": "docs.xml"
+    },
+    {
+      "name": "tests.test_ci_policy::test_ambiguous_file_changes_are_full[renamed]",
+      "seconds": 0.036,
+      "state": "passed",
+      "report": "docs.xml"
+    },
+    {
+      "name": "tests.test_ci_policy::test_ambiguous_file_changes_are_full[symlink]",
+      "seconds": 0.036,
+      "state": "passed",
+      "report": "docs.xml"
+    },
+    {
+      "name": "tests.test_ci_policy::test_code_configuration_evidence_and_unknown_paths_are_full[scripts/ci_policy.py]",
+      "seconds": 0.035,
+      "state": "passed",
+      "report": "docs.xml"
+    },
+    {
+      "name": "tests.test_ci_policy::test_missing_history_invalid_sha_and_empty_diff_are_full",
+      "seconds": 0.034,
+      "state": "passed",
+      "report": "docs.xml"
+    },
+    {
+      "name": "tests.test_ci_policy::test_last_docs_commit_cannot_hide_earlier_code_change",
+      "seconds": 0.033,
+      "state": "passed",
+      "report": "docs.xml"
+    },
+    {
+      "name": "tests.test_ci_policy::test_code_configuration_evidence_and_unknown_paths_are_full[docs/example.yaml]",
+      "seconds": 0.031,
+      "state": "passed",
+      "report": "docs.xml"
+    },
+    {
+      "name": "tests.test_ci_policy::test_code_configuration_evidence_and_unknown_paths_are_full[skills/new/SKILL.md]",
+      "seconds": 0.031,
+      "state": "passed",
+      "report": "docs.xml"
+    },
+    {
+      "name": "tests.test_ci_policy::test_ambiguous_file_changes_are_full[executable]",
+      "seconds": 0.029,
+      "state": "passed",
+      "report": "docs.xml"
+    },
+    {
+      "name": "tests.test_ci_policy::test_code_configuration_evidence_and_unknown_paths_are_full[.github/workflows/ci.yml]",
+      "seconds": 0.028,
+      "state": "passed",
+      "report": "docs.xml"
+    },
+    {
+      "name": "tests.test_ci_policy::test_ambiguous_file_changes_are_full[deleted]",
+      "seconds": 0.026,
+      "state": "passed",
+      "report": "docs.xml"
+    },
+    {
+      "name": "tests.test_ci_policy::test_code_configuration_evidence_and_unknown_paths_are_full[AGENTS.md]",
+      "seconds": 0.026,
+      "state": "passed",
+      "report": "docs.xml"
+    },
+    {
+      "name": "tests.test_ci_policy::test_code_configuration_evidence_and_unknown_paths_are_full[pyproject.toml]",
+      "seconds": 0.026,
+      "state": "passed",
+      "report": "docs.xml"
+    },
+    {
+      "name": "tests.test_ci_policy::test_code_configuration_evidence_and_unknown_paths_are_full[uv.lock]",
+      "seconds": 0.026,
+      "state": "passed",
+      "report": "docs.xml"
+    },
+    {
+      "name": "tests.test_ci_policy::test_code_configuration_evidence_and_unknown_paths_are_full[.github/dependabot.yml]",
+      "seconds": 0.025,
+      "state": "passed",
+      "report": "docs.xml"
+    }
+  ]
+}

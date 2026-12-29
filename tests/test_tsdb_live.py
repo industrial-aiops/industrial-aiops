@@ -517,13 +517,17 @@ def _taos_or_skip():
 
     `taos` dlopen()s libtaos at IMPORT time, so "taospy installed" and "the
     TDengine sink can run" are different facts; the skip reason says which one
-    is missing.
+    is missing. Once CI promises an installed client, import/load errors fail.
     """
     try:
         import taos
     except ImportError:
+        if os.environ.get("IAIOPS_REQUIRE_TDENGINE_NATIVE") == "1":
+            raise
         pytest.skip("taospy not installed — install iaiops[tdengine]")
     except Exception as exc:  # noqa: BLE001 — InterfaceError: libtaos absent
+        if os.environ.get("IAIOPS_REQUIRE_TDENGINE_NATIVE") == "1":
+            raise
         pytest.skip(f"libtaos client library not loadable: {exc}")
     return taos
 
