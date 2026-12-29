@@ -530,15 +530,16 @@
       "kind": "pr",
       "role": "author",
       "summary": "Fix multipart MemoryStream capacity decoding; actual authorized PostgreSQL original/fixed 99+1 vs 100 pass",
-      "next_action": "Await maintainer review; no public-service, equipment or release claim",
-      "status": "open",
+      "next_action": "Merged upstream a425a08 after maintainer approval; await upstream release/adoption, no duplicate PR",
+      "status": "merged",
       "url": "https://github.com/OPCFoundation/UA-CloudLibrary/pull/329",
       "actual_author": "zw008",
-      "updated_at": "2026-12-28T14:56:14Z",
-      "merged_at": null,
+      "updated_at": "2026-12-28T19:30:59Z",
+      "merged_at": "2026-12-28T19:30:58Z",
       "comments": 1,
       "head_sha": "4a16773eaac90c28f6630b469586770449574be7",
-      "checked_at_utc": "2026-12-28T14:58:41.319542+00:00"
+      "checked_at_utc": "2026-12-29T07:10:49.382301+00:00",
+      "merge_commit": "a425a08a66622a90c227c8d486181247aa5467fe"
     },
     {
       "repo": "fledge-iot/fledge",
@@ -692,6 +693,10 @@
     {
       "checked_at_utc": "2026-12-28T14:58:41.319542+00:00",
       "scope": "Four-direction execution: dependencies 313-317, own323, OPC329, Fledge1758; other snapshot dates unchanged"
+    },
+    {
+      "checked_at_utc": "2026-12-29T07:10:49.382301+00:00",
+      "scope": "OPC UA-CloudLibrary #329 merged; other dates unchanged"
     }
   ]
 }

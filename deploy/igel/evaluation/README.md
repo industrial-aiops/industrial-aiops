@@ -1,7 +1,11 @@
-# Industrial-AIOps 0.34.1 — integration evaluation
+# Industrial-AIOps 0.37.0 — source integration evaluation
 
 A small, source-based handoff for testing Industrial-AIOps alongside an edge
-traffic-monitoring application. Baseline: release commit `d7f98c8` (0.34.1).
+traffic-monitoring application. Package metadata: `iaiops 0.37.0`; the source
+handoff is refreshed from main `2fc8e18`. A source install builds a local wheel
+and can include unreleased main fixes; it is not claimed to be the identical
+PyPI 0.37.0 artifact. Exact executed sources and results are recorded in
+[VERIFIED.md](VERIFIED.md).
 No UMS installer, licence, credentials or customer data is included.
 
 ## Prerequisites
@@ -62,13 +66,14 @@ truth stays separate from collector observations and imported monitor events.
 
 ## 1. Get the source
 
-The source handoff is included on `main` through PR #299. The existing
-`delivery/igel-evaluation-033` link is retained and synchronized for earlier
-recipients. This remains a source update against the 0.34.1 release baseline.
+The original `delivery/igel-evaluation-033` branch/link is retained for earlier
+recipients and synchronized after review. Its name is historical; this updated
+handoff installs package metadata 0.37.0. Use the delivery branch below to follow
+the same handoff rather than an unrelated future main revision.
 
 
 ```bash
-git clone --depth 1 --branch main \
+git clone --depth 1 --branch delivery/igel-evaluation-033 \
   https://github.com/industrial-aiops/industrial-aiops.git
 cd industrial-aiops
 ```
@@ -97,7 +102,7 @@ python3 -m venv .venv
 .venv/bin/iaiops --version
 ```
 
-Expected version: `iaiops 0.34.1`. Keep the virtual environment in this directory;
+Expected version: `iaiops 0.37.0`. Keep the virtual environment in this directory;
 the demo launcher below uses it. On Ubuntu, install the venv package matching
 your Python version if `python3 -m venv` is unavailable.
 
@@ -135,7 +140,9 @@ bash deploy/igel/evaluation/run-demo.sh --out dist/joint-demo-2 --run-id joint-d
 The test uses loopback TCP, isolated configuration and local audit/data stores.
 It does not discover or contact a plant network. It uses an application TCP
 relay cutoff, not firewall packet loss, and keeps the software backend alive.
-Fixture truth and collection evidence are labelled separately.
+Fixture truth and collection evidence are labelled separately. The generated
+fixture endpoint explicitly uses a 0.5-second request timeout so retries remain
+short relative to the scenario; normal product endpoint defaults are unchanged.
 
 **For the actual joint exercise**, use the two-machine instructions in
 [`demo/joint-traffic/README.md`](../../../demo/joint-traffic/README.md): simulator B,
@@ -189,7 +196,7 @@ The first joint exercise should use only reads. No PLC logic is written.
 First reproduce this demo in a Linux environment. Then choose IMH or IMC based
 on the intended use case with the IGEL team. A Linux guest is one candidate for
 this source install; for a container candidate, the published image is
-`ghcr.io/industrial-aiops/iaiops:0.34.1-factory`.
+`ghcr.io/industrial-aiops/iaiops:0.37.0-factory`.
 See [the deployment overlay](../README.md) for existing packaging materials.
 Neither route is validated on an IGEL device by this handoff. Raw-L2 networking,
 physical PLC operation, UMS deployment and licensing are outside this test.
@@ -199,6 +206,11 @@ the two scenarios across a monitor-visible lab path. First confirm where the
 monitor captures traffic and whether it exports timestamped events. The source
 handoff includes a relay, collector, CSV import and report; it does not include
 an integration with the IGEL lab monitor or its API.
+
+For the API phase, the remaining inputs are a versioned API document and a
+redacted example event: timestamp/timezone, stable host or workload identifier,
+event type and authentication method (no credentials). No AGNES API schema or
+SLA behavior is guessed by this handoff.
 
 Please send back: OS/Python versions, install/demo outcome, the HTML report,
 and any sanitised error output. Do not send credentials or customer addresses.
@@ -210,5 +222,6 @@ See [VERIFIED.md](VERIFIED.md) for the checks performed on this handoff.
 Software TCP/simulator evidence is not physical-device evidence. The English
 [handoff verification record](VERIFIED.md) lists what was and was not tested.
 The Margo descriptor and any supplier packaging checks do not establish IGEL
-certification or runtime compatibility. Newer branch-only OTLP telemetry and
-Margo archive corrections are deliberately excluded from this release baseline.
+certification or runtime compatibility. This exercise does not enable OTLP or
+claim a monitor API integration. Source integration, published artifacts and
+actual IGEL lab acceptance are separate states.

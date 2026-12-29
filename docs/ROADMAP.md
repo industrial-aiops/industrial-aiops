@@ -1,5 +1,15 @@
 # Industrial-AIOps — Roadmap (pending features)
 
+## Scan and IGEL maintenance — 29 December
+
+Held #281/#284 now contain current main and scoped offline fixes/tests; source
+is still Draft, not a released scan exchange. Importer/device/media gates remain.
+The English IGEL source evaluation now installs metadata 0.37.0, with fresh-pip
+macOS/Linux default-demo evidence and a bounded synthetic endpoint timeout.
+Actual IGEL capture/API/physical acceptance remains open. [Working queue](COMMUNITY-WORKLIST.md#scan-drafts-and-igel-refresh--2026-12-29).
+No protocol, model dependency, enterprise feature or new package release.
+
+
 ## Four-direction execution — 28 December
 
 [Four-direction results](community/2026-12-28-four-directions.md): dependency #313–#316 merged, #317 held for EtherCAT;

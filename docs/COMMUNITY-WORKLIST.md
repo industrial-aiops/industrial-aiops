@@ -1,5 +1,21 @@
 # Community worklist
 
+## Scan Drafts and IGEL refresh — 2026-12-29
+
+- [x] Refresh #281 to main `2fc8e18`; supersede the old MQTT retry workaround and fix four actual offline-input boundary failures. 212 related regressions pass.
+- [x] Refresh stacked #284 from #281; 231 scan/CLI/storage/evidence regressions and independently installed unpublished-wheel validate/export checks pass.
+- [ ] Retain both Drafts until IA-06 receiving importer, authorized physical sample and actual FAT/exFAT/SMB media/interruption acceptance. CI/fixtures do not close these gates.
+- [x] Refresh the English IGEL evaluation to package metadata 0.37.0; fresh pip installs and default 90-second demos pass on macOS/Python 3.14.6 and Linux/Python 3.12.13 with pymodbus 3.17.0.
+- [x] Fix the synthetic endpoint timeout exposed by current-pip retries; 39 demo/script/profile regressions and static checks pass. Product timeout defaults and OEE coverage floor stay unchanged.
+- [ ] Complete final IGEL source PR CI/review and fast-forward the historical delivery link; integration is tracked on that PR rather than assumed from a source test.
+- [ ] Keep actual IGEL/UMS/IMH/IMC, capture visibility, API/event schema, cross-host clocks and physical/customer acceptance pending.
+- [x] OPC Foundation UA-CloudLibrary #329 is approved and merged as `a425a08`; upstream CI/field acceptance are not inferred from merge.
+
+[Current English handoff](../deploy/igel/evaluation/README.md),
+[executed evidence](../deploy/igel/evaluation/VERIFIED.md).
+The scan implementation remains on #281/#284 and is not included in this main-based IGEL package.
+
+
 ## Four-direction execution — 2026-12-28
 
 - [x] Review and merge dependency #313–#316 after exact-head CI, combined regressions and nonpublishing cache/Buildx smoke.

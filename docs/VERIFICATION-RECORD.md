@@ -1,5 +1,18 @@
 # 验证记录 — what has actually been run, per protocol
 
+## IGEL current-source walkthrough — 2026-12-29
+
+[Executed source hashes and limits](../deploy/igel/evaluation/VERIFIED.md): fresh
+pip source installs, Python 3.14.6/macOS and Python 3.12.13/Linux container, both
+pymodbus 3.17.0, default 90-second demos pass. They observe stop, gap, fixture
+continuity and recovery with zero fabricated monitor events. 39 relevant
+regressions pass after a fixture-only 0.5s timeout correction; OEE's 50% coverage
+floor and production defaults are unchanged. Repository Ruff/format, Bandit
+Medium+, shell syntax, English text and loopback HTTP report links pass.
+This is not a byte-identical PyPI artifact, physical PLC, IGEL or API validation.
+#281/#284 scan candidate evidence remains on the held branches, outside this handoff.
+
+
 ## Additional community runtime controls — 2026-12-28
 
 [Four-direction results](community/2026-12-28-four-directions.md): native Fledge reduced CMake control reproduces serial fallback;
